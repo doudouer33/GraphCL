@@ -33,3 +33,5 @@
 - 2026-11-28 — chem 下载：wget 单连接约 25KB/s；试过 curl 续传、分段、4 路并行均被限速；中途发现旧 wget 进程未随 tmux 退出、与 curl 同写一个文件，已结束进程、删除不完整 zip，改用 download.sh 从 0 重新下载 — 下一步：下完后 unzip -t 校验
 - 2026-11-28 17:03 — 按用户要求停止 dl_chem 下载并删除不完整 zip，改由用户自行下载 chem_dataset.zip（2513247210 字节）放到 transferLearning_MoleculeNet_PPI/chem/ — 下一步：收到后 unzip -t 校验、解压、processed/ → processed_old/
 - 2026-11-28 17:50 — chem 数据：用户上传 chem_dataset.zip（2513247210 字节，`unzip -t` 无错误）→ 解压到 transferLearning_MoleculeNet_PPI/chem/dataset/（19G）；16 个数据集的 processed/ 全部改名为 processed_old/（未删）；表C 用到的 zinc_standard_agent + 8 个 MoleculeNet 的 raw 均在。注意 bbp/ 只有 processed_old、没有 raw（代码不使用，bbbp 才是 BBBP）— 下一步：移植 chem 代码（先列改动清单待确认），重新 process ZINC
+- 2026-11-28 21:25 — 表A 进度检查：6/8 完成且 EXIT=0（MUTAG、NCI1、PROTEINS、DD、IMDB-BINARY、REDDIT-BINARY）；COLLAB 完成种子 0–2、在跑种子 3；REDDIT-MULTI-5K 完成种子 0、种子 1 已过 ep10。按日志修改时间粗估：COLLAB 约 1.5h/种子（约 11-29 00:30 完成），RDT-M5K 约 3h/种子（约 11-29 上午完成）。collect_tableA.py 尚未运行 — 下一步：两者 .done 出现后运行 collect
+- 2026-11-28 21:30 — PORTING_NOTES §4 第8条：表A 报告口径（主结果 = ep20 svc_test_acc；附列 = 按 svc_val_acc 在 ep10/ep20 中选 epoch 的 test acc）— 下一步：chem 移植试跑（scratchpad 副本）

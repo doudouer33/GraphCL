@@ -157,3 +157,8 @@
 5. **chem 数据**：同意把下载包里的 `processed/` 移到 `processed_old/`（不删），再重新 process。
 6. **chem 两视图语义（§3 第8条）**：主实验按新环境语义跑，阶段C 实测验证。
 7. **§3 的疑似问题一律不修。**
+8. **表A 报告口径**（2026-11-28 确认）：
+   - **主结果**：每个种子取第 20 个 epoch（最后一次评估）的 `svc_test_acc`（CSV 中 metric=`svc_test_acc_ep20`），报告 5 个种子的均值 ± 标准差。
+   - **敏感性分析（附列）**："按 val 选 epoch"：每个种子在 gsimclr.py 实际评估过的两个 epoch（10、20）中，取 `svc_val_acc` 较高的那个 epoch 的 `svc_test_acc`；val 相等时取 ep20。再对 5 个种子求均值 ± 标准差。
+   - 说明：`svc_val_acc` 来自 evaluate_embedding.py:150-153，在每折训练集内随机抽一个和测试折等大的子集作 val 重新做 GridSearch+SVC，与测试折不重叠，所以可以用来选 epoch。候选 epoch 只有 10 和 20 两个（log_interval=10，第 0 个 epoch 的评估在原代码中被注释掉），不为此新增评估点。
+   - 两列都只在 analysis.ipynb 里由 results/tableA.csv 计算，不改训练代码。
