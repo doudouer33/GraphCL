@@ -1,7 +1,26 @@
 # 移植笔记
 
 ## 0. 实际安装的版本
-（阶段1 搭环境时填写：python / torch / CUDA / torch_geometric / torch_scatter / rdkit / dgl / sklearn / networkx）
+### graphcl（2026-11-28，conda env 路径 `/media/data/conda/dengxin/graphcl`）
+| 包 | 版本 |
+|---|---|
+| python | 3.10.22 |
+| torch | 2.5.1+cu124（CUDA 12.4，cuDNN 9.1.0；驱动 580.159.03，RTX 4090） |
+| torch_geometric | 2.6.1 |
+| torch_scatter / torch_sparse | 2.1.2+pt25cu124 / 0.6.18+pt25cu124（data.pyg.org 预编译包） |
+| numpy / scipy | 1.26.4 / 1.15.3 |
+| scikit-learn | 1.7.2 |
+| networkx | 3.4.2 |
+| pandas / matplotlib / seaborn | 2.3.3 / 3.10.9 / 0.13.2 |
+| rdkit | 2026.09.2（pip） |
+| tensorboardX | 2.6.5 |
+
+- 选 torch 2.5.1 而非 ≥2.6：`torch.load` 在 2.6 起默认 `weights_only=True`，会挡住加载 pickled 的 PyG Data；用 2.5.1 可少改代码。
+- PyG 2.6.1 下 `Data.keys` 已经是方法 `keys()`。
+- 完整清单：`env_graphcl_freeze.txt`。
+
+### graphcl-dgl
+（到 MNIST/CIFAR10 阶段再搭）
 
 ## 1. 阶段0 只读调研结论（2026-11-28）
 
