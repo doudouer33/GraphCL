@@ -1,0 +1,54 @@
+# 实验计划
+ 
+统一约定：增强比例默认 0.2；每个结果报告"均值 ± 标准差"；最终表格加一列"复现 − 论文"。
+顺序：阶段0 → 表A → 表B(TU) → 图1 → 表C → 图2 → 表B(MNIST/CIFAR10)。
+ZINC 预训练耗时最长，表C 的微调流程一跑通就立刻挂上。
+ 
+## 阶段0 只读调研（不改代码）
+- 读四个子目录，列出每个目录依赖的旧版 API（PyG、torch_scatter、DataLoader、Data/Batch、rdkit、DGL 等）和预计的移植难点
+- 读 `semisupervised_TU/*/aug.py`、`unsupervised_TU/aug.py`、`transferLearning_MoleculeNet_PPI/chem/loader.py` 里的增强实现，回答：
+  - 两个视图是不是都做了增强，还是一个是原图？
+  - 增强是按图抽取还是按 batch 抽取（看 `__getitem__`）？
+  - random2/3/4 和 `random` 分别是怎么抽样的？
+- 确认 `--semi_split` 的含义（10 和 100 分别对应 10% 和 1% 标签吗？）
+- 全部写进 `PORTING_NOTES.md`
+## 表A 无监督（论文表 4）——`unsupervised_TU/`
+- 入口：`./go.sh $GPU $DATASET $AUG`（内部循环 5 个种子，调用 `gsimclr.py`）；需先 `mkdir logs`
+- 数据集：NCI1、PROTEINS、DD、MUTAG、COLLAB、RDT-B（REDDIT-BINARY）、RDT-M5K（REDDIT-MULTI-5K）、IMDB-B（IMDB-BINARY）
+- 增强：分子/生物图 random2；稀疏社交图 random3；稠密社交图 random4（具体每个数据集用哪个，以阶段0查到的 README/论文附录为准）
+- 冒烟测试：MUTAG，1 个种子
+- 这一步也是验证 `graphcl` 环境是否正确
+## 表B 半监督（论文表 3）——`semisupervised_TU/`
+- 流程：`pre-training/main.py` 预训练 → `finetuning/main_cl.py` 微调
+- 1% 标签：NCI1、COLLAB、GITHUB
+- 10% 标签：NCI1、PROTEINS、DD、COLLAB、RDT-B、RDT-M5K、GITHUB
+- 方法：baseline（从零训练）、Aug.（只增强不对比）、GraphCL；各 5 个种子（suffix 0–4）
+- 阶段0 时确认 baseline 和 Aug. 分别对应哪个入口和参数
+## 图1 增强配对热力图（论文图 2）——`semisupervised_TU/`
+- 官方 `finetuning/run.sh` 已实现：参数 2 取 0–24，对应 {none, dropN, permE, maskN, subgraph} 两两组合
+- 1% 标签
+- 最低：NCI1 + COLLAB（50 组）；有余力加 PROTEINS、RDT-B
+- 格子数值 = GraphCL 准确率 − 从零训练准确率
+- 顺手保存预训练 loss 曲线（对应论文图 3）
+## 表C 迁移学习（论文表 5）——`transferLearning_MoleculeNet_PPI/chem/`
+- 数据：按 snap-stanford/pretrain-gnns 的说明下载（ZINC 约 200 万分子 + 8 个 MoleculeNet 数据集）
+- 步骤：
+  1. 先跑 No Pre-Train 微调（不加载模型），检查微调流程
+  2. 用仓库自带的 `models_graphcl/graphcl_80.pth` 跑一次微调，看能否接近论文数字（验证移植正确性）
+  3. 自己预训练：`python pretrain_graphcl.py --aug1 random --aug2 random`，挂后台，保存第 80 个 epoch 的模型
+  4. 用自己的模型微调：`finetune.sh <dataset>`，scaffold 划分，10 个 runseed，100 epoch
+- 数据集：BBBP、Tox21、ToxCast、SIDER、ClinTox、MUV、HIV、BACE；指标 ROC-AUC
+- 生物（PPI）放最后，时间不够就不做
+## 图2 增强强度曲线（论文图 4）——`semisupervised_TU/`
+- 视图A 为原图（none），视图B 用一种增强，比例 0 / 0.05 / 0.10 / 0.15 / 0.20；同时画从零训练的参考线
+- 最低：permE × {NCI1, COLLAB}（10 组）
+- 可选：maskN × {RDT-B, COLLAB}
+- 自查：比例 0 处应和热力图 none × none 那一格一致
+## 表B 补充：MNIST / CIFAR10——`semisupervised_MNIST_CIFAR10/`
+- 环境 `graphcl-dgl`，按 benchmarking-gnns 搭环境、下载数据
+- 预训练：`python main_superpixels_contrastive.py --config 1 --aug nn --head --gpu_id 0`
+- 微调：`python main_superpixels_graph_classification.py --config 1 --aug 0 --load_model --head --gpu_id 0`
+- 最耗时，放最后；时间不够就只做 1% 或只做 MNIST
+## 不做
+`unsupervised_Cora_Citeseer/`、`adversarialRobustness_Component/`、期中实验扩展
+ 
