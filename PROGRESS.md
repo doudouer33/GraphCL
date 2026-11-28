@@ -3,7 +3,7 @@
 每完成一个节点更新一次。新会话开始时先读这里。
  
 ## 当前状态
-- 阶段：表A 全量运行中；chem 数据由用户自行下载（等待放入 `transferLearning_MoleculeNet_PPI/chem/chem_dataset.zip`）
+- 阶段：表A 全量运行中；chem 数据已就位（待移植 chem 代码后重新 process）
 - 正在后台跑的任务：
   - tmux `tableA`（8 个窗口）：表A 全量，每个数据集 `./go.sh 0 <DS> <AUG>`，日志 `runs/tableA/<DS>_<AUG>.log`，跑完生成 `<DS>_<AUG>.done`（EXIT=0 为正常）。启动脚本 `runs/tableA/launch.sh`。全部跑完后执行 `python tools/collect_tableA.py` 生成 results/tableA.csv
 - 卡住的问题：无
@@ -32,3 +32,4 @@
 - 2026-11-28 — 移植 unsupervised_TU（aug.py 4 类改动，见 PORTING_NOTES §2）；冒烟测试（go.sh 同款命令，种子 0，日志 runs/tableA_smoke/）— MUTAG/random2: ep10 `0.8780701754385966 0.856140350877193`，ep20 `0.861111111111111 0.8994152046783626`；IMDB-BINARY/random4: ep10 `0.701 0.7070000000000001`，ep20 `0.713 0.714`（每行为 SVC val、test 准确率）— 下一步：表A 8 个数据集 × 5 种子全量
 - 2026-11-28 — chem 下载：wget 单连接约 25KB/s；试过 curl 续传、分段、4 路并行均被限速；中途发现旧 wget 进程未随 tmux 退出、与 curl 同写一个文件，已结束进程、删除不完整 zip，改用 download.sh 从 0 重新下载 — 下一步：下完后 unzip -t 校验
 - 2026-11-28 17:03 — 按用户要求停止 dl_chem 下载并删除不完整 zip，改由用户自行下载 chem_dataset.zip（2513247210 字节）放到 transferLearning_MoleculeNet_PPI/chem/ — 下一步：收到后 unzip -t 校验、解压、processed/ → processed_old/
+- 2026-11-28 17:50 — chem 数据：用户上传 chem_dataset.zip（2513247210 字节，`unzip -t` 无错误）→ 解压到 transferLearning_MoleculeNet_PPI/chem/dataset/（19G）；16 个数据集的 processed/ 全部改名为 processed_old/（未删）；表C 用到的 zinc_standard_agent + 8 个 MoleculeNet 的 raw 均在。注意 bbp/ 只有 processed_old、没有 raw（代码不使用，bbbp 才是 BBBP）— 下一步：移植 chem 代码（先列改动清单待确认），重新 process ZINC
