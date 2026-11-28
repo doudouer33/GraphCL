@@ -4,7 +4,7 @@
  
 ## 当前状态
 - 阶段：graphcl 环境已搭好；进行中：chem 数据下载、unsupervised_TU 移植
-- 正在后台跑的任务：无
+- 正在后台跑的任务：tmux `dl_chem` 下载 chem_dataset.zip（2.5GB）→ `transferLearning_MoleculeNet_PPI/chem/chem_dataset.zip`，日志 `runs/download_chem/wget.log`，末行 EXIT=0 即完成；下完后解压，并把 processed/ 移到 processed_old/
 - 卡住的问题：无
 ## 节点清单
 - [x] 阶段0 只读调研，写好 PORTING_NOTES.md
@@ -27,3 +27,4 @@
  
 - 2026-11-28 — 阶段0 只读调研：读完 unsupervised_TU / semisupervised_TU / chem / MNIST_CIFAR10 的增强与训练代码及论文正文+附录 — 无训练数字；确认 semi_split 10→10%、100→1%（训练折的比例）；发现 baseline/Aug. 无入口、subgraph 邻居不扩张等，见 PORTING_NOTES.md §3/§4 — 下一步：等待 §4 决定，搭 graphcl 环境
 - 2026-11-28 — 搭 graphcl 环境：torch 2.5.1+cu124、PyG 2.6.1、torch_scatter 2.1.2、rdkit 2026.09.2，版本见 PORTING_NOTES §0 — 导入与 GPU 自检通过（scatter_add、GINConv 在 cuda 上可跑）— 下一步：后台下载 chem 数据、备份官方 checkpoint、移植 unsupervised_TU
+- 2026-11-28 — 后台下载 chem_dataset.zip（tmux dl_chem）；备份官方 checkpoint graphcl_{20,40,60,80}.pth → chem/models_graphcl_official/，sha256 与原文件一致（graphcl_80: cc8f685a…）— 下一步：列 unsupervised_TU 改动清单，等确认

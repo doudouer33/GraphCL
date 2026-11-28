@@ -1,0 +1,10 @@
+# 数据集与下载包（体积大，不进 git）
+*.zip
+transferLearning_MoleculeNet_PPI/chem/dataset/
+transferLearning_MoleculeNet_PPI/bio/dataset/
+unsupervised_TU/data/
+semisupervised_TU/pre-training/data/
+semisupervised_TU/finetuning/data/
+semisupervised_MNIST_CIFAR10/*/data/superpixels/
+runs/download_*/
+__pycache__/
