@@ -157,6 +157,7 @@
 6. 半监督 TU 的 permE 加入的随机边是单向的，可能有自环或重复边；maskN 用的是均值特征，unsupervised 用的是 N(0.5,0.5) 噪声，MNIST 用的是 0，三者不同。
 7. chem 的 `permute_edges` 不更新 edge_attr，`mask_nodes` 对 Long 型 x 求 mean 会报错。这两个都不在 `random` 里，不影响表C。
 8. **（待阶段1验证）chem 两个视图可能相同**：两个 DataLoader 都用 `num_workers=8`，增强用的是 `np.random`。旧版 torch（1.0.1）的 worker 不重设 numpy 种子：两个 loader 的 worker 从同一个父进程状态 fork，处理相同的 batch 序列，可能得到完全相同的增强，并且每个 epoch 重复。据我所知新版 torch（≥1.9）会给 worker 设 numpy 种子，那么移植后两个视图会不同，即**新旧环境语义不一致**。这个结论基于我对 torch 内部的记忆，未实测。阶段C 可以用 1 个 batch 比较 batch1/batch2 的节点数来确认。
+   - **2026-11-28 实测（新环境）**：tests/chem/two_view_probe.py 照搬 train() 的 loader 构造，在完整 ZINC 上 num_workers=8 和 0 各跑 2 个 epoch，前 16 个 batch 中两视图完全相同的个数都是 0（例如 num_workers=8 epoch0 前 5 个 batch 的节点数，视图1 `[3063, 2977, 3214, 3389, 3175]`，视图2 `[3264, 3038, 3471, 2910, 3054]`；日志 runs/chem_tests/two_view_probe_nw8.log）。**新环境两视图不同**，已确认。旧环境（torch 1.0.1）是否相同仍然只是推断，未实测。
 9. 半监督 TU 预训练用了全部图（包括各折测试集），微调用 `test_max` 选 epoch，属于偏乐观的协议。按原样保留，只做记录。
 10. 半监督 TU 没有设置任何种子，结果不可严格复现。
 11. MNIST `--drop_percent` 参数无效；微调标签率写死 10%。
