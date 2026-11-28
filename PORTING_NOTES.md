@@ -135,6 +135,19 @@
 - 无节点特征的数据集，PyG 2.6 记录的每图真实节点数 `_num_nodes` 与原代码由 edge_index 推出的 x 行数逐图比较：IMDB-BINARY 1000/1000、REDDIT-BINARY 2000/2000、COLLAB 5000/5000、REDDIT-MULTI-5K 4999/4999 **全部一致**，§3 第5条在这四个数据集上不实际触发。
 - 2E/N 复核 §1.3 映射：MUTAG 2.21、NCI1 2.16、PROTEINS 3.73、DD 5.03、COLLAB 65.97、IMDB-BINARY 9.76、REDDIT-BINARY 2.32、REDDIT-MULTI-5K 2.34 → COLLAB/IMDB-B 稠密（random4），REDDIT-B/M5K 稀疏（random3），映射成立。
 
+### chem（transferLearning_MoleculeNet_PPI/chem，2026-11-28 用户确认后改入仓库）
+| 文件 | 原写法 | 新写法 | 原因 |
+|---|---|---|---|
+| chem/model.py:27, 61, 109, 170（GINConv/GCNConv/GATConv/GraphSAGEConv `__init__`） | `super(X, self).__init__()` | `super(X, self).__init__(aggr=aggr, flow='target_to_source', node_dim=0)` | PyG 2.x 的聚合方式必须在 `__init__` 里传（之后再赋 `self.aggr` 不起作用，GraphSAGE 会从 mean 变成 add）。PyG 1.0.3 源码（message_passing.py）中 `x_i=x[edge_index[0]]`、`x_j=x[edge_index[1]]`，scatter 到 `edge_index[0]`、沿第 0 维，对应 2.x 的 `flow='target_to_source', node_dim=0`。**不影响语义**：tests/chem/check_model.py 在非对称图上与按 1.0.3 写的参考实现比较，4 个 Conv 的 max\|diff\| 都是 0 |
+| chem/model.py:39, 87, 137, 184 | `edge_index = add_self_loops(edge_index, num_nodes = x.size(0))` | 末尾加 `[0]` | 2.x 返回 `(edge_index, edge_attr)`。两个版本都是把 N 个自环接在末尾、不去掉已有自环，自环属性 `[4, 0]` 的拼接位置不变。**不影响语义** |
+| chem/model.py:49, 101, 148, 196 | `self.propagate(self.aggr, edge_index, ...)` | `self.propagate(edge_index, ...)` | 2.x 签名不再接收 aggr（已移到 `__init__`）。**不影响语义** |
+| chem/loader.py:297, 897（`MoleculeDataset_aug.get`、`MoleculeDataset.get`） | `for key in self.data.keys:` | `for key in self.data.keys():` | 2.x 中 `keys` 变为方法。**不影响语义** |
+| chem/loader.py:300, 900 | `s[data.cat_dim(key, item)]` | `s[data.__cat_dim__(key, item)]` | 2.x 改名。两版对 `edge_index` 返回 -1，对 x/edge_attr/y/id/fold 返回 0。**不影响语义** |
+| chem/splitters.py:18（`generate_scaffold`） | 直接 `MurckoScaffold.MurckoScaffoldSmiles(smiles=..., includeChirality=...)` | 原调用外包 `try`；仅抛 `ValueError` 时用 `MolFromSmiles(sanitize=False)` + 去掉 `SANITIZE_PROPERTIES` 的 Sanitize，再按 rdkit `GetScaffoldForMol` 的同样步骤（`MurckoDecompose` → `UpdatePropertyCache(strict=False)` → `GetSymmSSSR` → `MolToSmiles(isomericSmiles=...)`）计算 | 新 rdkit 价态检查更严，tox21（8 个）和 hiv（7 个）中含 Al/B/Ge 的 SMILES 无法解析，scaffold_split 直接报错。新 rdkit 能解析的分子（tox21 7823、hiv 41120）兜底路径与原路径骨架完全一致。**已知残余差异**：影响 tox21/hiv 共 15 个分子的 scaffold 分组（6 个无环→空骨架组；8 个为独有骨架；tox21 idx 5538 并入一个 4 分子的组），旧 rdkit 下的分组无法验证 |
+| 新增 tools/convert_chem_processed.py | — | 把 `dataset/<DS>/processed_old/geometric_data_processed.pt`（PyG 1.0.3 序列化）转成 2.x 可读的 `processed/`，原样复制 smiles.csv | 见 §4 第9条。用桩类反序列化旧 Data，丢弃值为 None 的属性（1.0.3 的 keys 本来也不含），张量和 slices 原样保存。不调用 rdkit。已转换 zinc_standard_agent 和 8 个下游数据集（日志 runs/chem_convert/convert.log），图数与原文件一致 |
+
+**不改的（chem）**：`from torch_geometric.data import DataLoader`（2.6 仍是可用的弃用别名）；`GlobalAttention`（2.6 仍可导入，GraphCL 不用）；`torch.load`（torch 2.5.1）；`GetMorganFingerprintAsBitVect`（只有弃用警告）；loader.py 的 process()（按 §4 第9条不再运行，其中 sider 的 `labels.value` 笔误、None 分子、DATIVE 键在新 rdkit 下报错的问题都保持原样）；`dataset.shuffle()`/`dataset[idx]`（2.x 是索引视图，1.0.3 会重新 collate，但都通过同一个 `get()` 取数，增强都是对新张量重新赋值，不是原地修改，结果相同）。
+
 ## 3. 疑似问题（按规则不修，等你决定）
 1. **subgraph 邻居集合不扩张**：`idx_neigh.union(...)` 结果没有赋值回去，"随机游走"退化为"起点 + 其 1 跳邻居"。见 unsupervised_TU/aug.py:371、semisupervised_TU/pre-training/tu_dataset.py:251、chem/loader.py 的 subgraph。上游 commit d5729ee 只修了 bio/loader.py。
 2. **增强强度不一致**：unsupervised_TU 中 dnodes/pedges/mask 写死为 10%，subgraph 为保留 20%；而论文说默认 0.2。在 TU、chem 中，subgraph 的 ratio 含义是"保留比例"，dropN 的 ratio 含义是"丢弃比例"。
@@ -154,7 +167,7 @@
 2. **数据集 → random2/3/4 映射**：同意 §1.3。下载数据后用实际 2E/N 复核。
 3. **表B lr / model_epoch**：先用默认 lr=0.001、model_epoch=100，不做网格搜索。
 4. **MNIST/CIFAR10 1% 标签**：暂缓。
-5. **chem 数据**：同意把下载包里的 `processed/` 移到 `processed_old/`（不删），再重新 process。
+5. ~~**chem 数据**：同意把下载包里的 `processed/` 移到 `processed_old/`（不删），再重新 process。~~ **已被第9条取代**（`processed/` → `processed_old/` 的改名仍然保留）。
 6. **chem 两视图语义（§3 第8条）**：主实验按新环境语义跑，阶段C 实测验证。
 7. **§3 的疑似问题一律不修。**
 8. **表A 报告口径**（2026-11-28 确认）：
@@ -162,3 +175,6 @@
    - **敏感性分析（附列）**："按 val 选 epoch"：每个种子在 gsimclr.py 实际评估过的两个 epoch（10、20）中，取 `svc_val_acc` 较高的那个 epoch 的 `svc_test_acc`；val 相等时取 ep20。再对 5 个种子求均值 ± 标准差。
    - 说明：`svc_val_acc` 来自 evaluate_embedding.py:150-153，在每折训练集内随机抽一个和测试折等大的子集作 val 重新做 GridSearch+SVC，与测试折不重叠，所以可以用来选 epoch。候选 epoch 只有 10 和 20 两个（log_interval=10，第 0 个 epoch 的评估在原代码中被注释掉），不为此新增评估点。
    - 两列都只在 analysis.ipynb 里由 results/tableA.csv 计算，不改训练代码。
+   - 2026-11-28 补充确认：val 相等时取 ep20。
+9. **chem 数据改用转换方案**（2026-11-28，取代第5条）：用 tools/convert_chem_processed.py 把 `processed_old/` 原样转换为 PyG 2.x 格式，不用新 rdkit 重新 process。理由：保留论文使用的原始数据；新 rdkit（2026.09）重新 process 会改变数据集本身（tox21/hiv/clintox/sider 报错；toxcast 8579≠8576；bbbp 15/2039、bace 4/1513、muv 17/93087、ZINC 前 10 万中 11 个分子的边属性不同）。
+10. **splitters.py 兜底改动同意**，在 §2 注明为已知残余差异（tox21/hiv 15 个分子的 scaffold 分组，旧 rdkit 下无法验证）。chem 改动 1–6 全部同意。

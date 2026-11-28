@@ -15,8 +15,20 @@ def generate_scaffold(smiles, include_chirality=False):
     :param include_chirality:
     :return: smiles of scaffold
     """
-    scaffold = MurckoScaffold.MurckoScaffoldSmiles(
-        smiles=smiles, includeChirality=include_chirality)
+    try:
+        scaffold = MurckoScaffold.MurckoScaffoldSmiles(
+            smiles=smiles, includeChirality=include_chirality)
+    except ValueError:
+        # [移植] 新版 rdkit 价态检查更严，少数含 Al/B/Ge 的 SMILES 无法解析（旧版可以）。
+        # 仅在此时跳过价态检查，按 rdkit GetScaffoldForMol 的同样步骤计算骨架。
+        from rdkit import Chem
+        mol = Chem.MolFromSmiles(smiles, sanitize=False)
+        Chem.SanitizeMol(mol, Chem.SanitizeFlags.SANITIZE_ALL ^ Chem.SanitizeFlags.SANITIZE_PROPERTIES)
+        res = Chem.MurckoDecompose(mol)
+        res.ClearComputedProps()
+        res.UpdatePropertyCache(strict=False)
+        Chem.GetSymmSSSR(res)
+        scaffold = Chem.MolToSmiles(res, isomericSmiles=include_chirality)
     return scaffold
 
 # # test generate_scaffold

@@ -3,10 +3,10 @@
 每完成一个节点更新一次。新会话开始时先读这里。
  
 ## 当前状态
-- 阶段：表A 全量运行中（6/8 完成）；chem 已在 scratchpad 副本试跑通过，**改动清单与数据处理方式待用户确认**，仓库代码未改
+- 阶段：表A 全量运行中（6/8 完成）；chem 移植已改入仓库，数据已转换（PORTING_NOTES §4 第9、10条）
 - 正在后台跑的任务：
   - tmux `tableA`（8 个窗口）：表A 全量，每个数据集 `./go.sh 0 <DS> <AUG>`，日志 `runs/tableA/<DS>_<AUG>.log`，跑完生成 `<DS>_<AUG>.done`（EXIT=0 为正常）。启动脚本 `runs/tableA/launch.sh`。全部跑完后执行 `python tools/collect_tableA.py` 生成 results/tableA.csv
-- 卡住的问题：等用户决定 chem 数据用「转换 processed_old」还是「新 rdkit 重新 process」（后者 4 个数据集会报错、分子集合会变），以及是否同意 splitters.py 的兜底改动
+- 卡住的问题：无
 ## 节点清单
 - [x] 阶段0 只读调研，写好 PORTING_NOTES.md
 - [x] 环境 graphcl 搭好
@@ -36,3 +36,4 @@
 - 2026-11-28 21:25 — 表A 进度检查：6/8 完成且 EXIT=0（MUTAG、NCI1、PROTEINS、DD、IMDB-BINARY、REDDIT-BINARY）；COLLAB 完成种子 0–2、在跑种子 3；REDDIT-MULTI-5K 完成种子 0、种子 1 已过 ep10。按日志修改时间粗估：COLLAB 约 1.5h/种子（约 11-29 00:30 完成），RDT-M5K 约 3h/种子（约 11-29 上午完成）。collect_tableA.py 尚未运行 — 下一步：两者 .done 出现后运行 collect
 - 2026-11-28 21:30 — PORTING_NOTES §4 第8条：表A 报告口径（主结果 = ep20 svc_test_acc；附列 = 按 svc_val_acc 在 ep10/ep20 中选 epoch 的 test acc）— 下一步：chem 移植试跑（scratchpad 副本）
 - 2026-11-28 21:50 — chem 移植试跑（scratchpad 副本，仓库未改）：model.py 4 个 Conv 改为 `super().__init__(aggr=aggr, flow='target_to_source', node_dim=0)` + `add_self_loops(...)[0]` + `propagate(edge_index, ...)`；与按 PyG 1.0.3 源码手写的参考实现在非对称图上逐元素比较，GIN/GCN/SAGE/GAT 的 max|diff| 都是 0；官方 graphcl_80.pth strict load `<All keys matched successfully>`（57/57 个键）。loader.py `keys()`、`__cat_dim__`。数据：用新 rdkit 重新 process 时，tox21/hiv/clintox/sider 报错，toxcast 分子数 8579≠8576，bbbp/bace/muv 有少量分子边属性不同（ZINC 前 10 万中有 11 个）；改为把 processed_old 转换成新格式（ZINC 37 s，8 个下游数据集 7 s，图数与原文件一致）。scaffold 划分在 tox21/hiv 上有 15 个 SMILES 无法被新 rdkit 解析，splitters.py 加兜底后 8 个数据集微调各 1 epoch 都能跑通。ZINC 重新 process 实测 2 万分子 16.3 s、10 万分子 87.1 s，估算全量约 30 min。预训练 1 epoch 用时 437 s（loss 4.669170880216987，峰值内存 10.5 GB），估算 99 epoch 约 12 h。两视图实测不相同 — 下一步：等用户确认改动清单和数据处理方式
+- 2026-11-28 22:10 — 用户确认 chem 改动 1–6 和方案 A（§4 第9、10条，第5条作废）。model.py/loader.py/splitters.py 改入仓库（与 scratchpad 中测试过的文件逐字节相同），新增 tools/convert_chem_processed.py；转换 zinc_standard_agent + 8 个下游数据集的 processed_old → processed/，用时 25.5 s，新增 4.8G（磁盘剩 133G），图数：ZINC 2000000、bbbp 2039、tox21 7831、toxcast 8576、sider 1427、clintox 1477、muv 93087、hiv 41127、bace 1513（runs/chem_convert/convert.log）— 下一步：把等价性测试搬到 tests/chem/ 并在仓库代码上重跑
