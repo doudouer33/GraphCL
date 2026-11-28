@@ -3,8 +3,10 @@
 每完成一个节点更新一次。新会话开始时先读这里。
  
 ## 当前状态
-- 阶段：graphcl 环境已搭好；进行中：chem 数据下载、unsupervised_TU 移植
-- 正在后台跑的任务：tmux `dl_chem` 下载 chem_dataset.zip（2.5GB）→ `transferLearning_MoleculeNet_PPI/chem/chem_dataset.zip`，日志 `runs/download_chem/wget.log`，末行 EXIT=0 即完成；下完后解压，并把 processed/ 移到 processed_old/
+- 阶段：表A 全量运行中；chem 数据下载中
+- 正在后台跑的任务：
+  - tmux `dl_chem`：下载 chem_dataset.zip（2.5GB）→ `transferLearning_MoleculeNet_PPI/chem/chem_dataset.zip`，日志 `runs/download_chem/wget.log`，末行 EXIT=0 即完成；下完后解压，并把 processed/ 移到 processed_old/。**速度很慢（约 20KB/s）**
+  - tmux `tableA`（8 个窗口）：表A 全量，每个数据集 `./go.sh 0 <DS> <AUG>`，日志 `runs/tableA/<DS>_<AUG>.log`，跑完生成 `<DS>_<AUG>.done`（EXIT=0 为正常）。启动脚本 `runs/tableA/launch.sh`。全部跑完后执行 `python tools/collect_tableA.py` 生成 results/tableA.csv
 - 卡住的问题：无
 ## 节点清单
 - [x] 阶段0 只读调研，写好 PORTING_NOTES.md

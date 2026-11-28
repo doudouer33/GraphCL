@@ -147,6 +147,7 @@
 9. 半监督 TU 预训练用了全部图（包括各折测试集），微调用 `test_max` 选 epoch，属于偏乐观的协议。按原样保留，只做记录。
 10. 半监督 TU 没有设置任何种子，结果不可严格复现。
 11. MNIST `--drop_percent` 参数无效；微调标签率写死 10%。
+12. **unsupervised_TU 同一种子不能逐位复现**（2026-11-28 实测）：MUTAG/random2/seed 0，冒烟测试 ep20 为 `0.861111111111111 0.8994152046783626`，全量 go.sh 中同一命令 ep20 为 `0.8502923976608188 0.84093567251462`。原因在原代码：GIN 的 GPU scatter 聚合是非确定性的；`evaluate_embedding` 的 `StratifiedKFold(random_state=None)` 和 val 划分用的是训练结束后的全局 numpy 状态，训练中 np.random 的调用次数又依赖增强结果。按规则不修，报告以 5 个种子的均值 ± 标准差为准。
 
 ## 4. 决定（2026-11-28 已确认）
 1. **表B baseline / Aug.**：都新增（**新增代码**，不属于移植改动）。baseline = `finetuning/main_cl.py` 加 `--from_scratch`，跳过 `load_state_dict`；Aug. = 从零训练 + 对训练集做增强，增强池同 GraphCL。**暂不实现，到表B 阶段再做。**
