@@ -120,10 +120,11 @@
 10. 半监督 TU 没有设置任何种子，结果不可严格复现。
 11. MNIST `--drop_percent` 参数无效；微调标签率写死 10%。
 
-## 4. 需要你决定的事项
-1. **表B 的 baseline / Aug. 怎么跑**：仓库里没有入口。可选做法：给 `main_cl.py` 加一个跳过 `load_state_dict` 的开关作为 baseline；Aug. 需要新写"增强后的数据做有监督训练"。两者都属于新增代码。
-2. **表A、表B 各数据集用 random2/3/4 的映射**：见 §1.3。IMDB-B、RDT-M5K、GITHUB 是推断的。
-3. **表B 的 lr / model_epoch 网格搜索**：论文对 3 种 lr × 5 个 epoch 做了网格搜索。是否只用默认值 lr=0.001、epoch=100？
-4. **MNIST/CIFAR10 1% 标签**：需要把 `training_set_size` 改成 0.01（改评估参数）。或者只做 10%。
-5. **chem 数据重新处理**：zip 里旧的 processed 目录要移到 `processed_old/`（不删），然后重新 process。是否同意？
-6. §3 第 8 条若被证实，移植后的结果对应的是"两视图不同"的语义，与原环境可能不同。是否要额外处理？
+## 4. 决定（2026-11-28 已确认）
+1. **表B baseline / Aug.**：都新增（**新增代码**，不属于移植改动）。baseline = `finetuning/main_cl.py` 加 `--from_scratch`，跳过 `load_state_dict`；Aug. = 从零训练 + 对训练集做增强，增强池同 GraphCL。**暂不实现，到表B 阶段再做。**
+2. **数据集 → random2/3/4 映射**：同意 §1.3。下载数据后用实际 2E/N 复核。
+3. **表B lr / model_epoch**：先用默认 lr=0.001、model_epoch=100，不做网格搜索。
+4. **MNIST/CIFAR10 1% 标签**：暂缓。
+5. **chem 数据**：同意把下载包里的 `processed/` 移到 `processed_old/`（不删），再重新 process。
+6. **chem 两视图语义（§3 第8条）**：主实验按新环境语义跑，阶段C 实测验证。
+7. **§3 的疑似问题一律不修。**
