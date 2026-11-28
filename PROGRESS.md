@@ -7,7 +7,7 @@
 - 正在后台跑的任务：
   - tmux `tableA`（8 个窗口）：表A 全量，每个数据集 `./go.sh 0 <DS> <AUG>`，日志 `runs/tableA/<DS>_<AUG>.log`，跑完生成 `<DS>_<AUG>.done`（EXIT=0 为正常）。启动脚本 `runs/tableA/launch.sh`。全部跑完后执行 `python tools/collect_tableA.py` 生成 results/tableA.csv
   - tmux `tableC_pretrain`：ZINC 预训练（README 命令原样），日志 `runs/tableC_pretrain/pretrain.log`，跑完生成 `pretrain.done`。会覆盖 chem/models_graphcl/graphcl_{20,40,60,80}.pth（**不要 git add**），官方备份在 models_graphcl_official/。启动脚本 `runs/tableC_pretrain/launch.sh`
-  - tmux `tableC_ft`（16 个窗口）：No Pre-Train 和官方 graphcl_80（用备份路径）× 8 个数据集，每个 10 个 runseed × 100 epoch；目录 `runs/tableC_ft/<method>/<DS>/`（run.log、result.log、run.done）。启动脚本 `runs/tableC_ft/launch.sh`
+  - tmux `tableC_ft`（12 个窗口；hiv/muv 的 4 个已按 §4 第11条停止）：No Pre-Train 和官方 graphcl_80（用备份路径）× 6 个数据集（bace、bbbp、clintox、sider、tox21、toxcast），每个 10 个 runseed × 100 epoch；目录 `runs/tableC_ft/<method>/<DS>/`（run.log、result.log、run.done）。启动脚本 `runs/tableC_ft/launch.sh`
 - 卡住的问题：无
 ## 节点清单
 - [x] 阶段0 只读调研，写好 PORTING_NOTES.md
@@ -20,7 +20,7 @@
 - [x] 表C：No Pre-Train 微调跑通（冒烟测试；全量在跑）
 - [ ] 表C：官方 checkpoint 微调验证
 - [x] 表C：ZINC 预训练已挂上
-- [ ] 表C：自训模型微调 8 个数据集
+- [ ] 表C：自训模型微调 6 个数据集（去掉 hiv/muv，§4 第11条）
 - [ ] 图2：permE × {NCI1, COLLAB}
 - [ ] 环境 graphcl-dgl 搭好
 - [ ] 表B：MNIST / CIFAR10
@@ -41,3 +41,4 @@
 - 2026-11-28 22:01 — 用户确认 chem 改动 1–6 和方案 A（§4 第9、10条，第5条作废）。model.py/loader.py/splitters.py 改入仓库（与 scratchpad 中测试过的文件逐字节相同），新增 tools/convert_chem_processed.py；转换 zinc_standard_agent + 8 个下游数据集的 processed_old → processed/，用时 25.5 s，新增 4.8G（磁盘剩 133G），图数：ZINC 2000000、bbbp 2039、tox21 7831、toxcast 8576、sider 1427、clintox 1477、muv 93087、hiv 41127、bace 1513（runs/chem_convert/convert.log）— 下一步：把等价性测试搬到 tests/chem/ 并在仓库代码上重跑
 - 2026-11-28 22:04 — 等价性测试搬进 tests/chem/（check_model、check_flow_control、two_view_probe、check_scaffold_fallback，说明见 tests/chem/README.md），在仓库代码上重跑，日志 runs/chem_tests/：4 个 Conv 的 max|new-ref| 都是 `0.000e+00`；官方 graphcl_80 strict load `<All keys matched successfully>`（57/57）；flow 对照：对称图 `0.0`、非对称图 `1.876882553100586`；两视图在 nw=8/0 下前 16 个 batch 中相同的个数都是 0；走 scaffold 兜底的分子总数 15（tox21 8、hiv 7），其余分子与原路径结果不同的个数为 0 — 下一步：tmux 挂 ZINC 预训练
 - 2026-11-28 22:28 — 表C 后台任务：ZINC 预训练 22:04:37 启动；epoch 1（无微调并行）`7813it [07:01]`，loss `4.673534254586515`；22:12:09 启动 16 个微调后，epoch 2 为 `7813it [11:54]`。微调前 729 s 的速度（s/epoch）：bace 3.9、bbbp 4.2、clintox 3.5、sider 3.7、tox21 11.6/13.3、toxcast 15.8/17.8、hiv 66.3/72.9、muv 182.2（官方/No Pre-Train），无报错。按当前速度：小数据集 1–5 h，hiv 约 18–20 h，muv 约 50 h（小数据集跑完后会变快）；预训练前期约 12 min/epoch，预计 11-29 下午到傍晚跑完，epoch 80 的 checkpoint 会更早出来 — 下一步：微调全部完成后写 collect 脚本汇总到 results/tableC.csv；预训练出 graphcl_80 后跑自训模型微调
+- 2026-11-28 22:58 — 用户决定表C 去掉 hiv、muv（§4 第11条；PLAN 表C 已同步）。停掉 tableC_ft 的 nopr_hiv、nopr_muv、grap_hiv、grap_muv 4 个窗口，确认没有残留进程；停止时都在 runseed 0：官方 hiv 44 epoch（最后一行 `val: 0.788044 test: 0.760582`）、No Pre-Train hiv 43 epoch（`val: 0.728478 test: 0.662485`）、官方 muv 19 epoch（`val: 0.737885 test: 0.731144`）、No Pre-Train muv 19 epoch（`val: 0.684710 test: 0.679886`），这些都不是结果。日志保留，各目录有 run.stopped 标记。剩 12 个微调任务 + 预训练在跑 — 下一步：微调完成后汇总；自训模型微调只跑 6 个数据集

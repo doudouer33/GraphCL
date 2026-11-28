@@ -7,6 +7,7 @@
 #   2) 工作目录为 runs/tableC_ft/<method>/<DS>/（其中 dataset → chem/dataset 软链）。finetune.py 把 result.log 追加写到当前目录，这样不同方法、数据集的结果不会混在一起。
 #   3) No Pre-Train：不传 --input_model_file（默认 ''，从随机初始化开始训练）。
 # 与官方 run.sh 一样，8 个数据集并行。
+# 2026-11-28 22:58：按 PORTING_NOTES §4 第11条停掉了 hiv、muv 的 4 个窗口（表C 只做 6 个数据集）。如果重跑，先把下面列表里的 hiv、muv 去掉。
 ROOT=/media/hnu/hnu2021/dengxin/luoyichen/GraphCL
 ENVBIN=/media/data/conda/dengxin/graphcl/bin
 CHEM=$ROOT/transferLearning_MoleculeNet_PPI/chem

@@ -37,7 +37,8 @@ ZINC 预训练耗时最长，表C 的微调流程一跑通就立刻挂上。
   2. 用仓库自带的 `models_graphcl/graphcl_80.pth` 跑一次微调，看能否接近论文数字（验证移植正确性）
   3. 自己预训练：`python pretrain_graphcl.py --aug1 random --aug2 random`，挂后台，保存第 80 个 epoch 的模型
   4. 用自己的模型微调：`finetune.sh <dataset>`，scaffold 划分，10 个 runseed，100 epoch
-- 数据集：BBBP、Tox21、ToxCast、SIDER、ClinTox、MUV、HIV、BACE；指标 ROC-AUC
+- 数据集：BBBP、Tox21、ToxCast、SIDER、ClinTox、BACE（6 个）；指标 ROC-AUC
+- ~~MUV、HIV~~：2026-11-28 因算力有限去掉（PORTING_NOTES §4 第11条），No Pre-Train / 官方 checkpoint / 自训模型的微调都不再跑这两个
 - 生物（PPI）放最后，时间不够就不做
 ## 图2 增强强度曲线（论文图 4）——`semisupervised_TU/`
 - 视图A 为原图（none），视图B 用一种增强，比例 0 / 0.05 / 0.10 / 0.15 / 0.20；同时画从零训练的参考线
