@@ -1,0 +1,129 @@
+# 移植笔记
+
+## 0. 实际安装的版本
+（阶段1 搭环境时填写：python / torch / CUDA / torch_geometric / torch_scatter / rdkit / dgl / sklearn / networkx）
+
+## 1. 阶段0 只读调研结论（2026-11-28）
+
+> PLAN 里写的 `semisupervised_TU/*/aug.py` 不存在：半监督 TU 的增强在 `semisupervised_TU/pre-training/tu_dataset.py`，`finetuning/tu_dataset.py` 里没有增强。
+
+### 1.1 增强实现问答
+
+| 目录 | 两个视图 | 按图 / 按 batch 抽 | random* 抽样 | 强度 |
+|---|---|---|---|---|
+| unsupervised_TU (`aug.py`, `gsimclr.py`) | **视图1 = 原图**（加了自环），视图2 = 增强图。`TUDataset_aug.get()` 返回 `(data, data_aug)` (aug.py:299) | **按图**：`get(idx)` 每次取样都调 `np.random` (aug.py:249-285) | random2 = randint(2) ∈ {dnodes, subgraph}；random3 = randint(3) ∈ {dnodes, pedges, subgraph}；random4 = randint(4) ∈ {dnodes, pedges, subgraph, mask_nodes}；每图均匀抽 1 种 | **写死**：dnodes 丢 10% 节点 (`int(n/10)`)，pedges 删 10% 边（不加边），mask 10% 节点替换为 N(0.5,0.5) 噪声，subgraph 保留 `int(0.2n)` 个节点左右；无 `--aug_ratio` 参数 |
+| semisupervised_TU (`pre-training/tu_dataset.py`, `train_eval.py`) | **两个都增强**：`dataset1.aug=aug1`，`dataset2=deepcopy(dataset1)` 且 `aug=aug2`，同一 shuffle 顺序，两个 DataLoader zip (train_eval.py:214-240) | **按图**：`TUDatasetExt.get()` 每图调 `np.random` (tu_dataset.py:56-136)；两个视图各自独立抽 | random2 = randint(2) ∈ {dropN, subgraph}；random3 = randint(3) ∈ {dropN, subgraph, permE}；random4 = randint(4) ∈ {dropN, subgraph, permE, maskN}；每图每视图独立均匀抽 | `--aug_ratio1/2`，默认 0.2：dropN 删 20% 节点；permE 删 20% 有向边并随机加同样多有向边；maskN 把 20% 节点设为全图均值特征；**subgraph 是"保留" `int(0.2n)+1` 个节点**（≈删 80%） |
+| chem (`loader.py`, `pretrain_graphcl.py`) | **两个都增强**（README 命令 `--aug1 random --aug2 random`），结构同上 (pretrain_graphcl.py:75-110) | **按图**：`MoleculeDataset_aug.get()` (loader.py:295-329) | `random` = randint(2) ∈ {dropN, subgraph}（bio 的 `random` = randint(3) ∈ {dropN, subgraph, permE}） | `--aug_ratio1/2` 默认 0.2；语义同半监督 TU；dropN/subgraph 同步删 edge_attr |
+| MNIST/CIFAR10 (`pre-training/train/aug.py`) | **两个都增强**：`--aug` 是两字符，`nn`=两视图都 dropN；`o`=原图 (aug.py:16-43) | **按图**，但在训练循环里对每个 batch `dgl.unbatch` 后逐图做 (train_superpixels_graph_classification.py:24-27)；用 python `random` | 训练脚本只用 `aug_double`，增强种类整次运行固定；`aug_random/aug_random3` 存在但没接入 | 写死：n 丢 20% 节点；l 约删 5%+加 5% 有向边；m 20% 节点特征置 0；s 保留 60% 节点；`--drop_percent` 参数**未被使用** |
+
+### 1.2 `--semi_split` 的含义（semisupervised_TU/finetuning/train_eval.py:162-187）
+- 外层 `StratifiedKFold(10, random_state=12345)` 切 10 折；`epoch_select='test_max'` 时 val 折 = test 折，训练集 = 其余 9 折（≈90% 数据）。
+- 再对训练集做 `StratifiedKFold(semi_split, random_state=12345)`，**只取第一折的那 1/semi_split** 作为有标签训练集。
+- 结论：`--semi_split 10` → 训练折的 10%（≈全数据 9%）；`--semi_split 100` → 训练折的 1%（≈全数据 0.9%）。**10↔10%，100↔1%，确认。**
+- 有标签子集由固定 random_state 决定，5 个 suffix 用的是同一批标签。
+- 附录 E 原文："1% (if there are over 10 samples for each class) and 10% label rate for 5 times, each of which corresponds to a 10-fold evaluation"——这解释了表3 为什么 1% 只有 NCI1/COLLAB/GITHUB。
+
+### 1.3 论文设置 → 数据集增强池（建议，需你确认）
+论文 §4 Summary 原文："node dropping and subgraph for biochemical molecules; all for dense social networks; and all except attribute masking for sparse social networks." 对应 README：random2 / random4 / random3。
+论文只明确 COLLAB 为 "very dense"、RDT-B 为 "very sparse"；其他社交数据集的稠密/稀疏归类是我按常见平均度推断的（附录表 S3 的 Avg. Degree 列有明显抄错的行，不可用），阶段1 下载数据后用实际 2E/N 复核：
+
+| 类别 | 数据集 | aug |
+|---|---|---|
+| 生化分子 | NCI1, PROTEINS, DD, MUTAG | random2 |
+| 稠密社交 | COLLAB（论文明确）, IMDB-BINARY（推断，平均度≈10） | random4 |
+| 稀疏社交 | REDDIT-BINARY（论文明确）, REDDIT-MULTI-5K（推断≈2.3）, GITHUB=`github_stargazers`（推断≈4） | random3 |
+
+其他论文设置：
+- 表3 caption："baseline and Aug. represents training from scratch without and with augmentations"；§5 "with augmentation (without contrasting)"。
+- 附录 B/E：半监督预训练 100 epoch、lr 0.001（图1/热力图实验）；表3 的 lr 在 {0.01,0.001,0.0001}、epoch 在 {20,…,100} 网格搜索。
+- 图4：一边原图（identical），另一边 permE（NCI1、COLLAB）或 maskN（RDT-B、COLLAB），比例 0–20%。
+- 附录 C：超像素图"gain from all augmentations except attribute masking"。
+
+### 1.4 各目录旧 API 依赖与移植难点
+
+#### unsupervised_TU（原 PyG 1.6.0；难度：中低）
+- `from torch_geometric.data import DataLoader`（gsimclr.py:12, gin.py:8）→ 新版在 `torch_geometric.loader`。DataLoader 要 collate `(data, data_aug)` 元组，PyG 2.x 的 Collater 对 Sequence 按位置 zip，预计可用，需冒烟验证。
+- `aug.py` 自己写了 `process()` / `get()` / `get_num_feature()`，依赖 1.x 内部实现：
+  - `read_tu_data` 在 2.x 返回 `(data, slices, sizes)` 三元组（aug.py:165 解包两个会报错）
+  - `self.data.keys` 在 PyG≥2.4 变为方法 `keys()`（aug.py:188, 209）
+  - `self.data.__num_nodes__`（2.x 无此属性，hasattr 为 False，无害）；`__cat_dim__(key, item)` 签名可用
+  - `self.data` → `_data` 弃用警告
+- `url` 指向已失效的 `ls11-www.cs.tu-dortmund.de`（aug.py:61）。可手动把 raw 文件放到 `data/<DS>/<DS>/raw/`，不改代码。
+- 已有 processed 文件若来自旧版 PyG 不能复用；torch≥2.6 的 `torch.load` 默认 `weights_only=True`，加载 pickled Data 会失败（aug.py:73）。
+- 额外依赖：sklearn、seaborn、pandas、matplotlib、tqdm。
+- 训练/评估协议（保持原样）：go.sh 5 seed，lr 0.01，3 层 GIN，hidden 32，20 epoch，batch 128，T=0.2；第 10、20 epoch 各做一次 SVC（GridSearch C∈{1e-3..1e3}，10 折）；结果以 JSON 追加到 `logs/log_<DS>_<aug>`。
+
+#### semisupervised_TU（原 torch 1.4 + PyG 1.1.0；难度：中，API 断点最多）
+- `add_self_loops` 在 1.1 只返回 edge_index，≥1.3 返回 `(edge_index, weight)` 元组：`gcn_conv.py:83`、`feature_expansion.py` 的 `norm()` 会把元组当 edge_index。
+- `FeatureExpander.__init__`: `super().__init__('add', 'source_to_target')`（feature_expansion.py:27），2.x 的 `flow` 只能用关键字传。
+- `from torch_scatter import scatter_add`（gcn_conv.py、feature_expansion.py）：需要装 torch_scatter，或改用 `torch_geometric.utils.scatter`。
+- `from torch_geometric.data import DataLoader, DenseDataLoader`（两个 train_eval.py:9）。
+- `TUDatasetExt.get()` 重写（pre-training/tu_dataset.py:56-72）：同上，`keys` 和 `__num_nodes__` 有变化。
+- **语义陷阱1**：finetuning `k_fold` 里的 `dataset[idx_train].data.y`（finetuning/train_eval.py:181）。1.x 的子集会重新 collate，`.data.y` 就是子集的 y；2.x 的子集共享完整存储，`.data.y` 是全量 y，会与 X 长度不一致而报错。改法要保证"取子集的 y、顺序一致"。
+- **语义陷阱2**：`dataset.shuffle()`。1.x 是重新 collate 出的独立副本，2.x 是共享存储的索引视图。`mask_nodes` 原地写 `data.x[idx_mask]=...`（tu_dataset.py:278），在 2.x 下 dataset1 那一侧会写回原数据集，污染跨 epoch 累积。移植时必须保留 1.x 的"每 epoch 独立副本"语义（例如在 get 里对切片 clone），并作为一条改动记录。
+- `TUDatasetExt.url` 同样已失效；`nx.pagerank_numpy` 在 networkx≥3 已删除（只在 feat_str 含 `cent` 时调用，默认不用）；`torch.tensor(tensor)` 只会警告。
+- 特征：ResGCN 用 `deg+odeg100`（REDDIT、DD 用 `odeg10`），processed 文件名为 `data_<feat>.pt`。
+- 协议（保持原样）：
+  - 预训练：用**全部图**（fold 循环第一次就 break），100 epoch，每 20 epoch 存 `models/<DS>_<a1>_<r1>_<a2>_<r2>_<ep>_<lr>_<suffix>.pt`；loss 追加到 `logs/<DS>_<a1>_<r1>_<a2>_<r2>_cl_log`，文件名不含 suffix，5 次运行写在同一个文件里。
+  - 微调：**总是**加载预训练模型（train_eval.py:97）。10 折，100 epoch，lr 0.001。`test_max` 取"10 折平均测试准确率最高的 epoch"。结果追加到 `logs/cl_<DS>_log_<semi_split>`，格式为 `aug1 aug2: acc std`，行内没有 ratio 和 suffix。
+  - **全目录没有任何随机种子设置**，suffix 只是运行编号。
+
+#### transferLearning_MoleculeNet_PPI/chem（原 torch 1.0.1 + PyG 1.0.3 + rdkit 2019；难度：中高）
+- `MessagePassing.propagate(self.aggr, edge_index, ...)` 是旧签名（model.py:49,101,148,196）。2.x 写成 `propagate(edge_index, ...)`，aggr 放进 `super().__init__(aggr=...)`。
+- `add_self_loops` 返回元组（model.py:39,87,137,184）。
+- `data.cat_dim(key, item)`（loader.py:299 及 `MoleculeDataset.get`）→ `__cat_dim__`；`self.data.keys` 同上。
+- `torch_scatter`、`torch_geometric.data.DataLoader`、`GlobalAttention`（2.x 已弃用，但仍存在）。
+- `batch.py` / `dataloader.py`（BatchMasking 等）只给其它基线用，GraphCL 路径不经过。
+- 数据：snap pretrain-gnns 的 chem_dataset.zip 里带有旧版 PyG 生成的 `processed/geometric_data_processed.pt`。新版不能直接用，需要用 rdkit 从 raw 重新 process；ZINC 200 万分子耗时较长。不删原目录，具体怎么处理见 §4 第5条。
+- `torch.load` 的 weights_only 问题同上；需要装 tensorboardX；rdkit 新版本 `GetMorganFingerprintAsBitVect` 会报弃用警告。
+- 官方 checkpoint `models_graphcl/graphcl_80.pth`（以及 20/40/60）是 torch 1.0.1 的旧序列化格式，新版 torch 应能加载，阶段C-2 验证 strict load。
+- **覆盖风险**：`pretrain_graphcl.py:177` 把模型存到 `./models_graphcl/graphcl_<ep>.pth`，**会覆盖仓库自带的官方 checkpoint**。自己预训练前必须先备份官方文件。
+- 协议（保持原样）：
+  - 预训练：`range(1, epochs)`，实际跑 99 个 epoch；batch 256，lr 1e-3，5 层 GIN，emb 300，mean pool，T=0.1，seed 0，num_workers 8。
+  - 微调：finetune.sh 用 scaffold 划分，runseed 0–9，100 epoch。`result.log` 记录的是**最后一个 epoch** 的 test ROC-AUC（finetune.py:217）。
+
+#### semisupervised_MNIST_CIFAR10（原 DGL 0.4.x + benchmarking-gnns；难度：高）
+- DGL 旧 API：
+  - `dgl.DGLGraph()` + `add_nodes/add_edges` 逐步构图
+  - `fn.copy_src`（新版已删，改为 `copy_u`；只在 gcn/graphsage 层使用，GIN 用的是 `copy_u`）
+  - `dgl.transform.add_self_loop`、`dgl.backend.zerocopy_to_numpy`、`batch_num_nodes`（属性→方法）
+  - `aug_drop_add_link` 中 `edge_ids(u,v)` 后接 `.size(0)` / `.item()`。新版 DGL 对标量返回 0 维张量，边不存在时会报错。
+- 数据：benchmarking-gnns 的 `MNIST.pkl`/`CIFAR10.pkl` 里是用旧 DGL pickle 的图，新 DGL 可能无法反序列化，需要从原始超像素 pkl 重新生成（数据准备工作，不涉及算法）。
+- `ReduceLROnPlateau(verbose=True)` 在新版 torch 已弃用或删除。
+- 预训练（GIN = `--config 1`）：80 epoch，temp 0.5。loss 是对称 InfoNCE（行、列 LogSoftmax，**分母包含正样本**，与 TU 版的写法不同）。checkpoint 存到 `pre-training/001_contrastive_models/<DS>/<aug>_head/<MODEL>/epoch_N.pkl`，只保留最近 2 个。
+- 微调：
+  - **标签率写死** `training_set_size = 0.1`（finetuning/data/superpixels.py:282），只能跑 10%。
+  - 加载路径是 `finetuning/001_contrastive_models/<DS>/<aug_type_list[--aug]>_head/...`，`--aug 0` 对应目录名 `drop_nodes`。预训练存的目录名是 `nn`，而且工作目录不同，**路径对不上**，需要复制或软链 checkpoint（不改代码）。
+  - `glob(...)[-1]` 不排序，可能取到倒数第二个 epoch。
+  - 读 config 跑 1000 epoch，lr 降到 min_lr 时提前停止，报告最终的 "Test Accuracy"。
+
+### 1.5 表B 的 baseline / Aug. 没有现成入口
+- `finetuning/main_cl.py` 和 `main.py` 都会无条件 `load_state_dict(torch.load(model_PATH))`。`main.py` 是 GAE/Infomax 用的，路径指向 `../../gfn-*`，仓库里没有这些文件。
+- 仓库中**没有**"从零训练（baseline）"和"只增强不对比（Aug.）"的入口，要实现必须新增代码。由你决定，见 §4。
+- MNIST 微调不加 `--load_model` 时会打印 "Test baseline!"，即从零训练，所以 MNIST 有 baseline 入口；Aug. 同样没有。
+
+## 2. 改动记录
+| 文件 | 原写法 | 新写法 | 原因 |
+|---|---|---|---|
+| （暂无，阶段0 未改代码） | | | |
+
+## 3. 疑似问题（按规则不修，等你决定）
+1. **subgraph 邻居集合不扩张**：`idx_neigh.union(...)` 结果没有赋值回去，"随机游走"退化为"起点 + 其 1 跳邻居"。见 unsupervised_TU/aug.py:371、semisupervised_TU/pre-training/tu_dataset.py:251、chem/loader.py 的 subgraph。上游 commit d5729ee 只修了 bio/loader.py。
+2. **增强强度不一致**：unsupervised_TU 中 dnodes/pedges/mask 写死为 10%，subgraph 为保留 20%；而论文说默认 0.2。在 TU、chem 中，subgraph 的 ratio 含义是"保留比例"，dropN 的 ratio 含义是"丢弃比例"。
+3. unsupervised_TU 的 pedges 只删边不加边（`idx_add` 算出来但没用上，aug.py:338-345）。
+4. unsupervised_TU `get()` 的自环：`node_num = edge_index.max()` 没有 +1，最后一个节点不加自环（aug.py:227-229）。另外原图视图带自环；增强视图在 dnodes/subgraph/random* 时被去掉自环（gsimclr.py:224），pedges/mask_nodes 时不去，两视图不对称。
+5. unsupervised_TU 对非生化数据集把 x 置为全 1，`slices['x']` 用 edge_index 推出来，末尾的孤立节点会被漏掉（aug.py:80-94）。
+6. 半监督 TU 的 permE 加入的随机边是单向的，可能有自环或重复边；maskN 用的是均值特征，unsupervised 用的是 N(0.5,0.5) 噪声，MNIST 用的是 0，三者不同。
+7. chem 的 `permute_edges` 不更新 edge_attr，`mask_nodes` 对 Long 型 x 求 mean 会报错。这两个都不在 `random` 里，不影响表C。
+8. **（待阶段1验证）chem 两个视图可能相同**：两个 DataLoader 都用 `num_workers=8`，增强用的是 `np.random`。旧版 torch（1.0.1）的 worker 不重设 numpy 种子：两个 loader 的 worker 从同一个父进程状态 fork，处理相同的 batch 序列，可能得到完全相同的增强，并且每个 epoch 重复。据我所知新版 torch（≥1.9）会给 worker 设 numpy 种子，那么移植后两个视图会不同，即**新旧环境语义不一致**。这个结论基于我对 torch 内部的记忆，未实测。阶段C 可以用 1 个 batch 比较 batch1/batch2 的节点数来确认。
+9. 半监督 TU 预训练用了全部图（包括各折测试集），微调用 `test_max` 选 epoch，属于偏乐观的协议。按原样保留，只做记录。
+10. 半监督 TU 没有设置任何种子，结果不可严格复现。
+11. MNIST `--drop_percent` 参数无效；微调标签率写死 10%。
+
+## 4. 需要你决定的事项
+1. **表B 的 baseline / Aug. 怎么跑**：仓库里没有入口。可选做法：给 `main_cl.py` 加一个跳过 `load_state_dict` 的开关作为 baseline；Aug. 需要新写"增强后的数据做有监督训练"。两者都属于新增代码。
+2. **表A、表B 各数据集用 random2/3/4 的映射**：见 §1.3。IMDB-B、RDT-M5K、GITHUB 是推断的。
+3. **表B 的 lr / model_epoch 网格搜索**：论文对 3 种 lr × 5 个 epoch 做了网格搜索。是否只用默认值 lr=0.001、epoch=100？
+4. **MNIST/CIFAR10 1% 标签**：需要把 `training_set_size` 改成 0.01（改评估参数）。或者只做 10%。
+5. **chem 数据重新处理**：zip 里旧的 processed 目录要移到 `processed_old/`（不删），然后重新 process。是否同意？
+6. §3 第 8 条若被证实，移植后的结果对应的是"两视图不同"的语义，与原环境可能不同。是否要额外处理？
