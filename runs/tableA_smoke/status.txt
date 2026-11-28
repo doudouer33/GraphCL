@@ -1,0 +1,2 @@
+MUTAG random2 EXIT=0
+IMDB-BINARY random4 EXIT=0

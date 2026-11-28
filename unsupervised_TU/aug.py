@@ -162,7 +162,7 @@ class TUDataset_aug(InMemoryDataset):
         os.rename(osp.join(folder, self.name), self.raw_dir)
 
     def process(self):
-        self.data, self.slices = read_tu_data(self.raw_dir, self.name)
+        self.data, self.slices, _ = read_tu_data(self.raw_dir, self.name)
 
         if self.pre_filter is not None:
             data_list = [self.get(idx) for idx in range(len(self))]
@@ -182,10 +182,12 @@ class TUDataset_aug(InMemoryDataset):
     def get_num_feature(self):
         data = self.data.__class__()
 
-        if hasattr(self.data, '__num_nodes__'):
-            data.num_nodes = self.data.__num_nodes__[0]
+        if hasattr(self.data, '_num_nodes'):
+            data.num_nodes = self.data._num_nodes[0]
 
-        for key in self.data.keys:
+        for key in self.data.keys():
+            if key not in self.slices:
+                continue
             item, slices = self.data[key], self.slices[key]
             if torch.is_tensor(item):
                 s = list(repeat(slice(None), item.dim()))
@@ -203,10 +205,12 @@ class TUDataset_aug(InMemoryDataset):
     def get(self, idx):
         data = self.data.__class__()
 
-        if hasattr(self.data, '__num_nodes__'):
-            data.num_nodes = self.data.__num_nodes__[idx]
+        if hasattr(self.data, '_num_nodes'):
+            data.num_nodes = self.data._num_nodes[idx]
 
-        for key in self.data.keys:
+        for key in self.data.keys():
+            if key not in self.slices:
+                continue
             item, slices = self.data[key], self.slices[key]
             if torch.is_tensor(item):
                 s = list(repeat(slice(None), item.dim()))

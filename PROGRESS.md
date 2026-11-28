@@ -9,7 +9,7 @@
 ## 节点清单
 - [x] 阶段0 只读调研，写好 PORTING_NOTES.md
 - [x] 环境 graphcl 搭好
-- [ ] 表A：MUTAG 冒烟测试通过
+- [x] 表A：MUTAG 冒烟测试通过（另加 IMDB-BINARY/random4）
 - [ ] 表A：8 个数据集全量
 - [ ] 表B(TU)：冒烟测试通过
 - [ ] 表B(TU)：全量
@@ -28,3 +28,4 @@
 - 2026-11-28 — 阶段0 只读调研：读完 unsupervised_TU / semisupervised_TU / chem / MNIST_CIFAR10 的增强与训练代码及论文正文+附录 — 无训练数字；确认 semi_split 10→10%、100→1%（训练折的比例）；发现 baseline/Aug. 无入口、subgraph 邻居不扩张等，见 PORTING_NOTES.md §3/§4 — 下一步：等待 §4 决定，搭 graphcl 环境
 - 2026-11-28 — 搭 graphcl 环境：torch 2.5.1+cu124、PyG 2.6.1、torch_scatter 2.1.2、rdkit 2026.09.2，版本见 PORTING_NOTES §0 — 导入与 GPU 自检通过（scatter_add、GINConv 在 cuda 上可跑）— 下一步：后台下载 chem 数据、备份官方 checkpoint、移植 unsupervised_TU
 - 2026-11-28 — 后台下载 chem_dataset.zip（tmux dl_chem）；备份官方 checkpoint graphcl_{20,40,60,80}.pth → chem/models_graphcl_official/，sha256 与原文件一致（graphcl_80: cc8f685a…）— 下一步：列 unsupervised_TU 改动清单，等确认
+- 2026-11-28 — 移植 unsupervised_TU（aug.py 4 类改动，见 PORTING_NOTES §2）；冒烟测试（go.sh 同款命令，种子 0，日志 runs/tableA_smoke/）— MUTAG/random2: ep10 `0.8780701754385966 0.856140350877193`，ep20 `0.861111111111111 0.8994152046783626`；IMDB-BINARY/random4: ep10 `0.701 0.7070000000000001`，ep20 `0.713 0.714`（每行为 SVC val、test 准确率）— 下一步：表A 8 个数据集 × 5 种子全量

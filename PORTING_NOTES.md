@@ -15,7 +15,7 @@
 | rdkit | 2026.09.2（pip） |
 | tensorboardX | 2.6.5 |
 
-- 选 torch 2.5.1 而非 ≥2.6：`torch.load` 在 2.6 起默认 `weights_only=True`，会挡住加载 pickled 的 PyG Data；用 2.5.1 可少改代码。
+- **torch 锁定在 2.5.1，不要升级。** 原因：torch 2.6 起 `torch.load` 默认 `weights_only=True`，各目录用 `torch.load` 读回 pickled 的 PyG `Data`/`(data, slices)`（如 unsupervised_TU/aug.py:73、chem/loader.py）会直接失败。留在 2.5.1 可以避免改这些行（2.5.1 只打印 FutureWarning）。
 - PyG 2.6.1 下 `Data.keys` 已经是方法 `keys()`。
 - 完整清单：`env_graphcl_freeze.txt`。
 
@@ -124,7 +124,16 @@
 ## 2. 改动记录
 | 文件 | 原写法 | 新写法 | 原因 |
 |---|---|---|---|
-| （暂无，阶段0 未改代码） | | | |
+| unsupervised_TU/aug.py:165 (`process`) | `self.data, self.slices = read_tu_data(self.raw_dir, self.name)` | `self.data, self.slices, _ = read_tu_data(self.raw_dir, self.name)` | PyG 2.x 的 `read_tu_data` 多返回 `sizes`。**不影响语义**：已对比 1.6.0 与 2.6.1 源码，x/edge_index/edge_attr/y 的构造相同 |
+| unsupervised_TU/aug.py:188, 211 (`get_num_feature`, `get`) | `for key in self.data.keys:` | `for key in self.data.keys():` | PyG 2.x 中 `keys` 变为方法。**不影响语义** |
+| unsupervised_TU/aug.py 同上两处循环体首行 | （无） | `if key not in self.slices:` / `continue` | PyG 2.x 对无节点特征的数据集会在 data 中多存一个总数 `num_nodes` 键（无切片），`get()` 会 KeyError；1.6 无此键。跳过后被切的键与 1.6 相同。**不影响语义** |
+| unsupervised_TU/aug.py:185-186, 206-207 | `hasattr(self.data, '__num_nodes__')` / `self.data.__num_nodes__[idx]`（get_num_feature 中为 `[0]`） | `hasattr(self.data, '_num_nodes')` / `self.data._num_nodes[idx]` | 1.6 存每图节点数的属性 `__num_nodes__` 在 2.x 改名为 `_num_nodes`（仅 x 为 None 时存）。**为保持 1.6 语义而改**：不改不报错，但 get() 不再显式设置每图节点数。有 x 的数据集两版本本就相同 |
+
+**不改的（unsupervised_TU）**：`from torch_geometric.data import DataLoader`（2.6 仍是可用的弃用别名；按位置 collate `(data, data_aug)` 与 1.6 相同）；失效下载地址（改为手动从 `https://www.chrsmrrs.com/graphkerneldatasets/<DS>.zip` 解压到 `unsupervised_TU/data/<DS>/<DS>/raw/`）；`torch.load`（torch 2.5.1）；`dataset.shuffle()`（1.6 也是共享存储的视图，且本目录增强都作用在 deepcopy 上）。
+
+**核对（2026-11-28）**：
+- 无节点特征的数据集，PyG 2.6 记录的每图真实节点数 `_num_nodes` 与原代码由 edge_index 推出的 x 行数逐图比较：IMDB-BINARY 1000/1000、REDDIT-BINARY 2000/2000、COLLAB 5000/5000、REDDIT-MULTI-5K 4999/4999 **全部一致**，§3 第5条在这四个数据集上不实际触发。
+- 2E/N 复核 §1.3 映射：MUTAG 2.21、NCI1 2.16、PROTEINS 3.73、DD 5.03、COLLAB 65.97、IMDB-BINARY 9.76、REDDIT-BINARY 2.32、REDDIT-MULTI-5K 2.34 → COLLAB/IMDB-B 稠密（random4），REDDIT-B/M5K 稀疏（random3），映射成立。
 
 ## 3. 疑似问题（按规则不修，等你决定）
 1. **subgraph 邻居集合不扩张**：`idx_neigh.union(...)` 结果没有赋值回去，"随机游走"退化为"起点 + 其 1 跳邻居"。见 unsupervised_TU/aug.py:371、semisupervised_TU/pre-training/tu_dataset.py:251、chem/loader.py 的 subgraph。上游 commit d5729ee 只修了 bio/loader.py。
