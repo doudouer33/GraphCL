@@ -6,6 +6,8 @@
 - 阶段：表A 全量运行中（6/8 完成）；chem 移植已改入仓库，数据已转换（PORTING_NOTES §4 第9、10条）
 - 正在后台跑的任务：
   - tmux `tableA`（8 个窗口）：表A 全量，每个数据集 `./go.sh 0 <DS> <AUG>`，日志 `runs/tableA/<DS>_<AUG>.log`，跑完生成 `<DS>_<AUG>.done`（EXIT=0 为正常）。启动脚本 `runs/tableA/launch.sh`。全部跑完后执行 `python tools/collect_tableA.py` 生成 results/tableA.csv
+  - tmux `tableC_pretrain`：ZINC 预训练（README 命令原样），日志 `runs/tableC_pretrain/pretrain.log`，跑完生成 `pretrain.done`。会覆盖 chem/models_graphcl/graphcl_{20,40,60,80}.pth（**不要 git add**），官方备份在 models_graphcl_official/。启动脚本 `runs/tableC_pretrain/launch.sh`
+  - tmux `tableC_ft`（16 个窗口）：No Pre-Train 和官方 graphcl_80（用备份路径）× 8 个数据集，每个 10 个 runseed × 100 epoch；目录 `runs/tableC_ft/<method>/<DS>/`（run.log、result.log、run.done）。启动脚本 `runs/tableC_ft/launch.sh`
 - 卡住的问题：无
 ## 节点清单
 - [x] 阶段0 只读调研，写好 PORTING_NOTES.md
@@ -15,9 +17,9 @@
 - [ ] 表B(TU)：冒烟测试通过
 - [ ] 表B(TU)：全量
 - [ ] 图1：NCI1 + COLLAB
-- [ ] 表C：No Pre-Train 微调跑通
+- [x] 表C：No Pre-Train 微调跑通（冒烟测试；全量在跑）
 - [ ] 表C：官方 checkpoint 微调验证
-- [ ] 表C：ZINC 预训练已挂上
+- [x] 表C：ZINC 预训练已挂上
 - [ ] 表C：自训模型微调 8 个数据集
 - [ ] 图2：permE × {NCI1, COLLAB}
 - [ ] 环境 graphcl-dgl 搭好
@@ -38,3 +40,4 @@
 - 2026-11-28 21:50 — chem 移植试跑（scratchpad 副本，仓库未改）：model.py 4 个 Conv 改为 `super().__init__(aggr=aggr, flow='target_to_source', node_dim=0)` + `add_self_loops(...)[0]` + `propagate(edge_index, ...)`；与按 PyG 1.0.3 源码手写的参考实现在非对称图上逐元素比较，GIN/GCN/SAGE/GAT 的 max|diff| 都是 0；官方 graphcl_80.pth strict load `<All keys matched successfully>`（57/57 个键）。loader.py `keys()`、`__cat_dim__`。数据：用新 rdkit 重新 process 时，tox21/hiv/clintox/sider 报错，toxcast 分子数 8579≠8576，bbbp/bace/muv 有少量分子边属性不同（ZINC 前 10 万中有 11 个）；改为把 processed_old 转换成新格式（ZINC 37 s，8 个下游数据集 7 s，图数与原文件一致）。scaffold 划分在 tox21/hiv 上有 15 个 SMILES 无法被新 rdkit 解析，splitters.py 加兜底后 8 个数据集微调各 1 epoch 都能跑通。ZINC 重新 process 实测 2 万分子 16.3 s、10 万分子 87.1 s，估算全量约 30 min。预训练 1 epoch 用时 437 s（loss 4.669170880216987，峰值内存 10.5 GB），估算 99 epoch 约 12 h。两视图实测不相同 — 下一步：等用户确认改动清单和数据处理方式
 - 2026-11-28 22:01 — 用户确认 chem 改动 1–6 和方案 A（§4 第9、10条，第5条作废）。model.py/loader.py/splitters.py 改入仓库（与 scratchpad 中测试过的文件逐字节相同），新增 tools/convert_chem_processed.py；转换 zinc_standard_agent + 8 个下游数据集的 processed_old → processed/，用时 25.5 s，新增 4.8G（磁盘剩 133G），图数：ZINC 2000000、bbbp 2039、tox21 7831、toxcast 8576、sider 1427、clintox 1477、muv 93087、hiv 41127、bace 1513（runs/chem_convert/convert.log）— 下一步：把等价性测试搬到 tests/chem/ 并在仓库代码上重跑
 - 2026-11-28 22:04 — 等价性测试搬进 tests/chem/（check_model、check_flow_control、two_view_probe、check_scaffold_fallback，说明见 tests/chem/README.md），在仓库代码上重跑，日志 runs/chem_tests/：4 个 Conv 的 max|new-ref| 都是 `0.000e+00`；官方 graphcl_80 strict load `<All keys matched successfully>`（57/57）；flow 对照：对称图 `0.0`、非对称图 `1.876882553100586`；两视图在 nw=8/0 下前 16 个 batch 中相同的个数都是 0；走 scaffold 兜底的分子总数 15（tox21 8、hiv 7），其余分子与原路径结果不同的个数为 0 — 下一步：tmux 挂 ZINC 预训练
+- 2026-11-28 22:28 — 表C 后台任务：ZINC 预训练 22:04:37 启动；epoch 1（无微调并行）`7813it [07:01]`，loss `4.673534254586515`；22:12:09 启动 16 个微调后，epoch 2 为 `7813it [11:54]`。微调前 729 s 的速度（s/epoch）：bace 3.9、bbbp 4.2、clintox 3.5、sider 3.7、tox21 11.6/13.3、toxcast 15.8/17.8、hiv 66.3/72.9、muv 182.2（官方/No Pre-Train），无报错。按当前速度：小数据集 1–5 h，hiv 约 18–20 h，muv 约 50 h（小数据集跑完后会变快）；预训练前期约 12 min/epoch，预计 11-29 下午到傍晚跑完，epoch 80 的 checkpoint 会更早出来 — 下一步：微调全部完成后写 collect 脚本汇总到 results/tableC.csv；预训练出 graphcl_80 后跑自训模型微调
