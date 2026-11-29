@@ -8,3 +8,5 @@ semisupervised_TU/finetuning/data/
 semisupervised_MNIST_CIFAR10/*/data/superpixels/
 runs/download_*/
 __pycache__/
+semisupervised_TU/pre-training/models/
+tests/semisupervised_TU/_ref/

@@ -24,7 +24,7 @@ class FeatureExpander(MessagePassing):
     def __init__(self, degree=True, onehot_maxdeg=0, AK=1,
                  centrality=False, remove_edges="none",
                  edge_noises_add=0, edge_noises_delete=0, group_degree=0):
-        super(FeatureExpander, self).__init__('add', 'source_to_target')
+        super(FeatureExpander, self).__init__('add', flow='source_to_target')
         self.degree = degree
         self.onehot_maxdeg = onehot_maxdeg
         self.AK = AK
@@ -152,7 +152,7 @@ class FeatureExpander(MessagePassing):
         assert edge_weight.size(0) == edge_index.size(1)
 
         edge_index, edge_weight = remove_self_loops(edge_index, edge_weight)
-        edge_index = add_self_loops(edge_index, num_nodes=num_nodes)
+        edge_index = add_self_loops(edge_index, num_nodes=num_nodes)[0]
         # Add edge_weight for loop edges.
         loop_weight = torch.full((num_nodes, ),
                                  diag_val,

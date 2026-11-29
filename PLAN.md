@@ -37,6 +37,7 @@ ZINC 预训练耗时最长，表C 的微调流程一跑通就立刻挂上。
 - 图1/图2 的"从零训练"参考线 = 表B 的 1% baseline（5 个 suffix 的均值），不单独再跑。
 - 图2 比例 0.20 那一点与图1 的 (none, permE) 格子是同一配置；比例 0 应与 none×none 格子接近（自查用）。仍按每点 1 次单独跑，不复用。
 - 其余数据集（PROTEINS、DD、RDT-B、RDT-M5K、GITHUB 的 10%，GITHUB 的 1%，图1 的 PROTEINS/RDT-B，图2 的 maskN）等最小版完成后再补。
+- **以后加做时的标签率**（PORTING_NOTES §5）：图2 的 maskN × RDT-B 参考线对应 **10%** 标签（论文 86.63）；maskN × COLLAB 为 1%；图1 的 PROTEINS、RDT-B 为 10%。
 
 ## 图1 增强配对热力图（论文图 2）——`semisupervised_TU/`
 - 官方 `finetuning/run.sh` 已实现：参数 2 取 0–24，对应 {none, dropN, permE, maskN, subgraph} 两两组合
@@ -57,7 +58,7 @@ ZINC 预训练耗时最长，表C 的微调流程一跑通就立刻挂上。
 ## 图2 增强强度曲线（论文图 4）——`semisupervised_TU/`
 - 视图A 为原图（none），视图B 用一种增强，比例 0 / 0.05 / 0.10 / 0.15 / 0.20；同时画从零训练的参考线
 - 最低：permE × {NCI1, COLLAB}（10 组）
-- 可选：maskN × {RDT-B, COLLAB}
+- 可选：maskN × {RDT-B（10% 标签）, COLLAB（1% 标签）}
 - 自查：比例 0 处应和热力图 none × none 那一格一致
 ## 表B 补充：MNIST / CIFAR10——`semisupervised_MNIST_CIFAR10/`
 - 环境 `graphcl-dgl`，按 benchmarking-gnns 搭环境、下载数据

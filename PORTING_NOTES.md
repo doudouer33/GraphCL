@@ -186,6 +186,10 @@
 10. **splitters.py 兜底改动同意**，在 §2 注明为已知残余差异（tox21/hiv 15 个分子的 scaffold 分组，旧 rdkit 下无法验证）。chem 改动 1–6 全部同意。
 11. **表C 去掉 hiv 和 muv**（2026-11-28 22:58，用户决定）：理由是算力有限（并行时 muv 约 182 s/epoch，10 runseed × 100 epoch 估计约 50 h；hiv 约 18–20 h）。表C 只报 BBBP、Tox21、ToxCast、SIDER、ClinTox、BACE 6 个数据集；No Pre-Train、官方 graphcl_80、自训模型的微调都只跑这 6 个。已启动的 4 个任务（tmux tableC_ft 的 nopr_hiv/nopr_muv/grap_hiv/grap_muv）在 22:58:24 停止，停止时都还在 runseed 0（hiv 43/44 epoch，muv 19/19 epoch），result.log 没有记录；run.log 保留在 runs/tableC_ft/<method>/{hiv,muv}/，并写了 run.stopped 标记。报告中表C 的平均值只按这 6 个数据集计算。
 
+12. **表B baseline / Aug. 的实现**（2026-11-30 用户确认）：baseline = `main_cl.py --from_scratch`，结果写 `logs/scratch_<DS>_log_<split>`；Aug. = 从零训练 + 只对训练集增强，增强池与 GraphCL 相同、不含"不增强"，验证/测试不增强。**Aug. 是本项目的设计，论文没有给出实现。** 先写测试证明同种子下与 pre-training `get()` 输出一致，再用于实验。见 §7。
+13. **semisupervised_TU 移植改动 1–8 全部同意**（2026-11-30），测试放 `tests/semisupervised_TU/`，raw 用软链接。
+14. **图2 用 1% 标签**（2026-11-30 用户确认）；以后加做 maskN × RDT-B 时参考线对应 10% 标签。
+
 ## 5. 论文基线核对：热力图/强度曲线的"从零训练"基线（2026-11-30）
 来源：arXiv:2010.13902v3 PDF（12 页），用 `pdftotext -layout` 抽取表3，并把第 7 页渲染成图片核对图4。
 
@@ -215,8 +219,9 @@
 3. 图1/图2 的参考线直接用表B 的 1% baseline（5 个 suffix 的均值），与论文做法一致。
 4. 附带发现：论文图4 中 NCI1 的 permE 曲线在 0–20% 全部**低于**从零训练（约 58–59.5 vs 60.72），复现时如果出现同样的情况，属于正常现象。
 
-## 6. semisupervised_TU 移植改动清单（2026-11-30，scratchpad 试跑通过，**待用户确认，仓库代码未改**）
-参考实现 = 原代码一行不改 + PyG 1.1.0 源码（`pip download torch_geometric==1.1.0`），测试脚本和说明见 scratchpad `tests_semi/`（确认后搬到 `tests/semisupervised_TU/`）。
+## 6. semisupervised_TU 移植改动清单（2026-11-30 scratchpad 试跑通过；**2026-11-30 用户确认 1–8 全部同意，已改入仓库**，与 scratchpad 测试版本逐字节相同）
+参考实现 = 原代码一行不改 + PyG 1.1.0 源码（`pip download torch_geometric==1.1.0`）。测试在 `tests/semisupervised_TU/`（`setup_ref.sh` 建参考环境，`run_all.sh` 跑全部，日志 `runs/semiTU_tests/`）。
+raw 数据：`semisupervised_TU/{pre-training,finetuning}/data/{NCI1,COLLAB}/<DS>/raw` 是指向 `unsupervised_TU/data/<DS>/<DS>/raw` 的相对软链接（用户同意）；`pre-training/models/` 加入 .gitignore。
 
 | # | 文件 | 原写法 | 新写法 | 原因 | 是否影响语义 |
 |---|---|---|---|---|---|
@@ -230,3 +235,15 @@
 | 8 | finetuning/train_eval.py:181（`k_fold`，**语义陷阱1**） | `skf_semi.split(..., dataset[idx_train].data.y)` | `skf_semi.split(..., dataset.data.y[idx_train])` | 1.1.0 的 `dataset[idx]` 重新 collate，`.data.y` 就是子集的 y（按 idx 顺序）；2.x 的子集共享存储，`.data.y` 是全量 y（长度 4110），sklearn 报 `ValueError: Found input variables with inconsistent numbers of samples: [100, 4110]` | 不影响（测试3：NCI1/COLLAB × semi_split 10/100，10 折的 train/test/val 下标和子集内容与 1.1.0 全部相同） |
 
 **不改的**：`from torch_geometric.data import DataLoader, DenseDataLoader`（2.6 仍可用的弃用别名，collate 结果与 1.1.0 Batch 逐元素相同）；`from torch_scatter import scatter_add`（已装 torch_scatter 2.1.2，签名兼容）；失效的下载地址（raw 文件手动放到 `<目录>/data/<DS>/<DS>/raw/`，2.x 的 raw_dir 比 1.1.0 多一层 `<DS>`）；`torch.tensor(tensor)`（只警告）；`nx.pagerank_numpy`（只在 feat_str 含 `cent` 时调用，不用）；`torch.load`（torch 2.5.1）；`dataset.data.edge_attr = None`（2.x 仍可用，NCI1/COLLAB 没有边属性）。finetuning 的 `TUDatasetExt` 没有重写 `get()`，用 2.x 自带的，测试1 逐图相同。
+
+## 7. 新增代码（不属于移植；2026-11-30 用户确认设计）
+**说明：表B 的 Aug. 的实现是本项目的设计，论文没有给出。** 论文表3 只写了 "baseline and Aug. represents training from scratch without and with augmentations"，§5 写 "with augmentation (without contrasting)"，没有说明增强池、抽样方式、作用于哪些数据。
+
+| 文件 | 新增内容 | 说明 |
+|---|---|---|
+| finetuning/main_cl.py | `--from_scratch`（store_true）、`--aug_train`（默认 `none`）、`--aug_train_ratio`（默认 0.2）；`--aug_train` 必须和 `--from_scratch` 一起用；from_scratch 时 log_PATH 改为 baseline `logs/scratch_<DS>_log_<split>`、Aug. `logs/scratch_<aug>_<ratio>_<DS>_log_<split>`（行格式仍是原来的 `aug1 aug2: acc std`） | 不加这些参数时行为与原代码相同 |
+| finetuning/train_eval.py `cross_validation_with_val_set` | 新增参数 `from_scratch=False, aug_train='none', aug_train_ratio=0.2`；`from_scratch` 时跳过 `load_state_dict`；`aug_train != 'none'` 时把**训练子集**包成 `AugmentedDataset` | 验证集、测试集不变；模型（net_cl.ResGCN）、10 折划分、100 epoch、lr、test_max 选 epoch 全部不变 |
+| finetuning/aug_dataset.py（新文件） | `augment()` + `AugmentedDataset` | 增强函数直接从 `pre-training/tu_dataset.py` 加载；分发代码逐字复制自 pre-training `get()`（去掉 wdropN）；每次取图先 clone 再抽一次增强（每个 epoch 重新抽）；增强池与 GraphCL 相同（NCI1 random2、COLLAB random4），**不含"不增强"** |
+
+用法：baseline `python main_cl.py --dataset NCI1 --semi_split 100 --suffix 0 --from_scratch`；Aug. 再加 `--aug_train random2 --aug_train_ratio 0.2`（COLLAB 用 random4）。
+等价性测试：`tests/semisupervised_TU/check_aug_dataset.py`（同种子下与 pre-training `get()` 逐图相同，结果见 PROGRESS）。

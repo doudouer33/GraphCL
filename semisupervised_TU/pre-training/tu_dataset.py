@@ -47,7 +47,7 @@ class TUDatasetExt(TUDataset):
         self.aug = "none"
         self.aug_ratio = None
         super(TUDatasetExt, self).__init__(root, name, transform, pre_transform,
-                                           pre_filter, use_node_attr)
+                                           pre_filter, use_node_attr=use_node_attr)
 
     @property
     def processed_file_names(self):
@@ -60,7 +60,9 @@ class TUDatasetExt(TUDataset):
         if hasattr(self.data, '__num_nodes__'):
             data.num_nodes = self.data.__num_nodes__[idx]
 
-        for key in self.data.keys:
+        for key in self.data.keys():
+            if key not in self.slices:
+                continue
             item, slices = self.data[key], self.slices[key]
             if torch.is_tensor(item):
                 s = list(repeat(slice(None), item.dim()))
@@ -69,7 +71,7 @@ class TUDatasetExt(TUDataset):
                                                        slices[idx + 1])
             else:
                 s = slice(slices[idx], slices[idx + 1])
-            data[key] = item[s]
+            data[key] = item[s].clone() if torch.is_tensor(item) else item[s]
 
         if self.aug == 'dropN':
             data = drop_nodes(data, self.aug_ratio)

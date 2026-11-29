@@ -44,7 +44,7 @@ class TUDatasetExt(TUDataset):
                  processed_filename='data.pt'):
         self.processed_filename = processed_filename
         super(TUDatasetExt, self).__init__(root, name, transform, pre_transform,
-                                           pre_filter, use_node_attr)
+                                           pre_filter, use_node_attr=use_node_attr)
 
     @property
     def processed_file_names(self):
