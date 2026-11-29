@@ -180,3 +180,32 @@
 9. **chem 数据改用转换方案**（2026-11-28，取代第5条）：用 tools/convert_chem_processed.py 把 `processed_old/` 原样转换为 PyG 2.x 格式，不用新 rdkit 重新 process。理由：保留论文使用的原始数据；新 rdkit（2026.09）重新 process 会改变数据集本身（tox21/hiv/clintox/sider 报错；toxcast 8579≠8576；bbbp 15/2039、bace 4/1513、muv 17/93087、ZINC 前 10 万中 11 个分子的边属性不同）。
 10. **splitters.py 兜底改动同意**，在 §2 注明为已知残余差异（tox21/hiv 15 个分子的 scaffold 分组，旧 rdkit 下无法验证）。chem 改动 1–6 全部同意。
 11. **表C 去掉 hiv 和 muv**（2026-11-28 22:58，用户决定）：理由是算力有限（并行时 muv 约 182 s/epoch，10 runseed × 100 epoch 估计约 50 h；hiv 约 18–20 h）。表C 只报 BBBP、Tox21、ToxCast、SIDER、ClinTox、BACE 6 个数据集；No Pre-Train、官方 graphcl_80、自训模型的微调都只跑这 6 个。已启动的 4 个任务（tmux tableC_ft 的 nopr_hiv/nopr_muv/grap_hiv/grap_muv）在 22:58:24 停止，停止时都还在 runseed 0（hiv 43/44 epoch，muv 19/19 epoch），result.log 没有记录；run.log 保留在 runs/tableC_ft/<method>/{hiv,muv}/，并写了 run.stopped 标记。报告中表C 的平均值只按这 6 个数据集计算。
+
+## 5. 论文基线核对：热力图/强度曲线的"从零训练"基线（2026-11-30）
+来源：arXiv:2010.13902v3 PDF（12 页），用 `pdftotext -layout` 抽取表3，并把第 7 页渲染成图片核对图4。
+
+**表3 baseline 行原文**（列顺序：NCI1, PROTEINS, DD, COLLAB, RDT-B, RDT-M5K, GITHUB, MNIST, CIFAR10）：
+```
+     1% baseline     60.72±0.45        -            -        57.46±0.25        -            -         54.25±0.22     60.39±1.95    27.36±0.75
+     10% baseline    73.72±0.24   70.40±1.54   73.56±0.41    73.71±0.27   86.63±0.27   51.33±0.44     60.87±0.17     79.71±0.65    35.78±0.81
+```
+
+**图注原文**：这四个数字出现在**论文 Figure 2**（增强配对热力图，即本项目的"图1"）的图注，不在 Figure 4（本项目的"图2"）的图注里：
+> Figure 2: Semi-supervised learning accuracy gain (%) when contrasting different augmentation pairs, compared to training from scratch, under four datasets: NCI1, PROTEINS, COLLAB, and RDT-B. … The baseline training-from-scratch accuracies are 60.72%, 70.40%, 57.46%, 86.63% for the four datasets respectively.
+
+| 图注数字 | 数据集 | 在表3 中的位置 | 标签率 |
+|---|---|---|---|
+| 60.72 | NCI1 | 1% baseline | **1%** |
+| 70.40 | PROTEINS | 10% baseline（PROTEINS 没有 1% 行） | **10%** |
+| 57.46 | COLLAB | 1% baseline | **1%** |
+| 86.63 | RDT-B | 10% baseline（RDT-B 没有 1% 行） | **10%** |
+
+四个数字都能在表3 的 baseline 行中找到唯一匹配（NCI1 10% 为 73.72、COLLAB 10% 为 73.71，都对不上图注）。
+
+**Figure 4（本项目"图2"）**：图注只有"Performance versus augmentation strength…"，没有给出数字。把第 7 页渲染成图片后读出各子图的 "Train from scratch" 虚线：NCI1 约 60.7（y 轴 56–62）、COLLAB 约 57.5（y 轴 52–62）、RDT-B 约 86.6（y 轴 85–90）、COLLAB(maskN) 约 57.5。与上表的 1%/1%/10%/1% 一致。
+
+**结论**：
+1. 论文热力图中，NCI1 和 COLLAB 用 1% 标签（`--semi_split 100`），PROTEINS 和 RDT-B 用 10%（`--semi_split 10`）。最小版图1 用 NCI1+COLLAB 1%，与论文一致。
+2. 论文强度曲线 permE × {NCI1, COLLAB} 也是 1% 标签（参考线与 1% baseline 一致），最小版图2 用 `--semi_split 100`。以后补 maskN × RDT-B 时用 10%。
+3. 图1/图2 的参考线直接用表B 的 1% baseline（5 个 suffix 的均值），与论文做法一致。
+4. 附带发现：论文图4 中 NCI1 的 permE 曲线在 0–20% 全部**低于**从零训练（约 58–59.5 vs 60.72），复现时如果出现同样的情况，属于正常现象。
