@@ -18,6 +18,7 @@
 - **torch 锁定在 2.5.1，不要升级。** 原因：torch 2.6 起 `torch.load` 默认 `weights_only=True`，各目录用 `torch.load` 读回 pickled 的 PyG `Data`/`(data, slices)`（如 unsupervised_TU/aug.py:73、chem/loader.py）会直接失败。留在 2.5.1 可以避免改这些行（2.5.1 只打印 FutureWarning）。
 - PyG 2.6.1 下 `Data.keys` 已经是方法 `keys()`。
 - 完整清单：`env_graphcl_freeze.txt`。
+- **2026-11-30 追加 torchvision 0.20.1+cu124**（`pip install --no-deps torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124`，与 torch 2.5.1 配套，`--no-deps` 不动 torch）。原因：semisupervised_TU 两个目录的 `datasets.py` 都 `from image_dataset import ImageDataset`，后者顶层 `import torchvision`，不装的话 TU 数据集也无法导入。安装后 torch 仍为 2.5.1+cu124、PyG 2.6.1，`torch.cuda.is_available()` 为 True。
 
 ### graphcl-dgl
 （到 MNIST/CIFAR10 阶段再搭）
@@ -163,6 +164,10 @@
 11. MNIST `--drop_percent` 参数无效；微调标签率写死 10%。
 12. **unsupervised_TU 同一种子不能逐位复现**（2026-11-28 实测）：MUTAG/random2/seed 0，冒烟测试 ep20 为 `0.861111111111111 0.8994152046783626`，全量 go.sh 中同一命令 ep20 为 `0.8502923976608188 0.84093567251462`。原因在原代码：GIN 的 GPU scatter 聚合是非确定性的；`evaluate_embedding` 的 `StratifiedKFold(random_state=None)` 和 val 划分用的是训练结束后的全局 numpy 状态，训练中 np.random 的调用次数又依赖增强结果。按规则不修，报告以 5 个种子的均值 ± 标准差为准。
 
+13. 半监督 TU `pre-training/tu_dataset.py` 的 `TUDatasetExt.__init__` 接收 `aug`/`aug_ratio` 参数但直接写死为 `"none"`/`None`（实际增强由 train() 每个 epoch 设置，无影响）。
+14. 半监督 TU 的 GCNConv 在 `edge_norm=False` 时，PyG 1.1.0 的输出行数 = 最大目标下标 + 1，尾部没有入边的节点会被丢掉；新版输出全部 N 行。默认 `--edge_norm True`，ResGCN 不走这个分支，只做记录（tests 中有对照）。
+15. 半监督 TU 的结果文件不带 suffix/ratio：微调 `logs/cl_<DS>_log_<split>` 每行只有 `aug1 aug2: acc std`，预训练 `logs/<DS>_<a1>_<r1>_<a2>_<r2>_cl_log` 不含 suffix，并发运行时追加到同一个文件，无法区分是哪次运行。图2 的 5 个比例在微调日志里都是 `none permE: ...`。汇总时改用每次运行单独的 stdout 日志（`runs/<实验>/...log` 里的 `mid-result: ... test_acc=xx.xx ± x.xx` 行），不改代码。
+
 ## 4. 决定（2026-11-28 已确认）
 1. **表B baseline / Aug.**：都新增（**新增代码**，不属于移植改动）。baseline = `finetuning/main_cl.py` 加 `--from_scratch`，跳过 `load_state_dict`；Aug. = 从零训练 + 对训练集做增强，增强池同 GraphCL。**暂不实现，到表B 阶段再做。**
 2. **数据集 → random2/3/4 映射**：同意 §1.3。下载数据后用实际 2E/N 复核。
@@ -209,3 +214,19 @@
 2. 论文强度曲线 permE × {NCI1, COLLAB} 也是 1% 标签（参考线与 1% baseline 一致），最小版图2 用 `--semi_split 100`。以后补 maskN × RDT-B 时用 10%。
 3. 图1/图2 的参考线直接用表B 的 1% baseline（5 个 suffix 的均值），与论文做法一致。
 4. 附带发现：论文图4 中 NCI1 的 permE 曲线在 0–20% 全部**低于**从零训练（约 58–59.5 vs 60.72），复现时如果出现同样的情况，属于正常现象。
+
+## 6. semisupervised_TU 移植改动清单（2026-11-30，scratchpad 试跑通过，**待用户确认，仓库代码未改**）
+参考实现 = 原代码一行不改 + PyG 1.1.0 源码（`pip download torch_geometric==1.1.0`），测试脚本和说明见 scratchpad `tests_semi/`（确认后搬到 `tests/semisupervised_TU/`）。
+
+| # | 文件 | 原写法 | 新写法 | 原因 | 是否影响语义 |
+|---|---|---|---|---|---|
+| 1 | pre-training/tu_dataset.py:49-50、finetuning/tu_dataset.py:46-47（`TUDatasetExt.__init__`） | `super().__init__(root, name, transform, pre_transform, pre_filter, use_node_attr)` | 最后一个参数改为 `use_node_attr=use_node_attr` | PyG 2.x 的 `TUDataset.__init__` 第 6 个位置参数是 `force_reload`：不改的话 `use_node_attr=True` 会变成"每次都重新处理"（并发运行时会互相覆盖 processed 文件），而 `use_node_attr` 取默认 False，带连续节点属性的数据集（PROTEINS 等）会被删掉属性列 | 不影响（恢复 1.1.0 行为；NCI1/COLLAB 本身没有节点属性，测试1 全部相同） |
+| 2 | pre-training/、finetuning/feature_expansion.py:27 | `super().__init__('add', 'source_to_target')` | `super().__init__('add', flow='source_to_target')` | 2.x 的 flow 只能用关键字传 | 不影响（1.1.0 与 2.x 的 source_to_target 都是 x_j=x[edge_index[0]]、聚合到 edge_index[1]；AK=1/3 时与 1.1.0 max\|diff\|=0） |
+| 3 | pre-training/、finetuning/feature_expansion.py:155（`norm`） | `edge_index = add_self_loops(edge_index, num_nodes=num_nodes)` | 末尾加 `[0]` | 2.x 返回 `(edge_index, edge_attr)` | 不影响（两版都把 N 个自环接在末尾；`deg+odeg100` 下 AK=0，这段不执行，测试用 AK=1/3 覆盖） |
+| 4 | pre-training/、finetuning/gcn_conv.py:82（`GCNConv.norm`） | 同上 | 末尾加 `[0]` | 同上 | 不影响（norm 的 edge_index 和权重与 1.1.0 完全相同；GCNConv/ResGCN 前向、梯度 CPU 上 max\|diff\|=0） |
+| 5 | pre-training/tu_dataset.py:63（`get`） | `for key in self.data.keys:` | `for key in self.data.keys():` | 2.x `keys` 变为方法 | 不影响 |
+| 6 | pre-training/tu_dataset.py:64（`get` 循环体首行） | （无） | `if key not in self.slices: continue` | 2.6 对没有节点特征的数据集（COLLAB 等），`read_tu_data` 的结果里多一个没有切片的 `num_nodes` 键，处理时 `self.slices[key]` 会 KeyError。1.1.0 没有这个键 | 不影响（跳过后被切的键与 1.1.0 相同；`hasattr(self.data, '__num_nodes__')` 那两行保持原样，1.1.0 和 2.x 下都是 False） |
+| 7 | pre-training/tu_dataset.py:72（`get`，**语义陷阱2**） | `data[key] = item[s]` | `data[key] = item[s].clone() if torch.is_tensor(item) else item[s]` | 1.1.0 的 `dataset.shuffle()` 用 `collate([self.get(i) ...])` 生成独立副本，`mask_nodes` 原地写 `data.x[idx_mask] = token` 只改到这一 epoch 的副本；2.x 的 `shuffle()` 是共享存储的索引视图，`get()` 切出来的是原数据集的视图，maskN 会写回原数据集，跨 epoch 累积 | **为保持 1.1.0 语义而改**。测试4：去掉 clone 时 maskN/random4 在 epoch 1 后原数据集 x 被改写，从 epoch 2 起每个 batch 都与 1.1.0 不同；加上 clone 后 6 个增强组合（NCI1 ×4、COLLAB ×2）每个 epoch 每个 batch 与 1.1.0 完全相同 |
+| 8 | finetuning/train_eval.py:181（`k_fold`，**语义陷阱1**） | `skf_semi.split(..., dataset[idx_train].data.y)` | `skf_semi.split(..., dataset.data.y[idx_train])` | 1.1.0 的 `dataset[idx]` 重新 collate，`.data.y` 就是子集的 y（按 idx 顺序）；2.x 的子集共享存储，`.data.y` 是全量 y（长度 4110），sklearn 报 `ValueError: Found input variables with inconsistent numbers of samples: [100, 4110]` | 不影响（测试3：NCI1/COLLAB × semi_split 10/100，10 折的 train/test/val 下标和子集内容与 1.1.0 全部相同） |
+
+**不改的**：`from torch_geometric.data import DataLoader, DenseDataLoader`（2.6 仍可用的弃用别名，collate 结果与 1.1.0 Batch 逐元素相同）；`from torch_scatter import scatter_add`（已装 torch_scatter 2.1.2，签名兼容）；失效的下载地址（raw 文件手动放到 `<目录>/data/<DS>/<DS>/raw/`，2.x 的 raw_dir 比 1.1.0 多一层 `<DS>`）；`torch.tensor(tensor)`（只警告）；`nx.pagerank_numpy`（只在 feat_str 含 `cent` 时调用，不用）；`torch.load`（torch 2.5.1）；`dataset.data.edge_attr = None`（2.x 仍可用，NCI1/COLLAB 没有边属性）。finetuning 的 `TUDatasetExt` 没有重写 `get()`，用 2.x 自带的，测试1 逐图相同。
