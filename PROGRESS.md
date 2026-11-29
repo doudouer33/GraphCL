@@ -3,7 +3,7 @@
 每完成一个节点更新一次。新会话开始时先读这里。
  
 ## 当前状态
-- 阶段：表A 全量完成（results/tableA.csv）；表C 的 ZINC 预训练、No Pre-Train 和官方 graphcl_80 微调完成（results/tableC.csv）。下一步：自训 graphcl_80 微调 6 个数据集（未启动，等用户安排），然后表B(TU)
+- 阶段：表A 全量完成（results/tableA.csv）；表C 的 ZINC 预训练、No Pre-Train 和官方 graphcl_80 微调完成（results/tableC.csv）。当前：semisupervised_TU 移植（只写代码、冒烟，不启动正式训练）。待办：表C 自训 graphcl_80 微调 6 个数据集（还没跑）
 - 正在后台跑的任务：无（tableA、tableC_pretrain、tableC_ft 三个 tmux 会话在 11-30 检查时都已自行退出，所有 .done 都是 EXIT=0）
   - 注意：chem/models_graphcl/graphcl_{20,40,60,80}.pth 现在是**自训模型**（11-29 01:00–07:57 写入），**不要 git add**；官方模型在 models_graphcl_official/
   - 日志位置：表A `runs/tableA/<DS>_<AUG>.log`；预训练 `runs/tableC_pretrain/pretrain.log`；微调 `runs/tableC_ft/<method>/<DS>/{run.log,result.log}`
@@ -14,14 +14,18 @@
 - [x] 环境 graphcl 搭好
 - [x] 表A：MUTAG 冒烟测试通过（另加 IMDB-BINARY/random4）
 - [x] 表A：8 个数据集全量（5 种子，results/tableA.csv）
+- [x] 表B/图1/图2 最小实验范围写进 PLAN.md（2026-11-30）
+- [ ] semisupervised_TU 移植：scratchpad 试跑 + 改动清单（待用户确认后改仓库）
+- [ ] 表B 新增代码：baseline（--from_scratch）、Aug.（待用户确认实现方式）
 - [ ] 表B(TU)：冒烟测试通过
-- [ ] 表B(TU)：全量
-- [ ] 图1：NCI1 + COLLAB
+- [ ] 表B(TU) 最小版：NCI1、COLLAB × {1%, 10%} × {baseline, Aug., GraphCL} × 5 suffix
+- [ ] 图1 最小版：NCI1 + COLLAB，1%，25 组合 × 1 次
 - [x] 表C：No Pre-Train 微调 6 个数据集全量（10 runseed，results/tableC.csv）
 - [x] 表C：官方 checkpoint 微调验证（6 个数据集都在论文值 ±1 以内）
 - [x] 表C：ZINC 预训练完成（99 epoch，graphcl_20/40/60/80.pth 已保存）
-- [ ] 表C：自训模型微调 6 个数据集（去掉 hiv/muv，§4 第11条）
-- [ ] 图2：permE × {NCI1, COLLAB}
+- [ ] 表C：自训模型微调 6 个数据集（去掉 hiv/muv，§4 第11条）——**待办，还没跑**（2026-11-30 确认）
+- [ ] 图2 最小版：permE × {NCI1, COLLAB}，1% 标签，比例 0/0.05/0.10/0.15/0.20 × 1 次
+- [ ] 表B/图1/图2 其余数据集（最小版完成后再补）
 - [ ] 环境 graphcl-dgl 搭好
 - [ ] 表B：MNIST / CIFAR10
 - [ ] analysis.ipynb 出全部表和图
@@ -46,3 +50,4 @@
 - 2026-11-30 — 表A 汇总：运行 collect_tableA.py → results/tableA.csv 160 行（8 数据集 × 5 种子 × 4 指标）。主结果 ep20 test acc（均值 ± 样本标准差，%）/ 论文表4 / 差：NCI1 78.44±0.23 / 77.87±0.41 / +0.57；PROTEINS 74.19±0.23 / 74.39±0.45 / −0.20；DD 78.29±0.53 / 78.62±0.40 / −0.33；MUTAG 87.15±2.29 / 86.80±1.34 / +0.35；COLLAB 70.67±0.68 / 71.36±1.15 / −0.69；RDT-B 90.28±0.49 / 89.53±0.84 / +0.75；RDT-M5K 55.61±0.36 / 55.99±0.28 / −0.38；IMDB-B 70.84±0.75 / 71.14±0.44 / −0.30。按 val 选 epoch 的附列：78.67±0.37、74.46±0.46、78.27±0.81、88.09±1.58、70.58±0.48、90.43±0.24、55.59±0.39、71.54±0.96。论文值取自 arXiv:2010.13902v3 表4 — 下一步：无
 - 2026-11-30 — 表C 预训练检查：pretrain.log 中 epoch 1–99 全部有记录；loss ep1 `4.673534254586515`、ep20 `3.9670129061874317`、ep40 `3.768025922695928`、ep60 `3.6865477549744434`、ep80 `3.6604375931390587`、ep99 `3.66760373649563`（最低 ep83 `3.6449637256174587`）；ep15（+0.134）、ep71（+0.083）、ep84（+0.096）有明显回升。graphcl_{20,40,60,80}.pth 写入时间 11-29 01:00/03:19/05:38/07:57，sha256 与官方不同，57 个键和形状与官方一致，权重全部有限 — 下一步：自训模型微调
 - 2026-11-30 — 表C 微调汇总：新增 tools/collect_tableC.py → results/tableC.csv 120 行（6 数据集 × 2 方法 × 10 runseed；hiv/muv 无 result.log 被跳过）；每个 run.log 都有 1000 行 epoch 输出，result.log 的值与 run.log 每个 runseed 最后一个 epoch 的 test 值逐一核对一致。ROC-AUC（均值 ± 样本标准差，%）/ 论文表5 / 差 —— No Pre-Train：BBBP 68.70±1.51 / 65.8±4.5 / +2.90；Tox21 73.83±0.61 / 74.0±0.8 / −0.17；ToxCast 62.54±0.72 / 63.4±0.6 / −0.86；SIDER 57.52±1.61 / 57.3±1.6 / +0.22；ClinTox 62.63±2.84 / 58.0±4.4 / +4.63；BACE 77.83±2.36 / 70.1±5.4 / +7.73。官方 graphcl_80：BBBP 69.61±0.99 / 69.68±0.67 / −0.07；Tox21 74.10±0.62 / 73.87±0.66 / +0.23；ToxCast 62.91±0.44 / 62.40±0.57 / +0.51；SIDER 59.63±0.86 / 60.53±0.88 / −0.90；ClinTox 75.09±3.45 / 75.99±2.65 / −0.90；BACE 75.17±1.53 / 75.38±1.44 / −0.21。**待用户决定的异常（未处理）**：No Pre-Train 的 BBBP/ClinTox/BACE 比论文高 2.90/4.63/7.73；官方 ClinTox 标准差 3.45（runseed 7 为 67.22）；表A MUTAG 标准差 2.29（论文 1.34）；预训练 loss 在 ep15/71/84 回升 — 下一步：等用户决定；自训 graphcl_80 微调
+- 2026-11-30 — 表B/图1/图2 最小实验范围写进 PLAN.md（用户决定）：表B NCI1、COLLAB × {1%,10%} × {baseline, Aug., GraphCL} × 5 suffix；图1 NCI1+COLLAB 1% 25 组合各 1 次；图2 permE × {NCI1, COLLAB} 比例 0–0.20 各 1 次。合计预训练 70 次、10 折微调 120 次。表C 自训模型微调记为待办 — 下一步：核对论文图2 图注基线

@@ -24,6 +24,20 @@ ZINC 预训练耗时最长，表C 的微调流程一跑通就立刻挂上。
 - 10% 标签：NCI1、PROTEINS、DD、COLLAB、RDT-B、RDT-M5K、GITHUB
 - 方法：baseline（从零训练）、Aug.（只增强不对比）、GraphCL；各 5 个种子（suffix 0–4）
 - 阶段0 时确认 baseline 和 Aug. 分别对应哪个入口和参数
+### 最小实验范围（2026-11-30 用户决定，先做这一版，其余数据集等最小版完成后再补）
+三项都用 `semisupervised_TU/`，lr=0.001、model_epoch=100（§4 第3条）。标签率：`--semi_split 100`=1%，`--semi_split 10`=10%。
+
+| 实验 | 范围 | 预训练次数 | 10 折微调次数 |
+|---|---|---|---|
+| 表B | NCI1（random2）、COLLAB（random4）× {1%, 10%} × {baseline, Aug., GraphCL}，suffix 0–4 | GraphCL 2 数据集 × 5 suffix = 10（两个标签率共用） | GraphCL 20、baseline 20、Aug. 20 |
+| 图1 | NCI1 + COLLAB，1% 标签，25 种组合（run.sh 参数 0–24），每格 1 次（suffix 0） | 50 | 50 |
+| 图2 | permE × {NCI1, COLLAB}，视图A = none，视图B = permE，比例 0/0.05/0.10/0.15/0.20，每点 1 次（suffix 0），**1% 标签**（见 PORTING_NOTES §5） | 10 | 10 |
+| 合计 | | 70 | 120 |
+
+- 图1/图2 的"从零训练"参考线 = 表B 的 1% baseline（5 个 suffix 的均值），不单独再跑。
+- 图2 比例 0.20 那一点与图1 的 (none, permE) 格子是同一配置；比例 0 应与 none×none 格子接近（自查用）。仍按每点 1 次单独跑，不复用。
+- 其余数据集（PROTEINS、DD、RDT-B、RDT-M5K、GITHUB 的 10%，GITHUB 的 1%，图1 的 PROTEINS/RDT-B，图2 的 maskN）等最小版完成后再补。
+
 ## 图1 增强配对热力图（论文图 2）——`semisupervised_TU/`
 - 官方 `finetuning/run.sh` 已实现：参数 2 取 0–24，对应 {none, dropN, permE, maskN, subgraph} 两两组合
 - 1% 标签
