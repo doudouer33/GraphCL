@@ -1,0 +1,121 @@
+dataset,method,aug1,aug2,aug_ratio,label_rate,seed,metric,value,log_path
+bace,GraphCL (official graphcl_80),random,random,0.2,NA,0,test_rocauc_last_epoch,0.7584767866458006,runs/tableC_ft/graphcl80_official/bace/result.log
+bace,GraphCL (official graphcl_80),random,random,0.2,NA,1,test_rocauc_last_epoch,0.7457833420274734,runs/tableC_ft/graphcl80_official/bace/result.log
+bace,GraphCL (official graphcl_80),random,random,0.2,NA,2,test_rocauc_last_epoch,0.7567379586158929,runs/tableC_ft/graphcl80_official/bace/result.log
+bace,GraphCL (official graphcl_80),random,random,0.2,NA,3,test_rocauc_last_epoch,0.748565466875326,runs/tableC_ft/graphcl80_official/bace/result.log
+bace,GraphCL (official graphcl_80),random,random,0.2,NA,4,test_rocauc_last_epoch,0.7351764910450357,runs/tableC_ft/graphcl80_official/bace/result.log
+bace,GraphCL (official graphcl_80),random,random,0.2,NA,5,test_rocauc_last_epoch,0.738828029907842,runs/tableC_ft/graphcl80_official/bace/result.log
+bace,GraphCL (official graphcl_80),random,random,0.2,NA,6,test_rocauc_last_epoch,0.7883846287602155,runs/tableC_ft/graphcl80_official/bace/result.log
+bace,GraphCL (official graphcl_80),random,random,0.2,NA,7,test_rocauc_last_epoch,0.7447400452095289,runs/tableC_ft/graphcl80_official/bace/result.log
+bace,GraphCL (official graphcl_80),random,random,0.2,NA,8,test_rocauc_last_epoch,0.7419579203616762,runs/tableC_ft/graphcl80_official/bace/result.log
+bace,GraphCL (official graphcl_80),random,random,0.2,NA,9,test_rocauc_last_epoch,0.7588245522517824,runs/tableC_ft/graphcl80_official/bace/result.log
+bbbp,GraphCL (official graphcl_80),random,random,0.2,NA,0,test_rocauc_last_epoch,0.6992669753086419,runs/tableC_ft/graphcl80_official/bbbp/result.log
+bbbp,GraphCL (official graphcl_80),random,random,0.2,NA,1,test_rocauc_last_epoch,0.7012924382716049,runs/tableC_ft/graphcl80_official/bbbp/result.log
+bbbp,GraphCL (official graphcl_80),random,random,0.2,NA,2,test_rocauc_last_epoch,0.7053433641975309,runs/tableC_ft/graphcl80_official/bbbp/result.log
+bbbp,GraphCL (official graphcl_80),random,random,0.2,NA,3,test_rocauc_last_epoch,0.681520061728395,runs/tableC_ft/graphcl80_official/bbbp/result.log
+bbbp,GraphCL (official graphcl_80),random,random,0.2,NA,4,test_rocauc_last_epoch,0.6983989197530864,runs/tableC_ft/graphcl80_official/bbbp/result.log
+bbbp,GraphCL (official graphcl_80),random,random,0.2,NA,5,test_rocauc_last_epoch,0.7118055555555556,runs/tableC_ft/graphcl80_official/bbbp/result.log
+bbbp,GraphCL (official graphcl_80),random,random,0.2,NA,6,test_rocauc_last_epoch,0.6948302469135803,runs/tableC_ft/graphcl80_official/bbbp/result.log
+bbbp,GraphCL (official graphcl_80),random,random,0.2,NA,7,test_rocauc_last_epoch,0.6826774691358025,runs/tableC_ft/graphcl80_official/bbbp/result.log
+bbbp,GraphCL (official graphcl_80),random,random,0.2,NA,8,test_rocauc_last_epoch,0.6860532407407408,runs/tableC_ft/graphcl80_official/bbbp/result.log
+bbbp,GraphCL (official graphcl_80),random,random,0.2,NA,9,test_rocauc_last_epoch,0.6993634259259259,runs/tableC_ft/graphcl80_official/bbbp/result.log
+clintox,GraphCL (official graphcl_80),random,random,0.2,NA,0,test_rocauc_last_epoch,0.7801467521634866,runs/tableC_ft/graphcl80_official/clintox/result.log
+clintox,GraphCL (official graphcl_80),random,random,0.2,NA,1,test_rocauc_last_epoch,0.7788673409098807,runs/tableC_ft/graphcl80_official/clintox/result.log
+clintox,GraphCL (official graphcl_80),random,random,0.2,NA,2,test_rocauc_last_epoch,0.7552158273381295,runs/tableC_ft/graphcl80_official/clintox/result.log
+clintox,GraphCL (official graphcl_80),random,random,0.2,NA,3,test_rocauc_last_epoch,0.7520183852917666,runs/tableC_ft/graphcl80_official/clintox/result.log
+clintox,GraphCL (official graphcl_80),random,random,0.2,NA,4,test_rocauc_last_epoch,0.7186138046084871,runs/tableC_ft/graphcl80_official/clintox/result.log
+clintox,GraphCL (official graphcl_80),random,random,0.2,NA,5,test_rocauc_last_epoch,0.7656483508845099,runs/tableC_ft/graphcl80_official/clintox/result.log
+clintox,GraphCL (official graphcl_80),random,random,0.2,NA,6,test_rocauc_last_epoch,0.7432106488722066,runs/tableC_ft/graphcl80_official/clintox/result.log
+clintox,GraphCL (official graphcl_80),random,random,0.2,NA,7,test_rocauc_last_epoch,0.6722309109234352,runs/tableC_ft/graphcl80_official/clintox/result.log
+clintox,GraphCL (official graphcl_80),random,random,0.2,NA,8,test_rocauc_last_epoch,0.7528737879261809,runs/tableC_ft/graphcl80_official/clintox/result.log
+clintox,GraphCL (official graphcl_80),random,random,0.2,NA,9,test_rocauc_last_epoch,0.7899784520209919,runs/tableC_ft/graphcl80_official/clintox/result.log
+sider,GraphCL (official graphcl_80),random,random,0.2,NA,0,test_rocauc_last_epoch,0.5954921994461778,runs/tableC_ft/graphcl80_official/sider/result.log
+sider,GraphCL (official graphcl_80),random,random,0.2,NA,1,test_rocauc_last_epoch,0.6018343457067367,runs/tableC_ft/graphcl80_official/sider/result.log
+sider,GraphCL (official graphcl_80),random,random,0.2,NA,2,test_rocauc_last_epoch,0.5892336155371863,runs/tableC_ft/graphcl80_official/sider/result.log
+sider,GraphCL (official graphcl_80),random,random,0.2,NA,3,test_rocauc_last_epoch,0.5942892590479651,runs/tableC_ft/graphcl80_official/sider/result.log
+sider,GraphCL (official graphcl_80),random,random,0.2,NA,4,test_rocauc_last_epoch,0.6072305915380395,runs/tableC_ft/graphcl80_official/sider/result.log
+sider,GraphCL (official graphcl_80),random,random,0.2,NA,5,test_rocauc_last_epoch,0.6057113773652968,runs/tableC_ft/graphcl80_official/sider/result.log
+sider,GraphCL (official graphcl_80),random,random,0.2,NA,6,test_rocauc_last_epoch,0.5996527293409878,runs/tableC_ft/graphcl80_official/sider/result.log
+sider,GraphCL (official graphcl_80),random,random,0.2,NA,7,test_rocauc_last_epoch,0.5998265786669784,runs/tableC_ft/graphcl80_official/sider/result.log
+sider,GraphCL (official graphcl_80),random,random,0.2,NA,8,test_rocauc_last_epoch,0.5917398192258466,runs/tableC_ft/graphcl80_official/sider/result.log
+sider,GraphCL (official graphcl_80),random,random,0.2,NA,9,test_rocauc_last_epoch,0.5780692543973972,runs/tableC_ft/graphcl80_official/sider/result.log
+tox21,GraphCL (official graphcl_80),random,random,0.2,NA,0,test_rocauc_last_epoch,0.7450810267348967,runs/tableC_ft/graphcl80_official/tox21/result.log
+tox21,GraphCL (official graphcl_80),random,random,0.2,NA,1,test_rocauc_last_epoch,0.7454040255668638,runs/tableC_ft/graphcl80_official/tox21/result.log
+tox21,GraphCL (official graphcl_80),random,random,0.2,NA,2,test_rocauc_last_epoch,0.7359340213986404,runs/tableC_ft/graphcl80_official/tox21/result.log
+tox21,GraphCL (official graphcl_80),random,random,0.2,NA,3,test_rocauc_last_epoch,0.7368111576638047,runs/tableC_ft/graphcl80_official/tox21/result.log
+tox21,GraphCL (official graphcl_80),random,random,0.2,NA,4,test_rocauc_last_epoch,0.7478695426757924,runs/tableC_ft/graphcl80_official/tox21/result.log
+tox21,GraphCL (official graphcl_80),random,random,0.2,NA,5,test_rocauc_last_epoch,0.7390694571214671,runs/tableC_ft/graphcl80_official/tox21/result.log
+tox21,GraphCL (official graphcl_80),random,random,0.2,NA,6,test_rocauc_last_epoch,0.7357388602374951,runs/tableC_ft/graphcl80_official/tox21/result.log
+tox21,GraphCL (official graphcl_80),random,random,0.2,NA,7,test_rocauc_last_epoch,0.744849497945156,runs/tableC_ft/graphcl80_official/tox21/result.log
+tox21,GraphCL (official graphcl_80),random,random,0.2,NA,8,test_rocauc_last_epoch,0.7304254598741351,runs/tableC_ft/graphcl80_official/tox21/result.log
+tox21,GraphCL (official graphcl_80),random,random,0.2,NA,9,test_rocauc_last_epoch,0.7485502144206299,runs/tableC_ft/graphcl80_official/tox21/result.log
+toxcast,GraphCL (official graphcl_80),random,random,0.2,NA,0,test_rocauc_last_epoch,0.6299127485327941,runs/tableC_ft/graphcl80_official/toxcast/result.log
+toxcast,GraphCL (official graphcl_80),random,random,0.2,NA,1,test_rocauc_last_epoch,0.6367867895045759,runs/tableC_ft/graphcl80_official/toxcast/result.log
+toxcast,GraphCL (official graphcl_80),random,random,0.2,NA,2,test_rocauc_last_epoch,0.6321768167772911,runs/tableC_ft/graphcl80_official/toxcast/result.log
+toxcast,GraphCL (official graphcl_80),random,random,0.2,NA,3,test_rocauc_last_epoch,0.6332390854359305,runs/tableC_ft/graphcl80_official/toxcast/result.log
+toxcast,GraphCL (official graphcl_80),random,random,0.2,NA,4,test_rocauc_last_epoch,0.6221295430150992,runs/tableC_ft/graphcl80_official/toxcast/result.log
+toxcast,GraphCL (official graphcl_80),random,random,0.2,NA,5,test_rocauc_last_epoch,0.6300727196714485,runs/tableC_ft/graphcl80_official/toxcast/result.log
+toxcast,GraphCL (official graphcl_80),random,random,0.2,NA,6,test_rocauc_last_epoch,0.6250111828827638,runs/tableC_ft/graphcl80_official/toxcast/result.log
+toxcast,GraphCL (official graphcl_80),random,random,0.2,NA,7,test_rocauc_last_epoch,0.6306025395725801,runs/tableC_ft/graphcl80_official/toxcast/result.log
+toxcast,GraphCL (official graphcl_80),random,random,0.2,NA,8,test_rocauc_last_epoch,0.6259769207710568,runs/tableC_ft/graphcl80_official/toxcast/result.log
+toxcast,GraphCL (official graphcl_80),random,random,0.2,NA,9,test_rocauc_last_epoch,0.6254985922557392,runs/tableC_ft/graphcl80_official/toxcast/result.log
+bace,No Pre-Train,NA,NA,NA,NA,0,test_rocauc_last_epoch,0.7577812554338375,runs/tableC_ft/nopretrain/bace/result.log
+bace,No Pre-Train,NA,NA,NA,NA,1,test_rocauc_last_epoch,0.8309859154929576,runs/tableC_ft/nopretrain/bace/result.log
+bace,No Pre-Train,NA,NA,NA,NA,2,test_rocauc_last_epoch,0.780038254216658,runs/tableC_ft/nopretrain/bace/result.log
+bace,No Pre-Train,NA,NA,NA,NA,3,test_rocauc_last_epoch,0.771170231264128,runs/tableC_ft/nopretrain/bace/result.log
+bace,No Pre-Train,NA,NA,NA,NA,4,test_rocauc_last_epoch,0.7654320987654321,runs/tableC_ft/nopretrain/bace/result.log
+bace,No Pre-Train,NA,NA,NA,NA,5,test_rocauc_last_epoch,0.7576073726308468,runs/tableC_ft/nopretrain/bace/result.log
+bace,No Pre-Train,NA,NA,NA,NA,6,test_rocauc_last_epoch,0.7991653625456443,runs/tableC_ft/nopretrain/bace/result.log
+bace,No Pre-Train,NA,NA,NA,NA,7,test_rocauc_last_epoch,0.7556946617979482,runs/tableC_ft/nopretrain/bace/result.log
+bace,No Pre-Train,NA,NA,NA,NA,8,test_rocauc_last_epoch,0.7725612936880543,runs/tableC_ft/nopretrain/bace/result.log
+bace,No Pre-Train,NA,NA,NA,NA,9,test_rocauc_last_epoch,0.7923839332290037,runs/tableC_ft/nopretrain/bace/result.log
+bbbp,No Pre-Train,NA,NA,NA,NA,0,test_rocauc_last_epoch,0.6938657407407408,runs/tableC_ft/nopretrain/bbbp/result.log
+bbbp,No Pre-Train,NA,NA,NA,NA,1,test_rocauc_last_epoch,0.657986111111111,runs/tableC_ft/nopretrain/bbbp/result.log
+bbbp,No Pre-Train,NA,NA,NA,NA,2,test_rocauc_last_epoch,0.7008101851851851,runs/tableC_ft/nopretrain/bbbp/result.log
+bbbp,No Pre-Train,NA,NA,NA,NA,3,test_rocauc_last_epoch,0.6650270061728396,runs/tableC_ft/nopretrain/bbbp/result.log
+bbbp,No Pre-Train,NA,NA,NA,NA,4,test_rocauc_last_epoch,0.6847993827160493,runs/tableC_ft/nopretrain/bbbp/result.log
+bbbp,No Pre-Train,NA,NA,NA,NA,5,test_rocauc_last_epoch,0.6915509259259258,runs/tableC_ft/nopretrain/bbbp/result.log
+bbbp,No Pre-Train,NA,NA,NA,NA,6,test_rocauc_last_epoch,0.7019675925925926,runs/tableC_ft/nopretrain/bbbp/result.log
+bbbp,No Pre-Train,NA,NA,NA,NA,7,test_rocauc_last_epoch,0.697241512345679,runs/tableC_ft/nopretrain/bbbp/result.log
+bbbp,No Pre-Train,NA,NA,NA,NA,8,test_rocauc_last_epoch,0.6807484567901234,runs/tableC_ft/nopretrain/bbbp/result.log
+bbbp,No Pre-Train,NA,NA,NA,NA,9,test_rocauc_last_epoch,0.6960841049382716,runs/tableC_ft/nopretrain/bbbp/result.log
+clintox,No Pre-Train,NA,NA,NA,NA,0,test_rocauc_last_epoch,0.6068888367566816,runs/tableC_ft/nopretrain/clintox/result.log
+clintox,No Pre-Train,NA,NA,NA,NA,1,test_rocauc_last_epoch,0.6735711430855316,runs/tableC_ft/nopretrain/clintox/result.log
+clintox,No Pre-Train,NA,NA,NA,NA,2,test_rocauc_last_epoch,0.6179360859138776,runs/tableC_ft/nopretrain/clintox/result.log
+clintox,No Pre-Train,NA,NA,NA,NA,3,test_rocauc_last_epoch,0.5946090953324297,runs/tableC_ft/nopretrain/clintox/result.log
+clintox,No Pre-Train,NA,NA,NA,NA,4,test_rocauc_last_epoch,0.6104803114030515,runs/tableC_ft/nopretrain/clintox/result.log
+clintox,No Pre-Train,NA,NA,NA,NA,5,test_rocauc_last_epoch,0.6504744030862266,runs/tableC_ft/nopretrain/clintox/result.log
+clintox,No Pre-Train,NA,NA,NA,NA,6,test_rocauc_last_epoch,0.6112162443957878,runs/tableC_ft/nopretrain/clintox/result.log
+clintox,No Pre-Train,NA,NA,NA,NA,7,test_rocauc_last_epoch,0.6536848781844091,runs/tableC_ft/nopretrain/clintox/result.log
+clintox,No Pre-Train,NA,NA,NA,NA,8,test_rocauc_last_epoch,0.6515483265561464,runs/tableC_ft/nopretrain/clintox/result.log
+clintox,No Pre-Train,NA,NA,NA,NA,9,test_rocauc_last_epoch,0.5927805581621659,runs/tableC_ft/nopretrain/clintox/result.log
+sider,No Pre-Train,NA,NA,NA,NA,0,test_rocauc_last_epoch,0.5766116027981023,runs/tableC_ft/nopretrain/sider/result.log
+sider,No Pre-Train,NA,NA,NA,NA,1,test_rocauc_last_epoch,0.5473502031307104,runs/tableC_ft/nopretrain/sider/result.log
+sider,No Pre-Train,NA,NA,NA,NA,2,test_rocauc_last_epoch,0.5766666606251766,runs/tableC_ft/nopretrain/sider/result.log
+sider,No Pre-Train,NA,NA,NA,NA,3,test_rocauc_last_epoch,0.5757421074052043,runs/tableC_ft/nopretrain/sider/result.log
+sider,No Pre-Train,NA,NA,NA,NA,4,test_rocauc_last_epoch,0.578437972646455,runs/tableC_ft/nopretrain/sider/result.log
+sider,No Pre-Train,NA,NA,NA,NA,5,test_rocauc_last_epoch,0.5961560156987389,runs/tableC_ft/nopretrain/sider/result.log
+sider,No Pre-Train,NA,NA,NA,NA,6,test_rocauc_last_epoch,0.5592051127792327,runs/tableC_ft/nopretrain/sider/result.log
+sider,No Pre-Train,NA,NA,NA,NA,7,test_rocauc_last_epoch,0.6007538240846677,runs/tableC_ft/nopretrain/sider/result.log
+sider,No Pre-Train,NA,NA,NA,NA,8,test_rocauc_last_epoch,0.5616200767936684,runs/tableC_ft/nopretrain/sider/result.log
+sider,No Pre-Train,NA,NA,NA,NA,9,test_rocauc_last_epoch,0.5790483661028868,runs/tableC_ft/nopretrain/sider/result.log
+tox21,No Pre-Train,NA,NA,NA,NA,0,test_rocauc_last_epoch,0.7462750654666266,runs/tableC_ft/nopretrain/tox21/result.log
+tox21,No Pre-Train,NA,NA,NA,NA,1,test_rocauc_last_epoch,0.742762071088683,runs/tableC_ft/nopretrain/tox21/result.log
+tox21,No Pre-Train,NA,NA,NA,NA,2,test_rocauc_last_epoch,0.7318193031402965,runs/tableC_ft/nopretrain/tox21/result.log
+tox21,No Pre-Train,NA,NA,NA,NA,3,test_rocauc_last_epoch,0.7265500856888859,runs/tableC_ft/nopretrain/tox21/result.log
+tox21,No Pre-Train,NA,NA,NA,NA,4,test_rocauc_last_epoch,0.7383590916287565,runs/tableC_ft/nopretrain/tox21/result.log
+tox21,No Pre-Train,NA,NA,NA,NA,5,test_rocauc_last_epoch,0.7362600947118539,runs/tableC_ft/nopretrain/tox21/result.log
+tox21,No Pre-Train,NA,NA,NA,NA,6,test_rocauc_last_epoch,0.7453099836270849,runs/tableC_ft/nopretrain/tox21/result.log
+tox21,No Pre-Train,NA,NA,NA,NA,7,test_rocauc_last_epoch,0.7373257202978224,runs/tableC_ft/nopretrain/tox21/result.log
+tox21,No Pre-Train,NA,NA,NA,NA,8,test_rocauc_last_epoch,0.7417197891892021,runs/tableC_ft/nopretrain/tox21/result.log
+tox21,No Pre-Train,NA,NA,NA,NA,9,test_rocauc_last_epoch,0.7366522524209825,runs/tableC_ft/nopretrain/tox21/result.log
+toxcast,No Pre-Train,NA,NA,NA,NA,0,test_rocauc_last_epoch,0.6148702231327347,runs/tableC_ft/nopretrain/toxcast/result.log
+toxcast,No Pre-Train,NA,NA,NA,NA,1,test_rocauc_last_epoch,0.6298896743748477,runs/tableC_ft/nopretrain/toxcast/result.log
+toxcast,No Pre-Train,NA,NA,NA,NA,2,test_rocauc_last_epoch,0.619940683140779,runs/tableC_ft/nopretrain/toxcast/result.log
+toxcast,No Pre-Train,NA,NA,NA,NA,3,test_rocauc_last_epoch,0.6144807522013307,runs/tableC_ft/nopretrain/toxcast/result.log
+toxcast,No Pre-Train,NA,NA,NA,NA,4,test_rocauc_last_epoch,0.6205181251842945,runs/tableC_ft/nopretrain/toxcast/result.log
+toxcast,No Pre-Train,NA,NA,NA,NA,5,test_rocauc_last_epoch,0.6312442169325319,runs/tableC_ft/nopretrain/toxcast/result.log
+toxcast,No Pre-Train,NA,NA,NA,NA,6,test_rocauc_last_epoch,0.6314666424232733,runs/tableC_ft/nopretrain/toxcast/result.log
+toxcast,No Pre-Train,NA,NA,NA,NA,7,test_rocauc_last_epoch,0.6313535774554557,runs/tableC_ft/nopretrain/toxcast/result.log
+toxcast,No Pre-Train,NA,NA,NA,NA,8,test_rocauc_last_epoch,0.6321044934162465,runs/tableC_ft/nopretrain/toxcast/result.log
+toxcast,No Pre-Train,NA,NA,NA,NA,9,test_rocauc_last_epoch,0.6278597803438875,runs/tableC_ft/nopretrain/toxcast/result.log

@@ -3,23 +3,23 @@
 每完成一个节点更新一次。新会话开始时先读这里。
  
 ## 当前状态
-- 阶段：表A 全量运行中（6/8 完成）；chem 移植已改入仓库，数据已转换（PORTING_NOTES §4 第9、10条）
-- 正在后台跑的任务：
-  - tmux `tableA`（8 个窗口）：表A 全量，每个数据集 `./go.sh 0 <DS> <AUG>`，日志 `runs/tableA/<DS>_<AUG>.log`，跑完生成 `<DS>_<AUG>.done`（EXIT=0 为正常）。启动脚本 `runs/tableA/launch.sh`。全部跑完后执行 `python tools/collect_tableA.py` 生成 results/tableA.csv
-  - tmux `tableC_pretrain`：ZINC 预训练（README 命令原样），日志 `runs/tableC_pretrain/pretrain.log`，跑完生成 `pretrain.done`。会覆盖 chem/models_graphcl/graphcl_{20,40,60,80}.pth（**不要 git add**），官方备份在 models_graphcl_official/。启动脚本 `runs/tableC_pretrain/launch.sh`
-  - tmux `tableC_ft`（12 个窗口；hiv/muv 的 4 个已按 §4 第11条停止）：No Pre-Train 和官方 graphcl_80（用备份路径）× 6 个数据集（bace、bbbp、clintox、sider、tox21、toxcast），每个 10 个 runseed × 100 epoch；目录 `runs/tableC_ft/<method>/<DS>/`（run.log、result.log、run.done）。启动脚本 `runs/tableC_ft/launch.sh`
-- 卡住的问题：无
+- 阶段：表A 全量完成（results/tableA.csv）；表C 的 ZINC 预训练、No Pre-Train 和官方 graphcl_80 微调完成（results/tableC.csv）。下一步：自训 graphcl_80 微调 6 个数据集（未启动，等用户安排），然后表B(TU)
+- 正在后台跑的任务：无（tableA、tableC_pretrain、tableC_ft 三个 tmux 会话在 11-30 检查时都已自行退出，所有 .done 都是 EXIT=0）
+  - 注意：chem/models_graphcl/graphcl_{20,40,60,80}.pth 现在是**自训模型**（11-29 01:00–07:57 写入），**不要 git add**；官方模型在 models_graphcl_official/
+  - 日志位置：表A `runs/tableA/<DS>_<AUG>.log`；预训练 `runs/tableC_pretrain/pretrain.log`；微调 `runs/tableC_ft/<method>/<DS>/{run.log,result.log}`
+  - 汇总脚本：`python tools/collect_tableA.py`、`python tools/collect_tableC.py`（都是追加写入、去重）
+- 卡住的问题：无。待用户决定的异常见 11-30 日志条目
 ## 节点清单
 - [x] 阶段0 只读调研，写好 PORTING_NOTES.md
 - [x] 环境 graphcl 搭好
 - [x] 表A：MUTAG 冒烟测试通过（另加 IMDB-BINARY/random4）
-- [ ] 表A：8 个数据集全量
+- [x] 表A：8 个数据集全量（5 种子，results/tableA.csv）
 - [ ] 表B(TU)：冒烟测试通过
 - [ ] 表B(TU)：全量
 - [ ] 图1：NCI1 + COLLAB
-- [x] 表C：No Pre-Train 微调跑通（冒烟测试；全量在跑）
-- [ ] 表C：官方 checkpoint 微调验证
-- [x] 表C：ZINC 预训练已挂上
+- [x] 表C：No Pre-Train 微调 6 个数据集全量（10 runseed，results/tableC.csv）
+- [x] 表C：官方 checkpoint 微调验证（6 个数据集都在论文值 ±1 以内）
+- [x] 表C：ZINC 预训练完成（99 epoch，graphcl_20/40/60/80.pth 已保存）
 - [ ] 表C：自训模型微调 6 个数据集（去掉 hiv/muv，§4 第11条）
 - [ ] 图2：permE × {NCI1, COLLAB}
 - [ ] 环境 graphcl-dgl 搭好
@@ -42,3 +42,7 @@
 - 2026-11-28 22:04 — 等价性测试搬进 tests/chem/（check_model、check_flow_control、two_view_probe、check_scaffold_fallback，说明见 tests/chem/README.md），在仓库代码上重跑，日志 runs/chem_tests/：4 个 Conv 的 max|new-ref| 都是 `0.000e+00`；官方 graphcl_80 strict load `<All keys matched successfully>`（57/57）；flow 对照：对称图 `0.0`、非对称图 `1.876882553100586`；两视图在 nw=8/0 下前 16 个 batch 中相同的个数都是 0；走 scaffold 兜底的分子总数 15（tox21 8、hiv 7），其余分子与原路径结果不同的个数为 0 — 下一步：tmux 挂 ZINC 预训练
 - 2026-11-28 22:28 — 表C 后台任务：ZINC 预训练 22:04:37 启动；epoch 1（无微调并行）`7813it [07:01]`，loss `4.673534254586515`；22:12:09 启动 16 个微调后，epoch 2 为 `7813it [11:54]`。微调前 729 s 的速度（s/epoch）：bace 3.9、bbbp 4.2、clintox 3.5、sider 3.7、tox21 11.6/13.3、toxcast 15.8/17.8、hiv 66.3/72.9、muv 182.2（官方/No Pre-Train），无报错。按当前速度：小数据集 1–5 h，hiv 约 18–20 h，muv 约 50 h（小数据集跑完后会变快）；预训练前期约 12 min/epoch，预计 11-29 下午到傍晚跑完，epoch 80 的 checkpoint 会更早出来 — 下一步：微调全部完成后写 collect 脚本汇总到 results/tableC.csv；预训练出 graphcl_80 后跑自训模型微调
 - 2026-11-28 22:58 — 用户决定表C 去掉 hiv、muv（§4 第11条；PLAN 表C 已同步）。停掉 tableC_ft 的 nopr_hiv、nopr_muv、grap_hiv、grap_muv 4 个窗口，确认没有残留进程；停止时都在 runseed 0：官方 hiv 44 epoch（最后一行 `val: 0.788044 test: 0.760582`）、No Pre-Train hiv 43 epoch（`val: 0.728478 test: 0.662485`）、官方 muv 19 epoch（`val: 0.737885 test: 0.731144`）、No Pre-Train muv 19 epoch（`val: 0.684710 test: 0.679886`），这些都不是结果。日志保留，各目录有 run.stopped 标记。剩 12 个微调任务 + 预训练在跑 — 下一步：微调完成后汇总；自训模型微调只跑 6 个数据集
+- 2026-11-30 — 结果检查（未启动任何训练）：tableA 8 个、tableC_pretrain、tableC_ft 12 个的 .done 都是 EXIT=0，三个 tmux 会话已自行退出，没有残留进程；所有日志中 NaN 0 处、Traceback/Error 0 处。只有弃用类警告（InMemoryDataset `data` 访问、torch.load weights_only、data.DataLoader），外加两类原代码行为：rdkit `not removing hydrogen atom without neighbors`（bbbp 每个 run.log 400 次、sider 130 次、tox21/toxcast 10 次，scaffold 划分解析 SMILES 时打印），toxcast `Some target is missing!` / `Missing ratio: 0.011345`（每个 run.log 2000 次，固定 7/617 个任务在 val/test 中只有单一类别被跳过，finetune.py:68-75）— 下一步：汇总
+- 2026-11-30 — 表A 汇总：运行 collect_tableA.py → results/tableA.csv 160 行（8 数据集 × 5 种子 × 4 指标）。主结果 ep20 test acc（均值 ± 样本标准差，%）/ 论文表4 / 差：NCI1 78.44±0.23 / 77.87±0.41 / +0.57；PROTEINS 74.19±0.23 / 74.39±0.45 / −0.20；DD 78.29±0.53 / 78.62±0.40 / −0.33；MUTAG 87.15±2.29 / 86.80±1.34 / +0.35；COLLAB 70.67±0.68 / 71.36±1.15 / −0.69；RDT-B 90.28±0.49 / 89.53±0.84 / +0.75；RDT-M5K 55.61±0.36 / 55.99±0.28 / −0.38；IMDB-B 70.84±0.75 / 71.14±0.44 / −0.30。按 val 选 epoch 的附列：78.67±0.37、74.46±0.46、78.27±0.81、88.09±1.58、70.58±0.48、90.43±0.24、55.59±0.39、71.54±0.96。论文值取自 arXiv:2010.13902v3 表4 — 下一步：无
+- 2026-11-30 — 表C 预训练检查：pretrain.log 中 epoch 1–99 全部有记录；loss ep1 `4.673534254586515`、ep20 `3.9670129061874317`、ep40 `3.768025922695928`、ep60 `3.6865477549744434`、ep80 `3.6604375931390587`、ep99 `3.66760373649563`（最低 ep83 `3.6449637256174587`）；ep15（+0.134）、ep71（+0.083）、ep84（+0.096）有明显回升。graphcl_{20,40,60,80}.pth 写入时间 11-29 01:00/03:19/05:38/07:57，sha256 与官方不同，57 个键和形状与官方一致，权重全部有限 — 下一步：自训模型微调
+- 2026-11-30 — 表C 微调汇总：新增 tools/collect_tableC.py → results/tableC.csv 120 行（6 数据集 × 2 方法 × 10 runseed；hiv/muv 无 result.log 被跳过）；每个 run.log 都有 1000 行 epoch 输出，result.log 的值与 run.log 每个 runseed 最后一个 epoch 的 test 值逐一核对一致。ROC-AUC（均值 ± 样本标准差，%）/ 论文表5 / 差 —— No Pre-Train：BBBP 68.70±1.51 / 65.8±4.5 / +2.90；Tox21 73.83±0.61 / 74.0±0.8 / −0.17；ToxCast 62.54±0.72 / 63.4±0.6 / −0.86；SIDER 57.52±1.61 / 57.3±1.6 / +0.22；ClinTox 62.63±2.84 / 58.0±4.4 / +4.63；BACE 77.83±2.36 / 70.1±5.4 / +7.73。官方 graphcl_80：BBBP 69.61±0.99 / 69.68±0.67 / −0.07；Tox21 74.10±0.62 / 73.87±0.66 / +0.23；ToxCast 62.91±0.44 / 62.40±0.57 / +0.51；SIDER 59.63±0.86 / 60.53±0.88 / −0.90；ClinTox 75.09±3.45 / 75.99±2.65 / −0.90；BACE 75.17±1.53 / 75.38±1.44 / −0.21。**待用户决定的异常（未处理）**：No Pre-Train 的 BBBP/ClinTox/BACE 比论文高 2.90/4.63/7.73；官方 ClinTox 标准差 3.45（runseed 7 为 67.22）；表A MUTAG 标准差 2.29（论文 1.34）；预训练 loss 在 ep15/71/84 回升 — 下一步：等用户决定；自训 graphcl_80 微调

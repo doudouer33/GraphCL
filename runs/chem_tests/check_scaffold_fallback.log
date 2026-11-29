@@ -1,0 +1,24 @@
+bbbp: 2039 smiles；原路径可算 2039，其中仓库 generate_scaffold 结果不同 0 []；走兜底 0
+tox21: 7831 smiles；原路径可算 7823，其中仓库 generate_scaffold 结果不同 0 []；走兜底 8
+    idx 1322: 兜底骨架 'O=C1CN=CN1'；与其他分子共享该骨架的个数 0
+    idx 2290: 兜底骨架 ''；与其他分子共享该骨架的个数 1775
+    idx 2297: 兜底骨架 ''；与其他分子共享该骨架的个数 1775
+    idx 3558: 兜底骨架 ''；与其他分子共享该骨架的个数 1775
+    idx 4565: 兜底骨架 ''；与其他分子共享该骨架的个数 1775
+    idx 4649: 兜底骨架 ''；与其他分子共享该骨架的个数 1775
+    idx 5538: 兜底骨架 'C1CC[C@@H](OC2CCCO2)OC1'；与其他分子共享该骨架的个数 4
+    idx 6723: 兜底骨架 ''；与其他分子共享该骨架的个数 1775
+toxcast: 8576 smiles；原路径可算 8576，其中仓库 generate_scaffold 结果不同 0 []；走兜底 0
+sider: 1427 smiles；原路径可算 1427，其中仓库 generate_scaffold 结果不同 0 []；走兜底 0
+clintox: 1477 smiles；原路径可算 1477，其中仓库 generate_scaffold 结果不同 0 []；走兜底 0
+muv: 93087 smiles；原路径可算 93087，其中仓库 generate_scaffold 结果不同 0 []；走兜底 0
+hiv: 41127 smiles；原路径可算 41120，其中仓库 generate_scaffold 结果不同 0 []；走兜底 7
+    idx 137: 兜底骨架 'O=C1[O][Al]23([O]C1=O)([O]C(=O)C(=O)[O]2)[O]C(=O)C(=O)[O]3'；与其他分子共享该骨架的个数 0
+    idx 987: 兜底骨架 'c1ccc([B-2]2(c3ccccc3)=NCCO2)cc1'；与其他分子共享该骨架的个数 0
+    idx 12882: 兜底骨架 'c1ccc(C2CC3=[O+][AlH3-3]45([O+]=C6CC(c7ccccc7)Oc7cccc(c76)[OH+]4)([O+]=C4CC(c6ccccc6)Oc6cccc(c64)[OH+]5)[OH+]c4cccc(c43)O2)cc1'；与其他分子共享该骨架的个数 0
+    idx 18293: 兜底骨架 'C1=CC2=[O+][AlH3-3]34([O+]=C5C=CNC=C5[OH+]3)([O+]=C3C=CNC=C3[OH+]4)[OH+]C2=CN1'；与其他分子共享该骨架的个数 0
+    idx 30784: 兜底骨架 'C1=[S+][AlH3-]2([OH+]B(c3ccccc3)[OH+]2)[N+](=Cc2cccs2)[N-]1'；与其他分子共享该骨架的个数 0
+    idx 30785: 兜底骨架 'C1=[S+][AlH3-]2([OH+]B(c3ccccc3)[OH+]2)[N+](=Cc2ccccn2)[N-]1'；与其他分子共享该骨架的个数 0
+    idx 35728: 兜底骨架 'c1ccc2c(c1)[SH+][GeH2+]([SH+]c1ccccc1[SH+][GeH2+]1[SH+]c3ccccc3[SH+]1)[SH+]2'；与其他分子共享该骨架的个数 0
+bace: 1513 smiles；原路径可算 1513，其中仓库 generate_scaffold 结果不同 0 []；走兜底 0
+走兜底的分子总数 15

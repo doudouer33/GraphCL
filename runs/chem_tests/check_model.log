@@ -1,0 +1,16 @@
+GINConv        aggr_module=SumAggregation   flow=target_to_source max|new-ref|=0.000e+00 shape=(1535, 300)
+GCNConv        aggr_module=SumAggregation   flow=target_to_source max|new-ref|=0.000e+00 shape=(1535, 300)
+GraphSAGEConv  aggr_module=MeanAggregation  flow=target_to_source max|new-ref|=0.000e+00 shape=(1535, 300)
+GATConv        aggr_module=SumAggregation   flow=target_to_source max|new-ref|=0.000e+00 shape=(1535, 300)
+ckpt /media/hnu/hnu2021/dengxin/luoyichen/GraphCL/transferLearning_MoleculeNet_PPI/chem/models_graphcl_official/graphcl_80.pth
+ckpt keys 57 model keys 57
+missing [] unexpected []
+shape mismatch []
+strict load: <All keys matched successfully>
+  x_embedding1.weight (120, 300) torch.float32
+  x_embedding2.weight (3, 300) torch.float32
+  gnns.0.mlp.0.weight (600, 300) torch.float32
+  batch_norms.4.running_mean (300,) torch.float32
+  batch_norms.4.running_var (300,) torch.float32
+  batch_norms.4.num_batches_tracked () torch.int64
+forward ok (1535, 300) finite True
