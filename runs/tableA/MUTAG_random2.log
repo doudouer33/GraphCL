@@ -1,0 +1,415 @@
++ for seed in 0 1 2 3 4
++ CUDA_VISIBLE_DEVICES=0
++ python gsimclr.py --DS MUTAG --lr 0.01 --local --num-gc-layers 3 --aug random2 --seed 0
+/media/hnu/hnu2021/dengxin/luoyichen/GraphCL/unsupervised_TU/aug.py:73: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.data, self.slices = torch.load(self.processed_paths[0])
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+188
+7
+================
+lr: 0.01
+num_features: 7
+hidden_dim: 32
+num_gc_layers: 3
+================
+tensor(4.3806, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.5240, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 1, Loss 386.0792293548584
+tensor(4.0423, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1956, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 2, Loss 354.5768299102783
+tensor(4.0281, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4715, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 3, Loss 361.94131994247437
+tensor(4.1374, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3787, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 4, Loss 366.1536626815796
+tensor(4.0244, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2087, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 5, Loss 353.82342767715454
+tensor(4.1901, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1405, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 6, Loss 362.3780565261841
+tensor(4.1179, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2186, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 7, Loss 360.1058840751648
+tensor(4.0844, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9605, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 8, Loss 350.2159004211426
+tensor(3.9122, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0522, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 9, Loss 341.9458565711975
+tensor(3.9138, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9520, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 10, Loss 339.04409980773926
+0.8988304093567251 0.8877192982456142
+tensor(3.7825, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.8295, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 11, Loss 326.9628858566284
+tensor(3.8537, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1037, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 12, Loss 339.74588680267334
+tensor(3.8680, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.8535, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 13, Loss 333.15971755981445
+tensor(3.7158, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9675, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 14, Loss 326.83406114578247
+tensor(3.7491, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9449, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 15, Loss 328.2895040512085
+tensor(4.0390, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3934, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 16, Loss 360.29799127578735
+tensor(3.7884, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4610, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 17, Loss 346.29158878326416
+tensor(3.7843, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0688, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 18, Loss 334.2583394050598
+tensor(3.8022, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.6971, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 19, Loss 324.2517161369324
+tensor(3.7837, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3018, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 20, Loss 341.21431827545166
+0.8502923976608188 0.84093567251462
++ for seed in 0 1 2 3 4
++ CUDA_VISIBLE_DEVICES=0
++ python gsimclr.py --DS MUTAG --lr 0.01 --local --num-gc-layers 3 --aug random2 --seed 1
+/media/hnu/hnu2021/dengxin/luoyichen/GraphCL/unsupervised_TU/aug.py:73: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.data, self.slices = torch.load(self.processed_paths[0])
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+188
+7
+================
+lr: 0.01
+num_features: 7
+hidden_dim: 32
+num_gc_layers: 3
+================
+tensor(4.5187, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.5616, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 1, Loss 396.0424885749817
+tensor(4.3218, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.6578, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 2, Loss 386.3274202346802
+tensor(4.1274, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3694, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 3, Loss 365.2368063926697
+tensor(4.3720, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1086, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 4, Loss 373.0668659210205
+tensor(3.8948, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2438, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 5, Loss 346.582359790802
+tensor(4.0495, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2598, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 6, Loss 356.9635319709778
+tensor(3.8762, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4054, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 7, Loss 350.24112129211426
+tensor(3.7856, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1361, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 8, Loss 336.35823249816895
+tensor(3.8607, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4338, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 9, Loss 350.1017003059387
+tensor(3.8506, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0383, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 10, Loss 337.58639764785767
+0.8394736842105264 0.8777777777777779
+tensor(4.0882, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9980, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 11, Loss 351.58595609664917
+tensor(4.0290, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0086, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 12, Loss 348.1157531738281
+tensor(3.7894, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9027, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 13, Loss 329.60319423675537
+tensor(3.9329, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9578, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 14, Loss 340.44048500061035
+tensor(3.9093, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3497, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 15, Loss 350.68483448028564
+tensor(4.0357, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9313, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 16, Loss 346.2234773635864
+tensor(3.8903, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2474, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 17, Loss 346.4011836051941
+tensor(3.9618, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1431, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 18, Loss 347.8476767539978
+tensor(3.7672, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2226, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 19, Loss 337.78017234802246
+tensor(3.9519, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0209, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 20, Loss 343.5464344024658
+0.8508771929824561 0.8663742690058479
++ for seed in 0 1 2 3 4
++ CUDA_VISIBLE_DEVICES=0
++ python gsimclr.py --DS MUTAG --lr 0.01 --local --num-gc-layers 3 --aug random2 --seed 2
+/media/hnu/hnu2021/dengxin/luoyichen/GraphCL/unsupervised_TU/aug.py:73: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.data, self.slices = torch.load(self.processed_paths[0])
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+188
+7
+================
+lr: 0.01
+num_features: 7
+hidden_dim: 32
+num_gc_layers: 3
+================
+tensor(4.1274, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3282, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 1, Loss 363.99898052215576
+tensor(4.3419, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.7224, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 2, Loss 389.55149507522583
+tensor(3.9568, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2595, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 3, Loss 351.01988887786865
+tensor(3.9251, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1774, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 4, Loss 346.53189754486084
+tensor(3.9783, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2891, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 5, Loss 353.28145122528076
+tensor(3.9253, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1696, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 6, Loss 346.3050284385681
+tensor(3.8803, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2050, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 7, Loss 344.48946046829224
+tensor(3.8149, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1429, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 8, Loss 338.4435954093933
+tensor(3.7712, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9673, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 9, Loss 330.3743648529053
+tensor(3.8405, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0754, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 10, Loss 338.054811000824
+0.8254385964912281 0.872514619883041
+tensor(4.1454, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1542, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 11, Loss 359.9306125640869
+tensor(3.9742, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3271, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 12, Loss 354.1609106063843
+tensor(3.7829, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3345, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 13, Loss 342.13907194137573
+tensor(3.7651, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0649, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 14, Loss 332.91575622558594
+tensor(3.7943, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0326, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 15, Loss 333.8143963813782
+tensor(3.9749, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.8871, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 16, Loss 341.00604724884033
+tensor(3.9676, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1863, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 17, Loss 349.5145115852356
+tensor(3.7767, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0172, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 18, Loss 332.22468090057373
+tensor(3.8453, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9420, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 19, Loss 334.36046075820923
+tensor(3.7958, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2249, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 20, Loss 339.6775598526001
+0.8257309941520468 0.8675438596491227
++ for seed in 0 1 2 3 4
++ CUDA_VISIBLE_DEVICES=0
++ python gsimclr.py --DS MUTAG --lr 0.01 --local --num-gc-layers 3 --aug random2 --seed 3
+/media/hnu/hnu2021/dengxin/luoyichen/GraphCL/unsupervised_TU/aug.py:73: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.data, self.slices = torch.load(self.processed_paths[0])
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+188
+7
+================
+lr: 0.01
+num_features: 7
+hidden_dim: 32
+num_gc_layers: 3
+================
+tensor(4.2727, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4404, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 1, Loss 376.662437915802
+tensor(4.0191, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4172, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 2, Loss 359.7403163909912
+tensor(4.0538, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3008, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 3, Loss 358.4677815437317
+tensor(4.1232, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4209, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 4, Loss 366.51162815093994
+tensor(3.9059, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.8493, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 5, Loss 335.4548382759094
+tensor(4.0267, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1613, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 6, Loss 352.54902839660645
+tensor(3.9667, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4079, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 7, Loss 356.10297203063965
+tensor(3.9823, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9964, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 8, Loss 344.7585639953613
+tensor(3.8774, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9413, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 9, Loss 336.39518213272095
+tensor(3.6899, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1725, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 10, Loss 331.33029079437256
+0.8824561403508773 0.8780701754385966
+tensor(4.0543, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.8741, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 11, Loss 345.6977572441101
+tensor(4.0024, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.7648, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 12, Loss 339.094624042511
+tensor(3.7877, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3385, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 13, Loss 342.5702714920044
+tensor(3.6193, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9313, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 14, Loss 319.5718150138855
+tensor(3.9534, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1055, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 15, Loss 346.18522024154663
+tensor(3.8715, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9411, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 16, Loss 336.01069927215576
+tensor(3.6711, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9501, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 17, Loss 323.45210790634155
+tensor(3.8542, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3599, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 18, Loss 347.4656596183777
+tensor(3.7411, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1089, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 19, Loss 332.6992554664612
+tensor(3.6421, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.8155, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 20, Loss 317.56141805648804
+0.9257309941520468 0.8783625730994151
++ for seed in 0 1 2 3 4
++ CUDA_VISIBLE_DEVICES=0
++ python gsimclr.py --DS MUTAG --lr 0.01 --local --num-gc-layers 3 --aug random2 --seed 4
+/media/hnu/hnu2021/dengxin/luoyichen/GraphCL/unsupervised_TU/aug.py:73: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  self.data, self.slices = torch.load(self.processed_paths[0])
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+188
+7
+================
+lr: 0.01
+num_features: 7
+hidden_dim: 32
+num_gc_layers: 3
+================
+tensor(4.1997, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4163, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 1, Loss 371.27105951309204
+tensor(4.1605, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4931, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 2, Loss 371.06397771835327
+tensor(4.2178, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.4977, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 3, Loss 374.8727779388428
+tensor(4.1422, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1482, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 4, Loss 359.5474910736084
+tensor(3.9140, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1612, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 5, Loss 345.334370136261
+tensor(3.9225, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1964, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 6, Loss 346.93595790863037
+tensor(4.0578, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9841, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 7, Loss 349.22362089157104
+tensor(4.0410, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3656, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 8, Loss 359.5891447067261
+tensor(4.0892, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.1776, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 9, Loss 357.04124307632446
+tensor(3.7818, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.6337, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 10, Loss 351.04702138900757
+0.8672514619883043 0.8730994152046783
+tensor(4.1088, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0218, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 11, Loss 353.6144618988037
+tensor(3.8656, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.3621, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 12, Loss 348.26422786712646
+tensor(3.9779, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0568, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 13, Loss 346.2907409667969
+tensor(3.9190, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.9656, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 14, Loss 339.78328704833984
+tensor(3.9357, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.5936, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 15, Loss 329.69179010391235
+tensor(3.8312, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.7821, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 16, Loss 328.6616702079773
+tensor(3.9787, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0566, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 17, Loss 346.33501958847046
+tensor(4.1316, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(2.4264, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 18, Loss 337.21350479125977
+tensor(3.9133, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.2261, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 19, Loss 347.23345041275024
+tensor(3.9428, device='cuda:0', grad_fn=<NegBackward0>)
+tensor(3.0197, device='cuda:0', grad_fn=<NegBackward0>)
+Epoch 20, Loss 342.93105125427246
+0.8722222222222221 0.9043859649122806

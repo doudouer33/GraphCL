@@ -1,0 +1,4 @@
+STOPPED by user decision (PORTING_NOTES §4 第11条): 表C 去掉 hiv/muv
+stopped_at=2026-11-28 22:58:24
+epochs_logged=43
+runseed0 未完成，result.log 无记录
