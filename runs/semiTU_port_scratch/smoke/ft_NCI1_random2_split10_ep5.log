@@ -1,0 +1,53 @@
+1795973958.798 [INFO] running standard benchmarks..
+1795973958.801 -----
+1795973958.804 Total 1 experiments in this run:
+1795973958.807 1/1 - NCI1 - deg+odeg100 - ResGCN
+1795973958.810 Here we go..
+1795973958.813 -----
+1795973958.816 1/1 - NCI1 - deg+odeg100 - ResGCN
+1795973959.106 bn_feat.weight torch.Size([139])
+1795973959.110 bn_feat.bias torch.Size([139])
+1795973959.112 conv_feat.weight torch.Size([139, 128])
+1795973959.115 conv_feat.bias torch.Size([128])
+1795973959.118 bns_conv.0.weight torch.Size([128])
+1795973959.122 bns_conv.0.bias torch.Size([128])
+1795973959.124 bns_conv.1.weight torch.Size([128])
+1795973959.127 bns_conv.1.bias torch.Size([128])
+1795973959.130 bns_conv.2.weight torch.Size([128])
+1795973959.133 bns_conv.2.bias torch.Size([128])
+1795973959.135 convs.0.weight torch.Size([128, 128])
+1795973959.138 convs.0.bias torch.Size([128])
+1795973959.141 convs.1.weight torch.Size([128, 128])
+1795973959.143 convs.1.bias torch.Size([128])
+1795973959.145 convs.2.weight torch.Size([128, 128])
+1795973959.148 convs.2.bias torch.Size([128])
+1795973959.150 bn_hidden.weight torch.Size([128])
+1795973959.153 bn_hidden.bias torch.Size([128])
+1795973959.155 bns_fc.0.weight torch.Size([128])
+1795973959.158 bns_fc.0.bias torch.Size([128])
+1795973959.160 lins.0.weight torch.Size([128, 128])
+1795973959.163 lins.0.bias torch.Size([128])
+1795973959.165 lin_class.weight torch.Size([2, 128])
+1795973959.168 lin_class.bias torch.Size([2])
+1795973959.172 proj_head.0.weight torch.Size([128, 128])
+1795973959.174 proj_head.0.bias torch.Size([128])
+1795973959.176 proj_head.2.weight torch.Size([128, 128])
+1795973959.179 proj_head.2.bias torch.Size([128])
+1795973959.715 00/001: Train Acc: 0.603, Test Accuracy: 0.693
+1795973960.388 01/001: Train Acc: 0.643, Test Accuracy: 0.633
+1795973961.199 02/001: Train Acc: 0.632, Test Accuracy: 0.659
+1795973961.850 03/001: Train Acc: 0.592, Test Accuracy: 0.708
+1795973962.503 04/001: Train Acc: 0.646, Test Accuracy: 0.647
+1795973963.145 05/001: Train Acc: 0.592, Test Accuracy: 0.672
+1795973963.789 06/001: Train Acc: 0.614, Test Accuracy: 0.696
+1795973964.430 07/001: Train Acc: 0.605, Test Accuracy: 0.667
+1795973965.068 08/001: Train Acc: 0.619, Test Accuracy: 0.679
+1795973965.707 09/001: Train Acc: 0.616, Test Accuracy: 0.647
+1795973966.194 Train Acc: 0.7959, Test Acc: 0.719 ± 0.023, Duration: 0.696
+1795973966.197 mid-result: data=NCI1, model=ResGCN, feat=deg+odeg100, eval=test_max, train_acc=79.59, test_acc=71.92 ± 2.26, sec=0.7
+1795973966.201 -----
+1795973966.205 fin-result: data=NCI1, model=ResGCN, feat=deg+odeg100, eval=test_max, train_acc=79.59, test_acc=71.92 ± 2.26, sec=0.7
+1795973967.198 
+1795973967.200 real	0m12.436s
+1795973967.202 user	0m16.027s
+1795973967.204 sys	0m4.598s

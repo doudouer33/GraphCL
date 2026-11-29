@@ -1,0 +1,41 @@
+1795974397.982 [INFO] running standard benchmarks..
+1795974397.985 -----
+1795974397.988 Total 1 experiments in this run:
+1795974397.990 1/1 - COLLAB - deg+odeg100 - ResGCN
+1795974397.993 Here we go..
+1795974397.996 -----
+1795974397.998 1/1 - COLLAB - deg+odeg100 - ResGCN
+1795974398.025 None None
+1795974398.614 bn_feat.weight torch.Size([103])
+1795974398.617 bn_feat.bias torch.Size([103])
+1795974398.620 conv_feat.weight torch.Size([103, 128])
+1795974398.622 conv_feat.bias torch.Size([128])
+1795974398.625 bns_conv.0.weight torch.Size([128])
+1795974398.627 bns_conv.0.bias torch.Size([128])
+1795974398.628 bns_conv.1.weight torch.Size([128])
+1795974398.630 bns_conv.1.bias torch.Size([128])
+1795974398.632 bns_conv.2.weight torch.Size([128])
+1795974398.634 bns_conv.2.bias torch.Size([128])
+1795974398.636 convs.0.weight torch.Size([128, 128])
+1795974398.638 convs.0.bias torch.Size([128])
+1795974398.640 convs.1.weight torch.Size([128, 128])
+1795974398.642 convs.1.bias torch.Size([128])
+1795974398.644 convs.2.weight torch.Size([128, 128])
+1795974398.646 convs.2.bias torch.Size([128])
+1795974398.648 bn_hidden.weight torch.Size([128])
+1795974398.649 bn_hidden.bias torch.Size([128])
+1795974398.651 bns_fc.0.weight torch.Size([128])
+1795974398.653 bns_fc.0.bias torch.Size([128])
+1795974398.655 lins.0.weight torch.Size([128, 128])
+1795974398.657 lins.0.bias torch.Size([128])
+1795974398.658 lin_class.weight torch.Size([3, 128])
+1795974398.660 lin_class.bias torch.Size([3])
+1795974398.662 proj_head.0.weight torch.Size([128, 128])
+1795974398.664 proj_head.0.bias torch.Size([128])
+1795974398.665 proj_head.2.weight torch.Size([128, 128])
+1795974398.667 proj_head.2.bias torch.Size([128])
+1795974403.976 2.9804349715232847
+1795974408.774 2.8885728480339052
+1795974413.857 2.8822456694841385
+1795974418.568 2.881238030767441
+1795974418.571 finish run

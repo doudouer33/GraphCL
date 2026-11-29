@@ -1,0 +1,53 @@
+1795974219.357 [INFO] running standard benchmarks..
+1795974219.361 -----
+1795974219.365 Total 1 experiments in this run:
+1795974219.368 1/1 - COLLAB - deg+odeg100 - ResGCN
+1795974219.371 Here we go..
+1795974219.374 -----
+1795974219.378 1/1 - COLLAB - deg+odeg100 - ResGCN
+1795974219.974 bn_feat.weight torch.Size([103])
+1795974219.978 bn_feat.bias torch.Size([103])
+1795974219.982 conv_feat.weight torch.Size([103, 128])
+1795974219.985 conv_feat.bias torch.Size([128])
+1795974219.991 bns_conv.0.weight torch.Size([128])
+1795974219.994 bns_conv.0.bias torch.Size([128])
+1795974219.997 bns_conv.1.weight torch.Size([128])
+1795974219.999 bns_conv.1.bias torch.Size([128])
+1795974220.002 bns_conv.2.weight torch.Size([128])
+1795974220.004 bns_conv.2.bias torch.Size([128])
+1795974220.007 convs.0.weight torch.Size([128, 128])
+1795974220.009 convs.0.bias torch.Size([128])
+1795974220.012 convs.1.weight torch.Size([128, 128])
+1795974220.015 convs.1.bias torch.Size([128])
+1795974220.017 convs.2.weight torch.Size([128, 128])
+1795974220.020 convs.2.bias torch.Size([128])
+1795974220.022 bn_hidden.weight torch.Size([128])
+1795974220.025 bn_hidden.bias torch.Size([128])
+1795974220.027 bns_fc.0.weight torch.Size([128])
+1795974220.030 bns_fc.0.bias torch.Size([128])
+1795974220.033 lins.0.weight torch.Size([128, 128])
+1795974220.035 lins.0.bias torch.Size([128])
+1795974220.038 lin_class.weight torch.Size([3, 128])
+1795974220.040 lin_class.bias torch.Size([3])
+1795974220.042 proj_head.0.weight torch.Size([128, 128])
+1795974220.044 proj_head.0.bias torch.Size([128])
+1795974220.047 proj_head.2.weight torch.Size([128, 128])
+1795974220.050 proj_head.2.bias torch.Size([128])
+1795974220.795 00/001: Train Acc: 0.520, Test Accuracy: 0.642
+1795974222.390 01/001: Train Acc: 0.484, Test Accuracy: 0.628
+1795974223.737 02/001: Train Acc: 0.484, Test Accuracy: 0.632
+1795974225.093 03/001: Train Acc: 0.431, Test Accuracy: 0.624
+1795974226.419 04/001: Train Acc: 0.480, Test Accuracy: 0.656
+1795974227.809 05/001: Train Acc: 0.467, Test Accuracy: 0.660
+1795974229.103 06/001: Train Acc: 0.449, Test Accuracy: 0.614
+1795974230.416 07/001: Train Acc: 0.447, Test Accuracy: 0.624
+1795974231.730 08/001: Train Acc: 0.491, Test Accuracy: 0.628
+1795974233.095 09/001: Train Acc: 0.438, Test Accuracy: 0.674
+1795974234.152 Train Acc: 0.7991, Test Acc: 0.731 ± 0.024, Duration: 1.405
+1795974234.156 mid-result: data=COLLAB, model=ResGCN, feat=deg+odeg100, eval=test_max, train_acc=79.91, test_acc=73.14 ± 2.39, sec=1.4
+1795974234.159 -----
+1795974234.163 fin-result: data=COLLAB, model=ResGCN, feat=deg+odeg100, eval=test_max, train_acc=79.91, test_acc=73.14 ± 2.39, sec=1.4
+1795974235.197 
+1795974235.199 real	0m19.886s
+1795974235.202 user	2m38.891s
+1795974235.204 sys	0m5.217s

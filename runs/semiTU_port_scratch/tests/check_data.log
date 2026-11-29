@@ -1,0 +1,56 @@
+[new] processed/loaded in 3.0s
+keys new ['edge_index', 'x', 'y'] ref ['edge_index', 'x', 'y']
+  x                      new (122747, 139)      ref (122747, 139)      dtype torch.float32/torch.float32  equal=True
+  edge_index             new (2, 265506)        ref (2, 265506)        dtype torch.int64/torch.int64  equal=True
+  y                      new (4110,)            ref (4110,)            dtype torch.int64/torch.int64  equal=True
+  slices[x]              new (4111,)            ref (4111,)            dtype torch.int64/torch.int64  equal=True
+  slices[edge_index]     new (4111,)            ref (4111,)            dtype torch.int64/torch.int64  equal=True
+  slices[y]              new (4111,)            ref (4111,)            dtype torch.int64/torch.int64  equal=True
+  extra slice keys in new: []
+  len                    new 4110 ref 4110 equal=True
+  num_features           new 139 ref 139 equal=True
+  num_classes            new 2 ref 2 equal=True
+  per-graph get(): 0/4110 graphs differ
+RESULT NCI1 . PASS
+[new] processed/loaded in 105.5s
+keys new ['edge_index', 'x', 'y'] ref ['edge_index', 'x', 'y']
+  x                      new (372474, 103)      ref (372474, 103)      dtype torch.float32/torch.float32  equal=True
+  edge_index             new (2, 24572158)      ref (2, 24572158)      dtype torch.int64/torch.int64  equal=True
+  y                      new (5000,)            ref (5000,)            dtype torch.int64/torch.int64  equal=True
+  slices[x]              new (5001,)            ref (5001,)            dtype torch.int64/torch.int64  equal=True
+  slices[edge_index]     new (5001,)            ref (5001,)            dtype torch.int64/torch.int64  equal=True
+  slices[y]              new (5001,)            ref (5001,)            dtype torch.int64/torch.int64  equal=True
+  extra slice keys in new: []
+  len                    new 5000 ref 5000 equal=True
+  num_features           new 103 ref 103 equal=True
+  num_classes            new 3 ref 3 equal=True
+  per-graph get(): 0/5000 graphs differ
+RESULT COLLAB . PASS
+[new] processed/loaded in 2.5s
+keys new ['edge_index', 'x', 'y'] ref ['edge_index', 'x', 'y']
+  x                      new (122747, 139)      ref (122747, 139)      dtype torch.float32/torch.float32  equal=True
+  edge_index             new (2, 265506)        ref (2, 265506)        dtype torch.int64/torch.int64  equal=True
+  y                      new (4110,)            ref (4110,)            dtype torch.int64/torch.int64  equal=True
+  slices[x]              new (4111,)            ref (4111,)            dtype torch.int64/torch.int64  equal=True
+  slices[edge_index]     new (4111,)            ref (4111,)            dtype torch.int64/torch.int64  equal=True
+  slices[y]              new (4111,)            ref (4111,)            dtype torch.int64/torch.int64  equal=True
+  extra slice keys in new: []
+  len                    new 4110 ref 4110 equal=True
+  num_features           new 139 ref 139 equal=True
+  num_classes            new 2 ref 2 equal=True
+  per-graph get(): 0/4110 graphs differ
+RESULT NCI1 . PASS
+[new] processed/loaded in 105.5s
+keys new ['edge_index', 'num_nodes', 'x', 'y'] ref ['edge_index', 'x', 'y']
+  x                      new (372474, 103)      ref (372474, 103)      dtype torch.float32/torch.float32  equal=True
+  edge_index             new (2, 24572158)      ref (2, 24572158)      dtype torch.int64/torch.int64  equal=True
+  y                      new (5000,)            ref (5000,)            dtype torch.int64/torch.int64  equal=True
+  slices[x]              new (5001,)            ref (5001,)            dtype torch.int64/torch.int64  equal=True
+  slices[edge_index]     new (5001,)            ref (5001,)            dtype torch.int64/torch.int64  equal=True
+  slices[y]              new (5001,)            ref (5001,)            dtype torch.int64/torch.int64  equal=True
+  extra slice keys in new: []
+  len                    new 5000 ref 5000 equal=True
+  num_features           new 103 ref 103 equal=True
+  num_classes            new 3 ref 3 equal=True
+  per-graph get(): 0/5000 graphs differ
+RESULT COLLAB . PASS

@@ -1,0 +1,46 @@
+[2a] GCNConv, device cuda
+  GCNConv(edge_norm=True,含孤立尾节点) forward           shape (60, 8)        max|new-ref| = 2.384e-07 (rel 1.0e-07) 
+    参考版自己重复一次的差 = 1.192e-07（GPU scatter 原子加的非确定性）
+  GCNConv(edge_norm=True,含孤立尾节点) grad x            shape (60, 16)       max|new-ref| = 3.576e-07 (rel 6.1e-08) 
+  GCNConv(edge_norm=True,含孤立尾节点) grad weight       shape (16, 8)        max|new-ref| = 1.907e-06 (rel 8.1e-08) 
+  GCNConv(edge_norm=False,无孤立尾节点) forward          shape (60, 8)        max|new-ref| = 9.537e-07 (rel 9.4e-08) 
+    参考版自己重复一次的差 = 9.537e-07（GPU scatter 原子加的非确定性）
+  GCNConv(edge_norm=False,无孤立尾节点) grad x           shape (60, 16)       max|new-ref| = 1.526e-05 (rel 8.0e-08) 
+  GCNConv(edge_norm=False,无孤立尾节点) grad weight      shape (16, 8)        max|new-ref| = 9.155e-05 (rel 1.1e-07) 
+  (记录) edge_norm=False 且尾部 5 个节点无入边：参考输出行数 55，新版 60（1.1.0 的旧行为；默认配置不走这个分支）
+  (对照) 新版改成 target_to_source 时 max|diff| = 1.694e+00（应明显 >0，说明测试能发现方向错误）
+  GCNConv.norm edge_index (含自环顺序)                  shape (2, 459)       max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  GCNConv.norm 权重                                  shape (459,)         max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+[2b] FeatureExpander（CPU，pre_transform 本来就在 CPU 上跑）
+  FeatureExpander(degree=True,onehot_maxdeg=100,AK=0) x=None -> x shape (55, 103)      max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  FeatureExpander(degree=True,onehot_maxdeg=100,AK=0) x=rand -> x shape (60, 105)      max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  FeatureExpander(degree=True,onehot_maxdeg=10,AK=3) x=None -> x shape (55, 16)       max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  FeatureExpander(degree=True,onehot_maxdeg=10,AK=3) x=rand -> x shape (60, 24)       max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  FeatureExpander(degree=False,onehot_maxdeg=None,AK=1) x=None -> x shape (55, 2)        max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  FeatureExpander(degree=False,onehot_maxdeg=None,AK=1) x=rand -> x shape (60, 6)        max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+[2c] ResGCN（预训练版 res_gcn.py），真实数据 batch，device cuda
+  NCI1 Batch.x                                     shape (3201, 139)    max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  NCI1 Batch.edge_index                            shape (2, 6842)      max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  NCI1 Batch.batch                                 shape (3201,)        max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  strict load 参考模型 state_dict -> 新模型: <All keys matched successfully> 键数 46
+  NCI1 train forward_cl                            shape (128, 128)     max|new-ref| = 5.960e-07 (rel 3.3e-07) 
+  NCI1 train forward (log_softmax)                 shape (128, 2)       max|new-ref| = 5.960e-07 (rel 2.2e-07) 
+  NCI1 train loss_cl                               shape (1,)           max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  NCI1 无梯度的参数个数（两边一致）: 1（conv_feat 是 gfn=True，bias 不参与计算）
+  NCI1 grad 全部参数                                   max over 27 params = 9.716e-06 (max rel 8.3e-07) 
+  NCI1 eval forward_cl                             shape (128, 128)     max|new-ref| = 5.960e-08 (rel 2.2e-07) 
+  NCI1 eval forward (log_softmax)                  shape (128, 2)       max|new-ref| = 1.192e-07 (rel 1.5e-07) 
+  NCI1 eval loss_cl                                shape (1,)           max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  COLLAB Batch.x                                   shape (7549, 103)    max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  COLLAB Batch.edge_index                          shape (2, 210102)    max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  COLLAB Batch.batch                               shape (7549,)        max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+  strict load 参考模型 state_dict -> 新模型: <All keys matched successfully> 键数 46
+  COLLAB train forward_cl                          shape (128, 128)     max|new-ref| = 8.643e-07 (rel 4.2e-07) 
+  COLLAB train forward (log_softmax)               shape (128, 3)       max|new-ref| = 1.669e-06 (rel 5.3e-07) 
+  COLLAB train loss_cl                             shape (1,)           max|new-ref| = 4.768e-07 (rel 9.7e-08) 
+  COLLAB 无梯度的参数个数（两边一致）: 1（conv_feat 是 gfn=True，bias 不参与计算）
+  COLLAB grad 全部参数                                 max over 27 params = 2.348e-05 (max rel 2.3e-06) 
+  COLLAB eval forward_cl                           shape (128, 128)     max|new-ref| = 2.533e-07 (rel 2.7e-07) 
+  COLLAB eval forward (log_softmax)                shape (128, 3)       max|new-ref| = 2.384e-07 (rel 1.2e-07) 
+  COLLAB eval loss_cl                              shape (1,)           max|new-ref| = 0.000e+00 (rel 0.0e+00) 
+RESULT check_model cuda PASS

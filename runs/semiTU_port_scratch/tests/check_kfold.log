@@ -1,0 +1,35 @@
+ref NCI1 semi_split 10 每折有标签训练图数 [370, 370, 370, 370, 370, 370, 370, 370, 370, 370] 测试折大小 [411, 411, 411, 411, 411, 411, 411, 411, 411, 411]
+ref NCI1 semi_split 100 每折有标签训练图数 [37, 37, 37, 37, 37, 37, 37, 37, 37, 37] 测试折大小 [411, 411, 411, 411, 411, 411, 411, 411, 411, 411]
+ref COLLAB semi_split 10 每折有标签训练图数 [450, 450, 450, 450, 450, 450, 450, 450, 450, 450] 测试折大小 [500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+ref COLLAB semi_split 100 每折有标签训练图数 [45, 45, 45, 45, 45, 45, 45, 45, 45, 45] 测试折大小 [500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+new NCI1 semi_split 10 每折有标签训练图数 [370, 370, 370, 370, 370, 370, 370, 370, 370, 370] 测试折大小 [411, 411, 411, 411, 411, 411, 411, 411, 411, 411]
+new NCI1 semi_split 100 每折有标签训练图数 [37, 37, 37, 37, 37, 37, 37, 37, 37, 37] 测试折大小 [411, 411, 411, 411, 411, 411, 411, 411, 411, 411]
+new COLLAB semi_split 10 每折有标签训练图数 [450, 450, 450, 450, 450, 450, 450, 450, 450, 450] 测试折大小 [500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+new COLLAB semi_split 100 每折有标签训练图数 [45, 45, 45, 45, 45, 45, 45, 45, 45, 45] 测试折大小 [500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+  NCI1     semi_split=10  train        10 折全部相同: True
+  NCI1     semi_split=10  test         10 折全部相同: True
+  NCI1     semi_split=10  val          10 折全部相同: True
+  NCI1     semi_split=10  train_digest 10 折全部相同: True
+  NCI1     semi_split=10  test_digest  10 折全部相同: True
+  NCI1     semi_split=10  第0折有标签子集类别计数 [185, 185]
+  NCI1     semi_split=100 train        10 折全部相同: True
+  NCI1     semi_split=100 test         10 折全部相同: True
+  NCI1     semi_split=100 val          10 折全部相同: True
+  NCI1     semi_split=100 train_digest 10 折全部相同: True
+  NCI1     semi_split=100 test_digest  10 折全部相同: True
+  NCI1     semi_split=100 第0折有标签子集类别计数 [19, 18]
+  COLLAB   semi_split=10  train        10 折全部相同: True
+  COLLAB   semi_split=10  test         10 折全部相同: True
+  COLLAB   semi_split=10  val          10 折全部相同: True
+  COLLAB   semi_split=10  train_digest 10 折全部相同: True
+  COLLAB   semi_split=10  test_digest  10 折全部相同: True
+  COLLAB   semi_split=10  第0折有标签子集类别计数 [234, 70, 146]
+  COLLAB   semi_split=100 train        10 折全部相同: True
+  COLLAB   semi_split=100 test         10 折全部相同: True
+  COLLAB   semi_split=100 val          10 折全部相同: True
+  COLLAB   semi_split=100 train_digest 10 折全部相同: True
+  COLLAB   semi_split=100 test_digest  10 折全部相同: True
+  COLLAB   semi_split=100 第0折有标签子集类别计数 [24, 7, 14]
+  (对照) 2.x 中 dataset[idx_train].data.y 的长度 = 4110（idx_train 长度 100；1.1.0 中是 100）
+  (对照) 原写法在 2.x 下报错: ValueError: Found input variables with inconsistent numbers of samples: [100, 4110]
+RESULT check_kfold PASS
