@@ -54,7 +54,12 @@ parser.add_argument('--model_epoch', type=str, default="100")
 parser.add_argument('--dataset', type=str, default="NCI1")
 parser.add_argument('--semi_split', type=int, default=100)
 parser.add_argument('--suffix', type=int, default=0)
+# 新增（表B baseline / Aug.，不属于移植）：--from_scratch 跳过 load_state_dict；--aug_train 只对训练集做增强（须同时 --from_scratch）
+parser.add_argument('--from_scratch', action='store_true')
+parser.add_argument('--aug_train', type=str, default='none')
+parser.add_argument('--aug_train_ratio', type=float, default=0.2)
 args = parser.parse_args()
+assert args.aug_train == 'none' or args.from_scratch, '--aug_train 只能和 --from_scratch 一起用'
 
 if args.model == "gae":
     from net_gae import ResGCN
@@ -66,6 +71,12 @@ elif args.model == "cl":
 model_PATH = "../pre-training/models/" + args.dataset + "_" + args.aug1 + "_" + str(args.aug_ratio1) + "_" + args.aug2 + "_" + str(args.aug_ratio2) + "_" + args.model_epoch + "_" + args.model_lr + "_" + str(args.suffix) + ".pt"
 
 log_PATH = "logs/" + args.model + "_" + args.dataset + "_log_" + str(args.semi_split) ###
+if args.from_scratch:  # 新增：baseline 写 logs/scratch_<DS>_log_<split>；Aug. 写 logs/scratch_<aug>_<ratio>_<DS>_log_<split>
+    if args.aug_train == 'none':
+        log_PATH = "logs/scratch_" + args.dataset + "_log_" + str(args.semi_split)
+    else:
+        log_PATH = "logs/scratch_" + args.aug_train + "_" + str(args.aug_train_ratio) + "_" + args.dataset + "_log_" + str(args.semi_split)
+    print('[from_scratch] 不加载预训练模型；aug_train=%s aug_train_ratio=%s；log_PATH=%s' % (args.aug_train, args.aug_train_ratio, log_PATH))
 
 def create_n_filter_triples(datasets, feat_strs, nets, gfn_add_ak3=False,
                             gfn_reall=True, reddit_odeg10=False,
@@ -205,7 +216,8 @@ def run_exp_lib(dataset_feat_net_triples,
                 weight_decay=0,
                 epoch_select=args.epoch_select,
                 with_eval_mode=args.with_eval_mode,
-                logger=logger, model_PATH=model_PATH, semi_split=args.semi_split)
+                logger=logger, model_PATH=model_PATH, semi_split=args.semi_split,
+                from_scratch=args.from_scratch, aug_train=args.aug_train, aug_train_ratio=args.aug_train_ratio)
 
         with open(log_PATH, "a+") as f:
             f.write(args.aug1 + " " + args.aug2 + ": ")

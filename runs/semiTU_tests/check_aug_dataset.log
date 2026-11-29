@@ -1,0 +1,53 @@
+  augment() 分发代码与 pre-training get() 逐行一致（46 行）                                  OK
+  增强函数来自同一个源文件 pre-training/tu_dataset.py，字节码相同                                  OK
+[NCI1]
+  NCI1 1% dropN    r=0.2  2 遍共 74 图与 pre-training get() 逐图相同；与原图不同 74/74；两遍之间不同 37/37 OK
+  NCI1 1% permE    r=0.2  2 遍共 74 图与 pre-training get() 逐图相同；与原图不同 74/74；两遍之间不同 37/37 OK
+  NCI1 1% subgraph r=0.2  2 遍共 74 图与 pre-training get() 逐图相同；与原图不同 74/74；两遍之间不同 33/37 OK
+  NCI1 1% maskN    r=0.2  2 遍共 74 图与 pre-training get() 逐图相同；与原图不同 74/74；两遍之间不同 37/37 OK
+  NCI1 1% random2  r=0.2  2 遍共 74 图与 pre-training get() 逐图相同；与原图不同 74/74；两遍之间不同 37/37 OK
+  NCI1 1% random3  r=0.2  2 遍共 74 图与 pre-training get() 逐图相同；与原图不同 74/74；两遍之间不同 37/37 OK
+  NCI1 1% random4  r=0.2  2 遍共 74 图与 pre-training get() 逐图相同；与原图不同 74/74；两遍之间不同 36/37 OK
+  NCI1 1% none     r=0.2  2 遍共 74 图与 pre-training get() 逐图相同；与原图不同 0/74；两遍之间不同 0/37 OK
+  NCI1 1% permE    r=0.05 2 遍共 74 图与 pre-training get() 逐图相同；与原图不同 74/74；两遍之间不同 37/37 OK
+  NCI1 1% 取完所有增强后 finetuning 数据集存储 x 未被改动                                        OK
+  NCI1 1% finetuning 缓存中的图与存储一致                                                  OK
+  NCI1 1% DataLoader(AugmentedDataset) collate 正常，图数 37，len(loader.dataset)=37   OK
+  NCI1 10% dropN    r=0.2  2 遍共 740 图与 pre-training get() 逐图相同；与原图不同 740/740；两遍之间不同 370/370 OK
+  NCI1 10% permE    r=0.2  2 遍共 740 图与 pre-training get() 逐图相同；与原图不同 740/740；两遍之间不同 370/370 OK
+  NCI1 10% subgraph r=0.2  2 遍共 740 图与 pre-training get() 逐图相同；与原图不同 740/740；两遍之间不同 345/370 OK
+  NCI1 10% maskN    r=0.2  2 遍共 740 图与 pre-training get() 逐图相同；与原图不同 740/740；两遍之间不同 370/370 OK
+  NCI1 10% random2  r=0.2  2 遍共 740 图与 pre-training get() 逐图相同；与原图不同 740/740；两遍之间不同 365/370 OK
+  NCI1 10% random3  r=0.2  2 遍共 740 图与 pre-training get() 逐图相同；与原图不同 740/740；两遍之间不同 367/370 OK
+  NCI1 10% random4  r=0.2  2 遍共 740 图与 pre-training get() 逐图相同；与原图不同 740/740；两遍之间不同 368/370 OK
+  NCI1 10% none     r=0.2  2 遍共 740 图与 pre-training get() 逐图相同；与原图不同 0/740；两遍之间不同 0/370 OK
+  NCI1 10% permE    r=0.05 2 遍共 740 图与 pre-training get() 逐图相同；与原图不同 740/740；两遍之间不同 370/370 OK
+  NCI1 10% 取完所有增强后 finetuning 数据集存储 x 未被改动                                       OK
+  NCI1 10% finetuning 缓存中的图与存储一致                                                 OK
+  NCI1 10% DataLoader(AugmentedDataset) collate 正常，图数 370，len(loader.dataset)=370 OK
+[COLLAB]
+  COLLAB 1% dropN    r=0.2  2 遍共 90 图与 pre-training get() 逐图相同；与原图不同 90/90；两遍之间不同 37/45 OK
+  COLLAB 1% permE    r=0.2  2 遍共 90 图与 pre-training get() 逐图相同；与原图不同 90/90；两遍之间不同 45/45 OK
+  COLLAB 1% subgraph r=0.2  2 遍共 90 图与 pre-training get() 逐图相同；与原图不同 90/90；两遍之间不同 37/45 OK
+  COLLAB 1% maskN    r=0.2  2 遍共 90 图与 pre-training get() 逐图相同；与原图不同 74/90；两遍之间不同 37/45 OK
+  COLLAB 1% random2  r=0.2  2 遍共 90 图与 pre-training get() 逐图相同；与原图不同 90/90；两遍之间不同 43/45 OK
+  COLLAB 1% random3  r=0.2  2 遍共 90 图与 pre-training get() 逐图相同；与原图不同 90/90；两遍之间不同 44/45 OK
+  COLLAB 1% random4  r=0.2  2 遍共 90 图与 pre-training get() 逐图相同；与原图不同 86/90；两遍之间不同 45/45 OK
+  COLLAB 1% none     r=0.2  2 遍共 90 图与 pre-training get() 逐图相同；与原图不同 0/90；两遍之间不同 0/45 OK
+  COLLAB 1% permE    r=0.05 2 遍共 90 图与 pre-training get() 逐图相同；与原图不同 90/90；两遍之间不同 45/45 OK
+  COLLAB 1% 取完所有增强后 finetuning 数据集存储 x 未被改动                                      OK
+  COLLAB 1% finetuning 缓存中的图与存储一致                                                OK
+  COLLAB 1% DataLoader(AugmentedDataset) collate 正常，图数 45，len(loader.dataset)=45 OK
+  COLLAB 10% dropN    r=0.2  2 遍共 900 图与 pre-training get() 逐图相同；与原图不同 900/900；两遍之间不同 377/450 OK
+  COLLAB 10% permE    r=0.2  2 遍共 900 图与 pre-training get() 逐图相同；与原图不同 900/900；两遍之间不同 450/450 OK
+  COLLAB 10% subgraph r=0.2  2 遍共 900 图与 pre-training get() 逐图相同；与原图不同 900/900；两遍之间不同 369/450 OK
+  COLLAB 10% maskN    r=0.2  2 遍共 900 图与 pre-training get() 逐图相同；与原图不同 754/900；两遍之间不同 377/450 OK
+  COLLAB 10% random2  r=0.2  2 遍共 900 图与 pre-training get() 逐图相同；与原图不同 900/900；两遍之间不同 414/450 OK
+  COLLAB 10% random3  r=0.2  2 遍共 900 图与 pre-training get() 逐图相同；与原图不同 900/900；两遍之间不同 439/450 OK
+  COLLAB 10% random4  r=0.2  2 遍共 900 图与 pre-training get() 逐图相同；与原图不同 866/900；两遍之间不同 438/450 OK
+  COLLAB 10% none     r=0.2  2 遍共 900 图与 pre-training get() 逐图相同；与原图不同 0/900；两遍之间不同 0/450 OK
+  COLLAB 10% permE    r=0.05 2 遍共 900 图与 pre-training get() 逐图相同；与原图不同 900/900；两遍之间不同 450/450 OK
+  COLLAB 10% 取完所有增强后 finetuning 数据集存储 x 未被改动                                     OK
+  COLLAB 10% finetuning 缓存中的图与存储一致                                               OK
+  COLLAB 10% DataLoader(AugmentedDataset) collate 正常，图数 450，len(loader.dataset)=450 OK
+RESULT check_aug_dataset PASS

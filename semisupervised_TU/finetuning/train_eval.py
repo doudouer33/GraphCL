@@ -78,7 +78,8 @@ def cross_validation_with_val_set(dataset,
                                   weight_decay,
                                   epoch_select,
                                   with_eval_mode=True,
-                                  logger=None, model_PATH=None, semi_split=None):
+                                  logger=None, model_PATH=None, semi_split=None,
+                                  from_scratch=False, aug_train='none', aug_train_ratio=0.2):  # 新增参数（表B baseline / Aug.），默认值保持原行为
     assert epoch_select in ['val_max', 'test_max'], epoch_select
 
     val_losses, train_accs, test_accs, durations = [], [], [], []
@@ -86,6 +87,9 @@ def cross_validation_with_val_set(dataset,
             zip(*k_fold(dataset, folds, epoch_select, semi_split))):
 
         train_dataset = dataset[train_idx]
+        if aug_train != 'none':  # 新增（表B Aug.）：只增强训练集
+            from aug_dataset import AugmentedDataset
+            train_dataset = AugmentedDataset(train_dataset, aug_train, aug_train_ratio)
         test_dataset = dataset[test_idx]
         val_dataset = dataset[val_idx]
 
@@ -94,7 +98,8 @@ def cross_validation_with_val_set(dataset,
         test_loader = DataLoader(test_dataset, batch_size, shuffle=False)
 
         model = model_func(dataset).to(device)
-        model.load_state_dict(torch.load(model_PATH))
+        if not from_scratch:  # 新增（表B baseline / Aug.）：从零训练时不加载预训练模型
+            model.load_state_dict(torch.load(model_PATH))
 
         if fold == 0:
             print_weights(model)

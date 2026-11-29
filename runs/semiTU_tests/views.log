@@ -1,0 +1,68 @@
+ref NCI1 maskN 0.2 maskN 0.2 epochs 3 batches/epoch(两视图) [66, 66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False, False]
+new NCI1 maskN 0.2 maskN 0.2 epochs 3 batches/epoch(两视图) [66, 66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False, False]
+new_noclone NCI1 maskN 0.2 maskN 0.2 epochs 3 batches/epoch(两视图) [66, 66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [True, True, True]
+  [NCI1_maskN_0.2_maskN_0.2] 移植后 vs 1.1.0 epoch 1: 66 个视图-batch，不同 0 个
+  [NCI1_maskN_0.2_maskN_0.2] 移植后 vs 1.1.0 epoch 2: 66 个视图-batch，不同 0 个
+  [NCI1_maskN_0.2_maskN_0.2] 移植后 vs 1.1.0 epoch 3: 66 个视图-batch，不同 0 个
+  [NCI1_maskN_0.2_maskN_0.2] 移植后 vs 1.1.0 原数据集 x 改动：ref [False, False, False] / 对比方 [False, False, False]
+RESULT [NCI1_maskN_0.2_maskN_0.2] 移植后 vs 1.1.0 IDENTICAL
+  [NCI1_maskN_0.2_maskN_0.2] 去掉clone vs 1.1.0 epoch 1: 66 个视图-batch，不同 0 个
+  [NCI1_maskN_0.2_maskN_0.2] 去掉clone vs 1.1.0 epoch 2: 66 个视图-batch，不同 66 个（第一个不同在第 0 个）
+  [NCI1_maskN_0.2_maskN_0.2] 去掉clone vs 1.1.0 epoch 3: 66 个视图-batch，不同 66 个（第一个不同在第 0 个）
+  [NCI1_maskN_0.2_maskN_0.2] 去掉clone vs 1.1.0 原数据集 x 改动：ref [False, False, False] / 对比方 [True, True, True]
+RESULT [NCI1_maskN_0.2_maskN_0.2] 去掉clone vs 1.1.0 DIFFERENT
+ref NCI1 random2 0.2 random2 0.2 epochs 2 batches/epoch(两视图) [66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+new NCI1 random2 0.2 random2 0.2 epochs 2 batches/epoch(两视图) [66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+new_noclone NCI1 random2 0.2 random2 0.2 epochs 2 batches/epoch(两视图) [66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+  [NCI1_random2_0.2_random2_0.2] 移植后 vs 1.1.0 epoch 1: 66 个视图-batch，不同 0 个
+  [NCI1_random2_0.2_random2_0.2] 移植后 vs 1.1.0 epoch 2: 66 个视图-batch，不同 0 个
+  [NCI1_random2_0.2_random2_0.2] 移植后 vs 1.1.0 原数据集 x 改动：ref [False, False] / 对比方 [False, False]
+RESULT [NCI1_random2_0.2_random2_0.2] 移植后 vs 1.1.0 IDENTICAL
+  [NCI1_random2_0.2_random2_0.2] 去掉clone vs 1.1.0 epoch 1: 66 个视图-batch，不同 0 个
+  [NCI1_random2_0.2_random2_0.2] 去掉clone vs 1.1.0 epoch 2: 66 个视图-batch，不同 0 个
+  [NCI1_random2_0.2_random2_0.2] 去掉clone vs 1.1.0 原数据集 x 改动：ref [False, False] / 对比方 [False, False]
+RESULT [NCI1_random2_0.2_random2_0.2] 去掉clone vs 1.1.0 IDENTICAL
+ref NCI1 none 0.2 permE 0.05 epochs 2 batches/epoch(两视图) [66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+new NCI1 none 0.2 permE 0.05 epochs 2 batches/epoch(两视图) [66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+new_noclone NCI1 none 0.2 permE 0.05 epochs 2 batches/epoch(两视图) [66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+  [NCI1_none_0.2_permE_0.05] 移植后 vs 1.1.0 epoch 1: 66 个视图-batch，不同 0 个
+  [NCI1_none_0.2_permE_0.05] 移植后 vs 1.1.0 epoch 2: 66 个视图-batch，不同 0 个
+  [NCI1_none_0.2_permE_0.05] 移植后 vs 1.1.0 原数据集 x 改动：ref [False, False] / 对比方 [False, False]
+RESULT [NCI1_none_0.2_permE_0.05] 移植后 vs 1.1.0 IDENTICAL
+  [NCI1_none_0.2_permE_0.05] 去掉clone vs 1.1.0 epoch 1: 66 个视图-batch，不同 0 个
+  [NCI1_none_0.2_permE_0.05] 去掉clone vs 1.1.0 epoch 2: 66 个视图-batch，不同 0 个
+  [NCI1_none_0.2_permE_0.05] 去掉clone vs 1.1.0 原数据集 x 改动：ref [False, False] / 对比方 [False, False]
+RESULT [NCI1_none_0.2_permE_0.05] 去掉clone vs 1.1.0 IDENTICAL
+ref NCI1 dropN 0.2 subgraph 0.2 epochs 2 batches/epoch(两视图) [66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+new NCI1 dropN 0.2 subgraph 0.2 epochs 2 batches/epoch(两视图) [66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+new_noclone NCI1 dropN 0.2 subgraph 0.2 epochs 2 batches/epoch(两视图) [66, 66] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+  [NCI1_dropN_0.2_subgraph_0.2] 移植后 vs 1.1.0 epoch 1: 66 个视图-batch，不同 0 个
+  [NCI1_dropN_0.2_subgraph_0.2] 移植后 vs 1.1.0 epoch 2: 66 个视图-batch，不同 0 个
+  [NCI1_dropN_0.2_subgraph_0.2] 移植后 vs 1.1.0 原数据集 x 改动：ref [False, False] / 对比方 [False, False]
+RESULT [NCI1_dropN_0.2_subgraph_0.2] 移植后 vs 1.1.0 IDENTICAL
+  [NCI1_dropN_0.2_subgraph_0.2] 去掉clone vs 1.1.0 epoch 1: 66 个视图-batch，不同 0 个
+  [NCI1_dropN_0.2_subgraph_0.2] 去掉clone vs 1.1.0 epoch 2: 66 个视图-batch，不同 0 个
+  [NCI1_dropN_0.2_subgraph_0.2] 去掉clone vs 1.1.0 原数据集 x 改动：ref [False, False] / 对比方 [False, False]
+RESULT [NCI1_dropN_0.2_subgraph_0.2] 去掉clone vs 1.1.0 IDENTICAL
+ref COLLAB random4 0.2 random4 0.2 epochs 2 batches/epoch(两视图) [80, 80] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+new COLLAB random4 0.2 random4 0.2 epochs 2 batches/epoch(两视图) [80, 80] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+new_noclone COLLAB random4 0.2 random4 0.2 epochs 2 batches/epoch(两视图) [80, 80] 原数据集 x 是否被改动（每个 epoch 后）: [True, True]
+  [COLLAB_random4_0.2_random4_0.2] 移植后 vs 1.1.0 epoch 1: 80 个视图-batch，不同 0 个
+  [COLLAB_random4_0.2_random4_0.2] 移植后 vs 1.1.0 epoch 2: 80 个视图-batch，不同 0 个
+  [COLLAB_random4_0.2_random4_0.2] 移植后 vs 1.1.0 原数据集 x 改动：ref [False, False] / 对比方 [False, False]
+RESULT [COLLAB_random4_0.2_random4_0.2] 移植后 vs 1.1.0 IDENTICAL
+  [COLLAB_random4_0.2_random4_0.2] 去掉clone vs 1.1.0 epoch 1: 80 个视图-batch，不同 0 个
+  [COLLAB_random4_0.2_random4_0.2] 去掉clone vs 1.1.0 epoch 2: 80 个视图-batch，不同 80 个（第一个不同在第 0 个）
+  [COLLAB_random4_0.2_random4_0.2] 去掉clone vs 1.1.0 原数据集 x 改动：ref [False, False] / 对比方 [True, True]
+RESULT [COLLAB_random4_0.2_random4_0.2] 去掉clone vs 1.1.0 DIFFERENT
+ref COLLAB maskN 0.2 none 0.2 epochs 2 batches/epoch(两视图) [80, 80] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+new COLLAB maskN 0.2 none 0.2 epochs 2 batches/epoch(两视图) [80, 80] 原数据集 x 是否被改动（每个 epoch 后）: [False, False]
+new_noclone COLLAB maskN 0.2 none 0.2 epochs 2 batches/epoch(两视图) [80, 80] 原数据集 x 是否被改动（每个 epoch 后）: [True, True]
+  [COLLAB_maskN_0.2_none_0.2] 移植后 vs 1.1.0 epoch 1: 80 个视图-batch，不同 0 个
+  [COLLAB_maskN_0.2_none_0.2] 移植后 vs 1.1.0 epoch 2: 80 个视图-batch，不同 0 个
+  [COLLAB_maskN_0.2_none_0.2] 移植后 vs 1.1.0 原数据集 x 改动：ref [False, False] / 对比方 [False, False]
+RESULT [COLLAB_maskN_0.2_none_0.2] 移植后 vs 1.1.0 IDENTICAL
+  [COLLAB_maskN_0.2_none_0.2] 去掉clone vs 1.1.0 epoch 1: 80 个视图-batch，不同 0 个
+  [COLLAB_maskN_0.2_none_0.2] 去掉clone vs 1.1.0 epoch 2: 80 个视图-batch，不同 80 个（第一个不同在第 0 个）
+  [COLLAB_maskN_0.2_none_0.2] 去掉clone vs 1.1.0 原数据集 x 改动：ref [False, False] / 对比方 [True, True]
+RESULT [COLLAB_maskN_0.2_none_0.2] 去掉clone vs 1.1.0 DIFFERENT
