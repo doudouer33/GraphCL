@@ -3,8 +3,9 @@
 每完成一个节点更新一次。新会话开始时先读这里。
  
 ## 当前状态
-- 阶段：表A 全量完成（results/tableA.csv）；表C 的 ZINC 预训练、No Pre-Train 和官方 graphcl_80 微调完成（results/tableC.csv）。当前：semisupervised_TU 移植（只写代码、冒烟，不启动正式训练）。待办：表C 自训 graphcl_80 微调 6 个数据集（还没跑）
-- 正在后台跑的任务：无（tableA、tableC_pretrain、tableC_ft 三个 tmux 会话在 11-30 检查时都已自行退出，所有 .done 都是 EXIT=0）
+- 阶段：表A 全量完成（results/tableA.csv）；表C 的 ZINC 预训练、No Pre-Train 和官方 graphcl_80 微调完成（results/tableC.csv）。semisupervised_TU 移植、表B 新增代码与冒烟测试完成（未启动全量）。当前：表C 自训 graphcl_80 微调 6 个数据集（11-30 03:17 启动，后台在跑）
+- 正在后台跑的任务：tmux 会话 `tableC_ft_self`（6 个窗口 self_<DS>），日志 `runs/tableC_ft/graphcl_self/<DS>/{run.log,result.log,run.done}`，启动脚本 `runs/tableC_ft/launch_graphcl_self.sh`；预计小数据集 11-30 约 03:50、tox21 约 05:00、toxcast 最晚约 05:55 跑完。完成后运行 collect_tableC.py（需先在 METHODS 里加 `graphcl_self`）
+  - 之前的 tableA、tableC_pretrain、tableC_ft 三个 tmux 会话都已自行退出，所有 .done 都是 EXIT=0
   - 注意：chem/models_graphcl/graphcl_{20,40,60,80}.pth 现在是**自训模型**（11-29 01:00–07:57 写入），**不要 git add**；官方模型在 models_graphcl_official/
   - 日志位置：表A `runs/tableA/<DS>_<AUG>.log`；预训练 `runs/tableC_pretrain/pretrain.log`；微调 `runs/tableC_ft/<method>/<DS>/{run.log,result.log}`
   - 汇总脚本：`python tools/collect_tableA.py`、`python tools/collect_tableC.py`（都是追加写入、去重）
@@ -23,11 +24,12 @@
 - [x] 表C：No Pre-Train 微调 6 个数据集全量（10 runseed，results/tableC.csv）
 - [x] 表C：官方 checkpoint 微调验证（6 个数据集都在论文值 ±1 以内）
 - [x] 表C：ZINC 预训练完成（99 epoch，graphcl_20/40/60/80.pth 已保存）
-- [ ] 表C：自训模型微调 6 个数据集（去掉 hiv/muv，§4 第11条）——**待办，还没跑**（2026-11-30 确认）
+- [ ] 表C：自训模型微调 6 个数据集（去掉 hiv/muv，§4 第11条）——**11-30 03:17 已启动，后台在跑**（tmux tableC_ft_self）
 - [ ] 图2 最小版：permE × {NCI1, COLLAB}，1% 标签，比例 0/0.05/0.10/0.15/0.20 × 1 次
-- [ ] 表B/图1/图2 其余数据集（最小版完成后再补）
-- [ ] 环境 graphcl-dgl 搭好
-- [ ] 表B：MNIST / CIFAR10
+- [ ] 表B 补充（有空再做）：PROTEINS、DD、RDT-B，10% 标签
+- ~~表B 的 GITHUB、RDT-M5K；图1 的 PROTEINS、RDT-B~~：不做（2026-11-30 用户决定，见 PLAN.md "半监督范围"）
+- ~~环境 graphcl-dgl 搭好~~、~~表B：MNIST / CIFAR10~~：不做（2026-11-30 用户决定）
+- [ ] 图2 的 maskN × {RDT-B, COLLAB}：这次没有说到，待用户决定
 - [ ] analysis.ipynb 出全部表和图
 ## 日志
 （格式：日期 — 做了什么 — 结果/数字 — 下一步）
@@ -58,3 +60,5 @@
 - 2026-11-30 — 用户确认：改动 1–8 全部同意、测试挪到 tests/semisupervised_TU/、raw 用软链接；baseline/Aug. 设计同意（baseline 写 logs/scratch_<DS>_log_<split>，Aug. 增强池不含不增强，先写测试再用）；图2 用 1%，PLAN 注明 maskN × RDT-B 为 10%。已做：8 处改动改入仓库（与 scratchpad 测试版逐字节相同）；pre-training/finetuning 的 data/{NCI1,COLLAB}/<DS>/raw 建相对软链接；pre-training/models/ 加入 .gitignore；tests/semisupervised_TU/（setup_ref.sh 从 git 提交 9df0b2a 取原代码 + pip 下载 PyG 1.1.0 建参考环境到 _ref/，run_all.sh 跑全部测试）。PORTING_NOTES §4 第12–14条、§6 标为已改入、§7 新增代码说明 — 下一步：在仓库代码上重跑测试；写 baseline/Aug. 新代码及其测试
 - 2026-11-30 — 仓库代码上重跑 tests/semisupervised_TU/run_all.sh（日志 runs/semiTU_tests/，EXIT=0）：check_data 4 个 `PASS`；`RESULT check_model cpu PASS`、`RESULT check_model cuda PASS`；`RESULT check_kfold PASS`；views 6 组 `移植后 vs 1.1.0 IDENTICAL`，去掉 clone 的对照中 NCI1 maskN、COLLAB random4、COLLAB maskN 为 `DIFFERENT`（预期）。新增代码（PORTING_NOTES §7）：main_cl.py `--from_scratch/--aug_train/--aug_train_ratio`，train_eval.py 新参数默认保持原行为，新文件 finetuning/aug_dataset.py。测试5 check_aug_dataset.py：分发代码与 pre-training get() `逐行一致（46 行）`；NCI1/COLLAB × 1%/10% × 9 种设置同种子 2 遍全部与 pre-training get() 逐图相同；finetuning 存储与缓存未被改动；`RESULT check_aug_dataset PASS`（第一次运行因测试脚本自身两处 bug 失败：路径未规范化、模块改名导致 PyG inspector KeyError，已改测试脚本，被测代码未改）。附注：COLLAB 的 maskN 有 16/90 个图与原图相同、dropN 两遍之间有 8/45 相同——COLLAB 节点特征只有度数，团状图上屏蔽/删点后结果不变，属正常 — 下一步：baseline、Aug. 冒烟测试
 - 2026-11-30 — baseline / Aug. 冒烟测试（仓库代码，NCI1，1% 标签，`--epochs 5`，日志 runs/tableB_smoke/）：baseline `[from_scratch] 不加载预训练模型；aug_train=none ...；log_PATH=logs/scratch_NCI1_log_100`，`Train Acc: 0.9784, Test Acc: 0.555 ± 0.073, Duration: 0.503`，logs 行 `none none: 0.55474454164505 0.07329844683408737`，`real 0m10.531s`；Aug. `aug_train=random2 aug_train_ratio=0.2；log_PATH=logs/scratch_random2_0.2_NCI1_log_100`，`Train Acc: 0.6405, Test Acc: 0.559 ± 0.065, Duration: 0.617`，logs 行 `none none: 0.5593674182891846 0.06491736322641373`，`real 0m11.747s`（只训 5 epoch，不是结果）。运行时 pre-training/models/ 为空，没有 FileNotFoundError，说明确实没有加载预训练模型。每折 5 epoch 用时 baseline 0.503 s（与 GraphCL 微调冒烟的 0.501 s 相同）、Aug. 0.617 s → 全量每次约 105 s / 123 s，与之前的估算（105 s / 约 122 s）一致。smoke 的 logs 文件已移到 runs/tableB_smoke/，finetuning/logs/ 里没有残留 — 下一步：等用户安排全量；未启动任何正式训练
+- 2026-11-30 — 半监督范围写进 PLAN.md（用户决定）：必做 = 最小范围（NCI1、COLLAB 的表B/图1/图2）；有空再补表B 的 PROTEINS、DD、RDT-B（10%）；不做 GITHUB、RDT-M5K、MNIST/CIFAR10（因此 graphcl-dgl 环境也不搭）、图1 的 PROTEINS/RDT-B。图2 的 maskN 未提及，保持"可选" — 下一步：无
+- 2026-11-30 03:17 — 表C 自训模型微调启动（runs/tableC_ft/launch_graphcl_self.sh，tmux `tableC_ft_self`）：模型 chem/models_graphcl/graphcl_80.pth sha256 `cd60ee5bc90d3b12f0eb0e69d52f5d99ec546f7afa291b9dbff66c89e58163d6`，官方 models_graphcl_official/graphcl_80.pth 为 `cc8f685ace701ad71e3d82330fa78add25c573287ebc2908d9f7fddf13bc745f`，不同（脚本启动前会检查，sha 也写进各目录 model.sha256）。参数与之前的 tableC_ft 相同：`--split scaffold --gnn_type gin --lr 1e-3 --epochs 100`，runseed 0–9，6 个数据集并行，OMP_NUM_THREADS=4。启动后 217 s 检查：6 个 run.log 都有 epoch 输出、无 Traceback，runseed 0 第 1–3 个 epoch 的 test：bace `0.759694 0.752913 0.758303`、bbbp `0.701968 0.710166 0.709491`、clintox `0.728673 0.724026 0.712884`、sider `0.614422 0.611163 0.612540`、tox21 `0.721530 0.724073 0.726900`、toxcast `0.621510 0.617523 0.627824`（`train: 0.000000` 与官方那次相同，原代码不评估训练集）。速度（s/epoch）bace 1.83、bbbp 2.04、clintox 1.70、sider 1.85、tox21 6.02、toxcast 9.43 → 按 1000 epoch 估算 0.47–0.56 h / 1.67 h / 2.61 h。GPU 显存 3664 MiB — 下一步：跑完后检查 run.done、在 collect_tableC.py 加 graphcl_self 并汇总
