@@ -29,6 +29,9 @@ METHODS = {
     # 官方 checkpoint（models_graphcl_official/graphcl_80.pth）；README 预训练命令 --aug1 random --aug2 random，ratio 默认 0.2
     'graphcl80_official': dict(method='GraphCL (official graphcl_80)',
                                aug1='random', aug2='random', aug_ratio='0.2'),
+    # 自训 checkpoint（models_graphcl/graphcl_80.pth，sha256 cd60ee5b…）；runs/tableC_pretrain/launch.sh，增强参数同上
+    'graphcl_self': dict(method='GraphCL (self-trained graphcl_80)',
+                         aug1='random', aug2='random', aug_ratio='0.2'),
 }
 
 
