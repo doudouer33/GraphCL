@@ -73,4 +73,5 @@ ZINC 预训练耗时最长，表C 的微调流程一跑通就立刻挂上。
 ## 不做
 `unsupervised_Cora_Citeseer/`、`adversarialRobustness_Component/`、期中实验扩展
 - 半监督（2026-11-30 用户决定）：GITHUB、RDT-M5K、MNIST/CIFAR10（含 `graphcl-dgl` 环境）、图1 热力图的 PROTEINS 和 RDT-B
+- 半监督表B 的 GAE、Infomax（及论文表3 其他预训练对比方法）：不跑（用户确认，2026-12-03 补记）。官方仓库 `pre-training/` 只有 GraphCL 对比预训练，GAE/Infomax 的预训练模型不在仓库里（PORTING_NOTES §1.5）；表B 这几行如需展示，直接引用论文数字
  
