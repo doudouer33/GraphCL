@@ -1,0 +1,5 @@
+start=2026-12-03 00:22:29
+pid=3074463
+pgid=3074463
+OMP_NUM_THREADS=4
+cmd=--dataset NCI1 --semi_split 10 --suffix 1 --from_scratch
