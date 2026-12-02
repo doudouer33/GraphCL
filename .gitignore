@@ -10,3 +10,8 @@ runs/download_*/
 __pycache__/
 semisupervised_TU/pre-training/models/
 tests/semisupervised_TU/_ref/
+# 半监督队列（tools/semi_queue.py）：每个任务 work/ 下的 data 软链接、checkpoint，以及 runner 的 pid/lock
+runs/*/*/work/*/data
+runs/*/*/work/pre-training/models/
+runs/semi_queue/runner.pid
+runs/semi_queue/runner.lock

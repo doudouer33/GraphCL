@@ -167,6 +167,7 @@
 13. 半监督 TU `pre-training/tu_dataset.py` 的 `TUDatasetExt.__init__` 接收 `aug`/`aug_ratio` 参数但直接写死为 `"none"`/`None`（实际增强由 train() 每个 epoch 设置，无影响）。
 14. 半监督 TU 的 GCNConv 在 `edge_norm=False` 时，PyG 1.1.0 的输出行数 = 最大目标下标 + 1，尾部没有入边的节点会被丢掉；新版输出全部 N 行。默认 `--edge_norm True`，ResGCN 不走这个分支，只做记录（tests 中有对照）。
 15. 半监督 TU 的结果文件不带 suffix/ratio：微调 `logs/cl_<DS>_log_<split>` 每行只有 `aug1 aug2: acc std`，预训练 `logs/<DS>_<a1>_<r1>_<a2>_<r2>_cl_log` 不含 suffix，并发运行时追加到同一个文件，无法区分是哪次运行。图2 的 5 个比例在微调日志里都是 `none permE: ...`。汇总时改用每次运行单独的 stdout 日志（`runs/<实验>/...log` 里的 `mid-result: ... test_acc=xx.xx ± x.xx` 行），不改代码。
+   - 2026-12-03 全量运行方式（不改代码）：tools/semi_queue.py 让每个任务在自己的 `runs/<实验>/<任务名>/work/` 下运行（`python <仓库>/semisupervised_TU/.../main*.py`，cwd = work/pre-training 或 work/finetuning，`data` 软链接到仓库数据目录），原代码的 `logs/`、`models/` 相对路径因此落在各任务自己的目录里，互不交错；stdout 单独存为 `stdout.log`。图2 比例 0.2 与图1 (none, permE) 的 checkpoint 文件名相同，也由此隔开。
 
 ## 4. 决定（2026-11-28 已确认）
 1. **表B baseline / Aug.**：都新增（**新增代码**，不属于移植改动）。baseline = `finetuning/main_cl.py` 加 `--from_scratch`，跳过 `load_state_dict`；Aug. = 从零训练 + 对训练集做增强，增强池同 GraphCL。**暂不实现，到表B 阶段再做。**

@@ -1,0 +1,22 @@
+[2026-12-03 00:00:07] ==== 队列启动 pid=3067120，共 190 个任务，MAX_PAR=2，OMP_NUM_THREADS=4 ====
+[2026-12-03 00:00:07] 已完成（跳过）0 个，待跑 190 个
+[2026-12-03 00:00:07] START tableB/pt_NCI1_random2_s0 pid=3067134
+[2026-12-03 00:09:38] DONE  tableB/pt_NCI1_random2_s0（9.5 min）
+[2026-12-03 00:09:38] START tableB/ft_NCI1_graphcl_1pct_s0 pid=3070640
+[2026-12-03 00:11:08] DONE  tableB/ft_NCI1_graphcl_1pct_s0（1.5 min）
+[2026-12-03 00:11:08] 闸门组已跑完，等待 runs/semi_queue/gate_ok（检查第一个 GraphCL 预训练+微调日志后创建）
+[2026-12-03 00:11:28] START tableB/ft_NCI1_graphcl_10pct_s0 pid=3071117
+[2026-12-03 00:11:28] START tableB/ft_NCI1_baseline_1pct_s0 pid=3071118
+[2026-12-03 00:11:51] 收到信号 15：停止全部正在跑的任务（保留 .running，下次启动时清理重跑）
+[2026-12-03 00:11:52] STOP  tableB/ft_NCI1_graphcl_10pct_s0（已终止，保留 .running）
+[2026-12-03 00:11:52] STOP  tableB/ft_NCI1_baseline_1pct_s0（已终止，保留 .running）
+[2026-12-03 00:11:57] ==== 队列启动 pid=3071494，共 190 个任务，MAX_PAR=2，OMP_NUM_THREADS=4 ====
+[2026-12-03 00:11:57] CLEAN tableB/ft_NCI1_graphcl_10pct_s0（上次被中途停掉：有 .running、没有 .done）删除：work/finetuning/data(78 B), work/pre-training/models/NCI1_random2_0.2_random2_0.2_100_0.001_0.pt(144 B), stdout.log(8459 B), cmd.sh(391 B), model.sha256(166 B), .running(179 B)
+[2026-12-03 00:11:57] CLEAN tableB/ft_NCI1_baseline_1pct_s0（上次被中途停掉：有 .running、没有 .done）删除：work/finetuning/data(78 B), stdout.log(7890 B), cmd.sh(343 B), .running(131 B)
+[2026-12-03 00:11:57] 已完成（跳过）2 个，待跑 188 个
+[2026-12-03 00:11:57] START tableB/ft_NCI1_graphcl_10pct_s0 pid=3071497
+[2026-12-03 00:11:57] START tableB/ft_NCI1_baseline_1pct_s0 pid=3071498
+[2026-12-03 00:13:38] DONE  tableB/ft_NCI1_baseline_1pct_s0（1.7 min）
+[2026-12-03 00:13:38] START tableB/ft_NCI1_baseline_10pct_s0 pid=3072380
+[2026-12-03 00:14:18] DONE  tableB/ft_NCI1_graphcl_10pct_s0（2.3 min）
+[2026-12-03 00:14:18] START tableB/ft_NCI1_aug_1pct_s0 pid=3072748
