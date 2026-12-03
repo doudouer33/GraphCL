@@ -1,0 +1,145 @@
+[INFO] running standard benchmarks..
+-----
+Total 1 experiments in this run:
+1/1 - COLLAB - deg+odeg100 - ResGCN
+Here we go..
+-----
+1/1 - COLLAB - deg+odeg100 - ResGCN
+None None
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+bn_feat.weight torch.Size([103])
+bn_feat.bias torch.Size([103])
+conv_feat.weight torch.Size([103, 128])
+conv_feat.bias torch.Size([128])
+bns_conv.0.weight torch.Size([128])
+bns_conv.0.bias torch.Size([128])
+bns_conv.1.weight torch.Size([128])
+bns_conv.1.bias torch.Size([128])
+bns_conv.2.weight torch.Size([128])
+bns_conv.2.bias torch.Size([128])
+convs.0.weight torch.Size([128, 128])
+convs.0.bias torch.Size([128])
+convs.1.weight torch.Size([128, 128])
+convs.1.bias torch.Size([128])
+convs.2.weight torch.Size([128, 128])
+convs.2.bias torch.Size([128])
+bn_hidden.weight torch.Size([128])
+bn_hidden.bias torch.Size([128])
+bns_fc.0.weight torch.Size([128])
+bns_fc.0.bias torch.Size([128])
+lins.0.weight torch.Size([128, 128])
+lins.0.bias torch.Size([128])
+lin_class.weight torch.Size([3, 128])
+lin_class.bias torch.Size([3])
+proj_head.0.weight torch.Size([128, 128])
+proj_head.0.bias torch.Size([128])
+proj_head.2.weight torch.Size([128, 128])
+proj_head.2.bias torch.Size([128])
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The given 'InMemoryDataset' only references a subset of examples of the full dataset, but 'data' will contain information of the full dataset. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+3.034759260058403
+2.9244746912240984
+2.913135716342926
+2.9095146241903307
+2.9056428987026215
+2.902727414393425
+2.9021638640880583
+2.9000645233631133
+2.8988955982923508
+2.897322609817982
+2.8974033757686617
+2.8947613719940186
+2.893838297843933
+2.8940838818073273
+2.8926501646518705
+2.8905486646652223
+2.88994858880043
+2.890883006930351
+2.893446412038803
+2.8909985901355744
+2.8910478434085847
+2.889342322731018
+2.8897047588527203
+2.889223868227005
+2.887716796207428
+2.886592561984062
+2.884750998234749
+2.885808655834198
+2.886155963754654
+2.8930343481779097
+2.892827405333519
+2.8915076689720154
+2.887886513090134
+2.8862973420619964
+2.88485893778801
+2.885550070095062
+2.8853995270252226
+2.883830853891373
+2.88450494184494
+2.8854942726135255
+2.883190345931053
+2.8827930547237397
+2.881838500356674
+2.8831011733531953
+2.8857478543281556
+2.883536030435562
+2.882967475557327
+2.8821633704185485
+2.8834029961824417
+2.882376235628128
+2.8825903938293456
+2.8823100308418272
+2.8825125049591063
+2.879479231929779
+2.8804648311913015
+2.8804872842311857
+2.881236478805542
+2.879468257713318
+2.878801475548744
+2.8800740097522737
+2.878138455724716
+2.878232292509079
+2.882343919348717
+2.8817260821819306
+2.8788241263866423
+2.8793037735700606
+2.8788151404380797
+2.8781637529611586
+2.8791076610565187
+2.878240710449219
+2.877951329946518
+2.8768772575378416
+2.8771128833293913
+2.87959920334816
+2.8791109579086305
+2.8783834745407106
+2.8778818466424942
+2.8762889926195143
+2.8773074943542483
+2.8763873538970945
+2.877012964463234
+2.8788443207502366
+2.877351118326187
+2.8775842962265012
+2.8778575865745544
+2.8776630604028703
+2.8771751055717467
+2.876042749261856
+2.877388064479828
+2.8764560148239138
+2.8763579050064085
+2.8766126585960388
+2.876290661740303
+2.876015053510666
+2.8778525156974792
+2.8770790665388106
+2.878394380569458
+2.8776607300758363
+2.8771474816560745
+2.875929273867607
+finish run

@@ -1,0 +1,5 @@
+start=2026-12-03 02:40:37
+pid=3097777
+pgid=3097777
+OMP_NUM_THREADS=4
+cmd=--dataset COLLAB --semi_split 100 --suffix 4 --from_scratch

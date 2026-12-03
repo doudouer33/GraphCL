@@ -1,0 +1,175 @@
+[INFO] running standard benchmarks..
+-----
+Total 1 experiments in this run:
+1/1 - NCI1 - deg+odeg100 - ResGCN
+Here we go..
+-----
+1/1 - NCI1 - deg+odeg100 - ResGCN
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+/media/data/conda/dengxin/graphcl/lib/python3.10/site-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+/media/hnu/hnu2021/dengxin/luoyichen/GraphCL/semisupervised_TU/finetuning/train_eval.py:102: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model.load_state_dict(torch.load(model_PATH))
+bn_feat.weight torch.Size([139])
+bn_feat.bias torch.Size([139])
+conv_feat.weight torch.Size([139, 128])
+conv_feat.bias torch.Size([128])
+bns_conv.0.weight torch.Size([128])
+bns_conv.0.bias torch.Size([128])
+bns_conv.1.weight torch.Size([128])
+bns_conv.1.bias torch.Size([128])
+bns_conv.2.weight torch.Size([128])
+bns_conv.2.bias torch.Size([128])
+convs.0.weight torch.Size([128, 128])
+convs.0.bias torch.Size([128])
+convs.1.weight torch.Size([128, 128])
+convs.1.bias torch.Size([128])
+convs.2.weight torch.Size([128, 128])
+convs.2.bias torch.Size([128])
+bn_hidden.weight torch.Size([128])
+bn_hidden.bias torch.Size([128])
+bns_fc.0.weight torch.Size([128])
+bns_fc.0.bias torch.Size([128])
+lins.0.weight torch.Size([128, 128])
+lins.0.bias torch.Size([128])
+lin_class.weight torch.Size([2, 128])
+lin_class.bias torch.Size([2])
+proj_head.0.weight torch.Size([128, 128])
+proj_head.0.bias torch.Size([128])
+proj_head.2.weight torch.Size([128, 128])
+proj_head.2.bias torch.Size([128])
+00/001: Train Acc: 0.514, Test Accuracy: 0.552
+00/010: Train Acc: 0.973, Test Accuracy: 0.659
+00/020: Train Acc: 1.000, Test Accuracy: 0.655
+00/030: Train Acc: 1.000, Test Accuracy: 0.655
+00/040: Train Acc: 1.000, Test Accuracy: 0.664
+00/050: Train Acc: 1.000, Test Accuracy: 0.667
+00/060: Train Acc: 1.000, Test Accuracy: 0.642
+00/070: Train Acc: 1.000, Test Accuracy: 0.650
+00/080: Train Acc: 1.000, Test Accuracy: 0.650
+00/090: Train Acc: 1.000, Test Accuracy: 0.647
+00/100: Train Acc: 1.000, Test Accuracy: 0.647
+01/001: Train Acc: 0.351, Test Accuracy: 0.560
+01/010: Train Acc: 0.973, Test Accuracy: 0.667
+01/020: Train Acc: 1.000, Test Accuracy: 0.664
+01/030: Train Acc: 1.000, Test Accuracy: 0.691
+01/040: Train Acc: 1.000, Test Accuracy: 0.681
+01/050: Train Acc: 1.000, Test Accuracy: 0.689
+01/060: Train Acc: 1.000, Test Accuracy: 0.684
+01/070: Train Acc: 1.000, Test Accuracy: 0.686
+01/080: Train Acc: 1.000, Test Accuracy: 0.684
+01/090: Train Acc: 1.000, Test Accuracy: 0.684
+01/100: Train Acc: 1.000, Test Accuracy: 0.684
+02/001: Train Acc: 0.514, Test Accuracy: 0.484
+02/010: Train Acc: 0.973, Test Accuracy: 0.511
+02/020: Train Acc: 1.000, Test Accuracy: 0.528
+02/030: Train Acc: 1.000, Test Accuracy: 0.530
+02/040: Train Acc: 1.000, Test Accuracy: 0.535
+02/050: Train Acc: 1.000, Test Accuracy: 0.538
+02/060: Train Acc: 1.000, Test Accuracy: 0.528
+02/070: Train Acc: 1.000, Test Accuracy: 0.530
+02/080: Train Acc: 1.000, Test Accuracy: 0.535
+02/090: Train Acc: 1.000, Test Accuracy: 0.538
+02/100: Train Acc: 1.000, Test Accuracy: 0.543
+03/001: Train Acc: 0.595, Test Accuracy: 0.504
+03/010: Train Acc: 1.000, Test Accuracy: 0.564
+03/020: Train Acc: 1.000, Test Accuracy: 0.589
+03/030: Train Acc: 1.000, Test Accuracy: 0.596
+03/040: Train Acc: 1.000, Test Accuracy: 0.582
+03/050: Train Acc: 1.000, Test Accuracy: 0.584
+03/060: Train Acc: 1.000, Test Accuracy: 0.577
+03/070: Train Acc: 1.000, Test Accuracy: 0.572
+03/080: Train Acc: 1.000, Test Accuracy: 0.569
+03/090: Train Acc: 1.000, Test Accuracy: 0.569
+03/100: Train Acc: 1.000, Test Accuracy: 0.567
+04/001: Train Acc: 0.541, Test Accuracy: 0.526
+04/010: Train Acc: 0.946, Test Accuracy: 0.606
+04/020: Train Acc: 1.000, Test Accuracy: 0.635
+04/030: Train Acc: 1.000, Test Accuracy: 0.652
+04/040: Train Acc: 1.000, Test Accuracy: 0.669
+04/050: Train Acc: 1.000, Test Accuracy: 0.676
+04/060: Train Acc: 1.000, Test Accuracy: 0.672
+04/070: Train Acc: 1.000, Test Accuracy: 0.662
+04/080: Train Acc: 1.000, Test Accuracy: 0.664
+04/090: Train Acc: 1.000, Test Accuracy: 0.662
+04/100: Train Acc: 1.000, Test Accuracy: 0.662
+05/001: Train Acc: 0.595, Test Accuracy: 0.545
+05/010: Train Acc: 1.000, Test Accuracy: 0.659
+05/020: Train Acc: 1.000, Test Accuracy: 0.669
+05/030: Train Acc: 1.000, Test Accuracy: 0.691
+05/040: Train Acc: 1.000, Test Accuracy: 0.684
+05/050: Train Acc: 1.000, Test Accuracy: 0.684
+05/060: Train Acc: 1.000, Test Accuracy: 0.672
+05/070: Train Acc: 1.000, Test Accuracy: 0.672
+05/080: Train Acc: 1.000, Test Accuracy: 0.674
+05/090: Train Acc: 1.000, Test Accuracy: 0.676
+05/100: Train Acc: 1.000, Test Accuracy: 0.676
+06/001: Train Acc: 0.459, Test Accuracy: 0.535
+06/010: Train Acc: 0.919, Test Accuracy: 0.589
+06/020: Train Acc: 1.000, Test Accuracy: 0.591
+06/030: Train Acc: 1.000, Test Accuracy: 0.589
+06/040: Train Acc: 1.000, Test Accuracy: 0.601
+06/050: Train Acc: 1.000, Test Accuracy: 0.599
+06/060: Train Acc: 1.000, Test Accuracy: 0.608
+06/070: Train Acc: 1.000, Test Accuracy: 0.606
+06/080: Train Acc: 1.000, Test Accuracy: 0.608
+06/090: Train Acc: 1.000, Test Accuracy: 0.608
+06/100: Train Acc: 1.000, Test Accuracy: 0.611
+07/001: Train Acc: 0.595, Test Accuracy: 0.513
+07/010: Train Acc: 0.973, Test Accuracy: 0.606
+07/020: Train Acc: 1.000, Test Accuracy: 0.599
+07/030: Train Acc: 1.000, Test Accuracy: 0.601
+07/040: Train Acc: 1.000, Test Accuracy: 0.603
+07/050: Train Acc: 1.000, Test Accuracy: 0.606
+07/060: Train Acc: 1.000, Test Accuracy: 0.608
+07/070: Train Acc: 1.000, Test Accuracy: 0.606
+07/080: Train Acc: 1.000, Test Accuracy: 0.611
+07/090: Train Acc: 1.000, Test Accuracy: 0.613
+07/100: Train Acc: 1.000, Test Accuracy: 0.613
+08/001: Train Acc: 0.514, Test Accuracy: 0.555
+08/010: Train Acc: 0.973, Test Accuracy: 0.662
+08/020: Train Acc: 1.000, Test Accuracy: 0.664
+08/030: Train Acc: 1.000, Test Accuracy: 0.669
+08/040: Train Acc: 1.000, Test Accuracy: 0.681
+08/050: Train Acc: 1.000, Test Accuracy: 0.681
+08/060: Train Acc: 1.000, Test Accuracy: 0.672
+08/070: Train Acc: 1.000, Test Accuracy: 0.681
+08/080: Train Acc: 1.000, Test Accuracy: 0.681
+08/090: Train Acc: 1.000, Test Accuracy: 0.684
+08/100: Train Acc: 1.000, Test Accuracy: 0.686
+09/001: Train Acc: 0.595, Test Accuracy: 0.511
+09/010: Train Acc: 0.973, Test Accuracy: 0.569
+09/020: Train Acc: 1.000, Test Accuracy: 0.572
+09/030: Train Acc: 1.000, Test Accuracy: 0.591
+09/040: Train Acc: 1.000, Test Accuracy: 0.596
+09/050: Train Acc: 1.000, Test Accuracy: 0.608
+09/060: Train Acc: 1.000, Test Accuracy: 0.613
+09/070: Train Acc: 1.000, Test Accuracy: 0.608
+09/080: Train Acc: 1.000, Test Accuracy: 0.608
+09/090: Train Acc: 1.000, Test Accuracy: 0.603
+09/100: Train Acc: 1.000, Test Accuracy: 0.606
+Train Acc: 1.0000, Test Acc: 0.634 ± 0.053, Duration: 10.011
+mid-result: data=NCI1, model=ResGCN, feat=deg+odeg100, eval=test_max, train_acc=100.00, test_acc=63.36 ± 5.26, sec=10.01
+-----
+fin-result: data=NCI1, model=ResGCN, feat=deg+odeg100, eval=test_max, train_acc=100.00, test_acc=63.36 ± 5.26, sec=10.01

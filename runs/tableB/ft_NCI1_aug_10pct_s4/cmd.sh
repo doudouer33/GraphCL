@@ -1,0 +1,4 @@
+#!/bin/bash
+# tableB/ft_NCI1_aug_10pct_s4
+cd /media/hnu/hnu2021/dengxin/luoyichen/GraphCL/runs/tableB/ft_NCI1_aug_10pct_s4/work/finetuning
+exec /media/data/conda/dengxin/graphcl/bin/python -u /media/hnu/hnu2021/dengxin/luoyichen/GraphCL/semisupervised_TU/finetuning/main_cl.py --dataset NCI1 --semi_split 10 --suffix 4 --from_scratch --aug_train random2 --aug_train_ratio 0.2

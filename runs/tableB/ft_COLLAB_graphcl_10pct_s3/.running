@@ -1,0 +1,5 @@
+start=2026-12-03 02:35:56
+pid=3096538
+pgid=3096538
+OMP_NUM_THREADS=4
+cmd=--dataset COLLAB --aug1 random4 --aug_ratio1 0.2 --aug2 random4 --aug_ratio2 0.2 --semi_split 10 --suffix 3

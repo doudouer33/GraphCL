@@ -1,0 +1,5 @@
+start=2026-12-03 06:00:41
+pid=3115377
+pgid=3115377
+OMP_NUM_THREADS=4
+cmd=--dataset COLLAB --aug1 none --aug_ratio1 0.2 --aug2 dropN --aug_ratio2 0.2 --suffix 0

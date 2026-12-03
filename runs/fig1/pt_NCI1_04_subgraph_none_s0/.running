@@ -1,0 +1,5 @@
+start=2026-12-03 03:59:07
+pid=3105421
+pgid=3105421
+OMP_NUM_THREADS=4
+cmd=--dataset NCI1 --aug1 subgraph --aug_ratio1 0.2 --aug2 none --aug_ratio2 0.2 --suffix 0
