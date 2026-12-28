@@ -1,0 +1,4 @@
+disease_id,disease,note,unknown,overlap
+DOID:14330,Parkinson's disease,,17433,12
+DOID:1686,glaucoma,,17467,11
+DOID:90,degenerative disc disease,与 IDD 对应关系待核实,17562,12

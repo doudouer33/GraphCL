@@ -11,3 +11,4 @@ __pycache__/
 /results/baseline_smoke/
 /results/baseline/training.csv
 /results/baseline/predictions.csv
+/results/ranking/full/
