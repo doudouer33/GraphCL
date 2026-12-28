@@ -7,3 +7,7 @@
 /models/
 __pycache__/
 .ipynb_checkpoints/
+*.joblib
+/results/baseline_smoke/
+/results/baseline/training.csv
+/results/baseline/predictions.csv
