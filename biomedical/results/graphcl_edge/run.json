@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "mode": "edge",
+  "smoke": false,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "pretrain_seconds": 23.540929740993306,
+  "downstream_seconds": 11.77841809997335,
+  "peak_allocated_MiB": 1564.37451171875,
+  "peak_reserved_MiB": 6892.0,
+  "best_epoch": 58,
+  "best_val_auc": 0.8006440861862413,
+  "pretrain_epochs": 50,
+  "classifier_epochs": 68,
+  "temperature": 0.2,
+  "augmentation_p": 0.2,
+  "lr": 0.001,
+  "dim": 128,
+  "center_batch": 1024,
+  "classifier_batch": 256,
+  "threshold": 0.5
+}
