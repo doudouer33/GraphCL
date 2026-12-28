@@ -12,3 +12,4 @@ __pycache__/
 /results/baseline/training.csv
 /results/baseline/predictions.csv
 /results/ranking/full/
+/notebook_run_*/
