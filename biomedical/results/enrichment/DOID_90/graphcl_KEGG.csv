@@ -1,0 +1,321 @@
+Term,P-value,Adjusted P-value,Gene count,Overlap,Genes
+Lipid and atherosclerosis,9.85387170627e-16,3.15323894601e-13,17,17/212,AGER;AKT1;APOA1;BAX;BCL2;CCL2;CCL5;FAS;IL1B;IL6;LYN;MMP9;NOS3;PPARG;SRC;TNF;TP53
+AGE-RAGE signaling pathway in diabetic complications,6.7401976782e-15,1.07843162851e-12,13,13/99,AGER;AGT;AKT1;BAX;BCL2;CCL2;FN1;IL1B;IL6;NOS3;TGFB1;TNF;VEGFA
+Fluid shear stress and atherosclerosis,4.55838623047e-13,4.86227864584e-11,13,13/136,AKT1;BCL2;BMP4;CCL2;CTNNB1;IFNG;IL1B;MMP9;NOS3;SRC;TNF;TP53;VEGFA
+Pathways in cancer,2.4106652265e-11,1.9285321812e-09,19,19/523,AGT;AKT1;BAX;BCL2;BMP4;CTNNB1;FAS;FN1;IFNG;IL6;KIT;MMP9;PPARG;PTEN;RB1;TGFB1;TP53;VEGFA;WNT5A
+Human cytomegalovirus infection,2.26401006439e-10,1.44896644121e-08,13,13/221,AKT1;BAX;CCL2;CCL5;CTNNB1;FAS;IL1B;IL6;RB1;SRC;TNF;TP53;VEGFA
+Proteoglycans in cancer,1.07443647005e-09,5.73032784029e-08,12,12/201,AKT1;CTNNB1;FAS;FN1;MMP9;SRC;TGFB1;THBS1;TNF;TP53;VEGFA;WNT5A
+Hepatitis B,1.5293181489e-09,6.9911686807e-08,11,11/162,AKT1;BAX;BCL2;FAS;IL6;MMP9;RB1;SRC;TGFB1;TNF;TP53
+Chagas disease,5.69546700154e-09,2.27818680062e-07,9,9/102,AKT1;CCL2;CCL5;FAS;IFNG;IL1B;IL6;TGFB1;TNF
+Kaposi sarcoma-associated herpesvirus infection,8.28656381759e-09,2.94633380181e-07,11,11/190,AKT1;BAX;CTNNB1;FAS;IL6;LYN;RB1;SRC;TP53;UBC;VEGFA
+Malaria,1.09641500223e-08,3.50852800713e-07,7,7/49,CCL2;IFNG;IL1B;IL6;TGFB1;THBS1;TNF
+Non-alcoholic fatty liver disease,1.45977750826e-08,4.24662547856e-07,10,10/154,AKT1;BAX;FAS;IL1B;IL6;LEP;PPARA;PPARG;TGFB1;TNF
+Human papillomavirus infection,2.82042685992e-08,7.52113829313e-07,13,13/328,AKT1;ATM;BAX;CTNNB1;FAS;FN1;PTEN;RB1;THBS1;TNF;TP53;VEGFA;WNT5A
+Rheumatoid arthritis,4.93952783658e-08,1.1708684078e-06,8,8/92,CCL2;CCL5;IFNG;IL1B;IL6;TGFB1;TNF;VEGFA
+African trypanosomiasis,5.12254928413e-08,1.1708684078e-06,6,6/36,APOA1;FAS;IFNG;IL1B;IL6;TNF
+Cytokine-cytokine receptor interaction,8.14914921141e-08,1.7384851651e-06,12,12/295,BMP4;CCL2;CCL5;CCR2;FAS;IFNG;IL1B;IL6;INHBA;LEP;TGFB1;TNF
+Bladder cancer,1.15682104368e-07,2.31364208736e-06,6,6/41,MMP9;RB1;SRC;THBS1;TP53;VEGFA
+Insulin resistance,1.39844677456e-07,2.50821704136e-06,8,8/105,AGT;AKT1;IL6;NOS3;PPARA;PPARGC1A;PTEN;TNF
+Breast cancer,1.41087208576e-07,2.50821704136e-06,9,9/147,AKT1;BAX;BRCA1;CTNNB1;KIT;PTEN;RB1;TP53;WNT5A
+p53 signaling pathway,1.70022442995e-07,2.86353588202e-06,7,7/72,ATM;BAX;BCL2;FAS;PTEN;THBS1;TP53
+Hepatitis C,2.10518041578e-07,3.28773825326e-06,9,9/154,AKT1;BAX;CTNNB1;FAS;IFNG;PPARA;RB1;TNF;TP53
+TNF signaling pathway,2.1575782287e-07,3.28773825326e-06,8,8/111,AKT1;CCL2;CCL5;FAS;IL1B;IL6;MMP9;TNF
+MicroRNAs in cancer,3.08003155183e-07,4.48004589357e-06,9,9/161,ATM;BCL2;BRCA1;MMP9;PTEN;SIRT1;THBS1;TP53;VEGFA
+Shigellosis,3.93219086448e-07,5.47087424624e-06,10,10/218,AKT1;ATM;BAX;BCL2;CCL5;IL1B;SRC;TNF;TP53;UBC
+Influenza A,4.89423988834e-07,6.52565318445e-06,9,9/170,AKT1;BAX;CCL2;CCL5;FAS;IFNG;IL1B;IL6;TNF
+Tuberculosis,6.56589063109e-07,8.40434000779e-06,9,9/176,AKT1;BAX;BCL2;IFNG;IL1B;IL6;SRC;TGFB1;TNF
+Small cell lung cancer,9.2631531323e-07,1.14008038551e-05,7,7/92,AKT1;BAX;BCL2;FN1;PTEN;RB1;TP53
+Prostate cancer,1.32888405656e-06,1.57497369667e-05,7,7/97,AKT1;BCL2;CTNNB1;MMP9;PTEN;RB1;TP53
+Epstein-Barr virus infection,1.9189575494e-06,2.16211613673e-05,9,9/200,AKT1;BAX;BCL2;FAS;IL6;LYN;RB1;TNF;TP53
+Gastric cancer,1.95941774891e-06,2.16211613673e-05,8,8/148,AKT1;BAX;BCL2;CTNNB1;RB1;TGFB1;TP53;WNT5A
+Cellular senescence,2.51703390623e-06,2.68483616664e-05,8,8/153,AKT1;ATM;IL6;PTEN;RB1;SIRT1;TGFB1;TP53
+Graft-versus-host disease,3.66172497297e-06,3.77984513339e-05,5,5/41,FAS;IFNG;IL1B;IL6;TNF
+PI3K-Akt signaling pathway,3.92210263003e-06,3.92210263003e-05,11,11/349,AKT1;BCL2;BRCA1;FN1;IL6;KIT;NOS3;PTEN;THBS1;TP53;VEGFA
+Human T-cell leukemia virus 1 infection,4.06612139871e-06,3.94290559875e-05,9,9/219,AKT1;ATM;BAX;IL6;PTEN;RB1;TGFB1;TNF;TP53
+Pancreatic cancer,4.82251585511e-06,4.30855210444e-05,6,6/76,AKT1;BAX;RB1;TGFB1;TP53;VEGFA
+Herpes simplex virus 1 infection,4.84257701306e-06,4.30855210444e-05,12,12/432,AKT1;BAX;BCL2;CCL2;CCL5;FAS;IFNG;IL1B;IL6;SRC;TNF;TP53
+Hepatocellular carcinoma,4.84712111749e-06,4.30855210444e-05,8,8/167,AKT1;BAX;CTNNB1;PTEN;RB1;TGFB1;TP53;WNT5A
+Sphingolipid signaling pathway,5.261852998e-06,4.55079178206e-05,7,7/119,AKT1;BAX;BCL2;NOS3;PTEN;TNF;TP53
+Colorectal cancer,9.92494882729e-06,8.35785164403e-05,6,6/86,AKT1;BAX;BCL2;CTNNB1;TGFB1;TP53
+Yersinia infection,1.15436211962e-05,9.47168918659e-05,7,7/134,AKT1;CCL2;FN1;IL1B;IL6;SRC;TNF
+Diabetic cardiomyopathy,1.20922423252e-05,9.67379386014e-05,8,8/189,AGER;AGT;AKT1;MMP9;NOS3;PPARA;PTEN;TGFB1
+Measles,1.40014759952e-05,0.000109279812646,7,7/138,AKT1;BAX;BCL2;FAS;IL1B;IL6;TP53
+TGF-beta signaling pathway,1.46607936071e-05,0.000111701284626,6,6/92,BMP4;IFNG;INHBA;TGFB1;THBS1;TNF
+Apoptosis,1.61170261133e-05,0.000119940659448,7,7/141,AKT1;ATM;BAX;BCL2;FAS;TNF;TP53
+IL-17 signaling pathway,1.6593799044e-05,0.000120682174866,6,6/94,CCL2;IFNG;IL1B;IL6;MMP9;TNF
+Focal adhesion,1.6985465177e-05,0.000120785530147,8,8/198,AKT1;BCL2;CTNNB1;FN1;PTEN;SRC;THBS1;VEGFA
+Endometrial cancer,2.07835538071e-05,0.000144581243875,5,5/58,AKT1;BAX;CTNNB1;PTEN;TP53
+Amoebiasis,2.50452907077e-05,0.000170521128223,6,6/101,FN1;IFNG;IL1B;IL6;TGFB1;TNF
+Longevity regulating pathway,2.64938146124e-05,0.00017662543075,6,6/102,AKT1;BAX;PPARG;PPARGC1A;SIRT1;TP53
+Alzheimer disease,2.89829524704e-05,0.000189276424296,10,10/352,AGER;AKT1;APOE;APP;CTNNB1;FAS;IL1B;IL6;TNF;WNT5A
+Basal cell carcinoma,3.11913375751e-05,0.000199624560481,5,5/63,BAX;BMP4;CTNNB1;TP53;WNT5A
+HIF-1 signaling pathway,3.478456482e-05,0.000218256092988,6,6/107,AKT1;BCL2;IFNG;IL6;NOS3;VEGFA
+Inflammatory bowel disease,3.63348021149e-05,0.000223598782245,5,5/65,IFNG;IL1B;IL6;TGFB1;TNF
+Adipocytokine signaling pathway,4.52571041116e-05,0.000273250439919,5,5/68,AKT1;LEP;PPARA;PPARGC1A;TNF
+Pathways of neurodegeneration,4.80940001704e-05,0.000285001482491,11,11/455,AGER;APP;BAX;BCL2;CTNNB1;FAS;IL1B;IL6;TNF;UBC;WNT5A
+Melanoma,5.9691303737e-05,0.000347294858106,5,5/72,AKT1;BAX;PTEN;RB1;TP53
+Thyroid cancer,6.09381912925e-05,0.000348218235957,4,4/37,BAX;CTNNB1;PPARG;TP53
+Glioma,6.38005924401e-05,0.000358178764576,5,5/73,AKT1;BAX;PTEN;RB1;TP53
+Chronic myeloid leukemia,7.74506652539e-05,0.000427314015194,5,5/76,AKT1;BAX;RB1;TGFB1;TP53
+Osteoclast differentiation,8.71930241675e-05,0.000472911317518,6,6/126,AKT1;IFNG;IL1B;PPARG;TGFB1;TNF
+Relaxin signaling pathway,9.51760866529e-05,0.000507605795482,6,6/128,AKT1;MMP9;NOS3;SRC;TGFB1;VEGFA
+FoxO signaling pathway,9.93805085873e-05,0.000521340372917,6,6/129,AKT1;ATM;IL6;PTEN;SIRT1;TGFB1
+Type I diabetes mellitus,0.000110966681615,0.00057273125995,4,4/43,FAS;IFNG;IL1B;TNF
+Necroptosis,0.000117703759291,0.000597860364652,6,6/133,BAX;BCL2;FAS;IFNG;IL1B;TNF
+MAPK signaling pathway,0.000263842930878,0.00131921465439,8,8/292,AKT1;FAS;IL1B;KIT;TGFB1;TNF;TP53;VEGFA
+Viral protein interaction with cytokine and cytokine receptor,0.000284168896759,0.00139898533789,5,5/100,CCL2;CCL5;CCR2;IL6;TNF
+C-type lectin receptor signaling pathway,0.00031164280983,0.0015109954416,5,5/102,AKT1;IL1B;IL6;SRC;TNF
+NF-kappa B signaling pathway,0.000326113916561,0.00155755900447,5,5/103,ATM;BCL2;IL1B;LYN;TNF
+Toll-like receptor signaling pathway,0.000341089695923,0.00160512798082,5,5/104,AKT1;CCL5;IL1B;IL6;TNF
+VEGF signaling pathway,0.00038204410371,0.00177179874184,4,4/59,AKT1;NOS3;SRC;VEGFA
+Toxoplasmosis,0.00048047555142,0.00219645966364,5,5/112,AKT1;BCL2;IFNG;TGFB1;TNF
+Transcriptional misregulation in cancer,0.00049101869982,0.00221304202736,6,6/173,ATM;BAX;IL6;MMP9;PPARG;TP53
+NOD-like receptor signaling pathway,0.000554475217992,0.00246433430219,6,6/177,BCL2;CCL2;CCL5;IL1B;IL6;TNF
+Salmonella infection,0.00057350812281,0.00251400820958,7,7/249,AKT1;BAX;BCL2;CTNNB1;IL1B;IL6;TNF
+AMPK signaling pathway,0.000634410495923,0.00274339673913,5,5/119,AKT1;LEP;PPARG;PPARGC1A;SIRT1
+Thyroid hormone signaling pathway,0.000684518481863,0.00292061218928,5,5/121,AKT1;BMP4;CTNNB1;SRC;TP53
+Central carbon metabolism in cancer,0.000734167421746,0.00309123124946,4,4/70,AKT1;KIT;PTEN;TP53
+Chemokine signaling pathway,0.000805891263733,0.00334915849863,6,6/190,AKT1;CCL2;CCL5;CCR2;LYN;SRC
+Non-small cell lung cancer,0.000816725015055,0.00335066672843,4,4/72,AKT1;BAX;RB1;TP53
+Pathogenic Escherichia coli infection,0.000828372964684,0.00335543479366,6,6/191,BAX;FAS;IL1B;IL6;SRC;TNF
+PPAR signaling pathway,0.000905644105896,0.00362257642359,4,4/74,APOA1;PPARA;PPARG;UBC
+Leishmaniasis,0.000952572083832,0.0037632477386,4,4/75,IFNG;IL1B;TGFB1;TNF
+Estrogen signaling pathway,0.00108612718585,0.0042385451155,5,5/134,AKT1;BCL2;MMP9;NOS3;SRC
+Human immunodeficiency virus 1 infection,0.00113791533742,0.00438714346957,6,6/203,AKT1;ATM;BAX;BCL2;FAS;TNF
+Rap1 signaling pathway,0.00116724678522,0.00444665441987,6,6/204,AKT1;CTNNB1;KIT;SRC;THBS1;VEGFA
+Allograft rejection,0.00130279537366,0.00490464140673,3,3/37,FAS;IFNG;TNF
+Signaling pathways regulating pluripotency of stem cells,0.00140763436559,0.00523770926732,5,5/142,AKT1;BMP4;CTNNB1;INHBA;WNT5A
+Chemical carcinogenesis,0.00176086712447,0.00647675264173,6,6/221,AKT1;BCL2;PPARA;RB1;SRC;VEGFA
+Hypertrophic cardiomyopathy,0.00187786405948,0.00682859657992,4,4/90,AGT;IL6;TGFB1;TNF
+Cushing syndrome,0.00207335729325,0.00745476779596,5,5/155,AGT;CTNNB1;RB1;STAR;WNT5A
+Hematopoietic cell lineage,0.00237945763193,0.00846029380242,4,4/96,IL1B;IL6;KIT;TNF
+JAK-STAT signaling pathway,0.00251510557106,0.00884432728286,5,5/162,AKT1;BCL2;IFNG;IL6;LEP
+Glucagon signaling pathway,0.00276102617804,0.00960356931491,4,4/100,AKT1;PPARA;PPARGC1A;SIRT1
+Viral carcinogenesis,0.00279639904693,0.009622018226,5,5/166,BAX;LYN;RB1;SRC;TP53
+Cholesterol metabolism,0.00294035742797,0.0100097274144,3,3/49,APOA1;APOE;STAR
+Th17 cell differentiation,0.00352651384576,0.0118787834805,4,4/107,IFNG;IL1B;IL6;TGFB1
+Legionellosis,0.0042985863892,0.0143286212973,3,3/56,IL1B;IL6;TNF
+Neurotrophin signaling pathway,0.00470831549339,0.0155325871947,4,4/116,AKT1;BAX;BCL2;TP53
+Cytosolic DNA-sensing pathway,0.00546773599519,0.017853831821,3,3/61,CCL5;IL1B;IL6
+Platelet activation,0.00562950360333,0.0181963752835,4,4/122,AKT1;LYN;NOS3;SRC
+Cell cycle,0.00596156462051,0.0190770067856,4,4/124,ATM;RB1;TGFB1;TP53
+Renal cell carcinoma,0.00652813511056,0.0206832003503,3,3/65,AKT1;TGFB1;VEGFA
+Fc epsilon RI signaling pathway,0.00710116888705,0.0220618839209,3,3/67,AKT1;LYN;TNF
+Mitophagy,0.00710116888705,0.0220618839209,3,3/67,SRC;TP53;UBC
+Bacterial invasion of epithelial cells,0.00770325799258,0.0237023322848,3,3/69,CTNNB1;FN1;SRC
+Epithelial cell signaling in Helicobacter pylori infection,0.00801530682411,0.0244276017497,3,3/70,CCL5;LYN;SRC
+Pertussis,0.00933780053164,0.0281895865106,3,3/74,IL1B;IL6;TNF
+mTOR signaling pathway,0.0120544807642,0.0360507835938,4,4/152,AKT1;PTEN;TNF;WNT5A
+Hippo signaling pathway,0.0137396455526,0.0407100608966,4,4/158,BMP4;CTNNB1;TGFB1;WNT5A
+PD-L1 expression and PD-1 checkpoint pathway in cancer,0.015386881891,0.0451724972946,3,3/89,AKT1;IFNG;PTEN
+Prion disease,0.0176292053642,0.0512849610595,5,5/259,BAX;CCL5;IL1B;IL6;TNF
+Nicotinate and nicotinamide metabolism,0.0179686412953,0.0518014884188,2,2/35,SIRT1;SIRT2
+Dilated cardiomyopathy,0.0183010684243,0.0522887669267,3,3/95,AGT;TGFB1;TNF
+Homologous recombination,0.0199636003406,0.0565340894601,2,2/37,ATM;BRCA1
+Melanogenesis,0.0204034993591,0.0572729806572,3,3/99,CTNNB1;KIT;WNT5A
+T cell receptor signaling pathway,0.0215028122914,0.0598339124631,3,3/101,AKT1;IFNG;TNF
+Neutrophil extracellular trap formation,0.024993539433,0.0689476949877,3,3/107,AGER;AKT1;SRC
+Intestinal immune network for IgA production,0.0312220025323,0.0853935111995,2,2/47,IL6;TGFB1
+Ovarian steroidogenesis,0.036283699653,0.0983964736353,2,2/51,AKR1C3;STAR
+Systemic lupus erythematosus,0.0389258112968,0.104674450546,2,2/53,IFNG;TNF
+Natural killer cell mediated cytotoxicity,0.0402569122471,0.107351765992,3,3/129,FAS;IFNG;TNF
+Apelin signaling pathway,0.0434425910239,0.114889496923,3,3/133,AKT1;NOS3;PPARGC1A
+Coronavirus disease,0.045420541421,0.11913584635,4,4/229,CCL2;IL1B;IL6;TNF
+Autophagy,0.0459131240148,0.119448777925,3,3/136,AKT1;BCL2;PTEN
+Phospholipase D signaling pathway,0.0510606938868,0.131769532611,3,3/142,AGT;AKT1;KIT
+Adrenergic signaling in cardiomyocytes,0.0555576329812,0.142227540432,3,3/147,AGT;AKT1;BCL2
+Cortisol synthesis and secretion,0.05621206697,0.142760805003,2,2/65,AGT;STAR
+Adherens junction,0.0577558489837,0.14552654862,2,2/66,CTNNB1;SRC
+Acute myeloid leukemia,0.0593144545251,0.148286136313,2,2/67,AKT1;KIT
+Prolactin signaling pathway,0.06407702092,0.158950749569,2,2/70,AKT1;SRC
+Wnt signaling pathway,0.0701440709395,0.172662328466,3,3/162,CTNNB1;TP53;WNT5A
+Antigen processing and presentation,0.0739732882771,0.180698108769,2,2/76,IFNG;TNF
+B cell receptor signaling pathway,0.0790957810639,0.191747348034,2,2/79,AKT1;LYN
+ErbB signaling pathway,0.0860944485009,0.207144537747,2,2/83,AKT1;SRC
+Huntington disease,0.0918066260853,0.219239704084,4,4/291,BAX;PPARG;PPARGC1A;TP53
+ECM-receptor interaction,0.0950965922418,0.225414144573,2,2/88,FN1;THBS1
+Fc gamma R-mediated phagocytosis,0.104359212268,0.24555108769,2,2/93,AKT1;LYN
+Aldosterone synthesis and secretion,0.110032588355,0.255148030968,2,2/96,AGT;STAR
+Inflammatory mediator regulation of TRP channels,0.110032588355,0.255148030968,2,2/96,IL1B;SRC
+Arginine biosynthesis,0.117250346334,0.269928854869,1,1/21,NOS3
+Renin-angiotensin system,0.122484980399,0.279965669482,1,1/22,AGT
+Vitamin digestion and absorption,0.127689274894,0.289791262171,1,1/23,APOA1
+Folate biosynthesis,0.1328634016,0.299410482479,1,1/24,AKR1C3
+Leukocyte transendothelial migration,0.137511423673,0.307717871157,2,2/110,CTNNB1;MMP9
+Cholinergic synapse,0.143588019847,0.319084488549,2,2/113,AKT1;BCL2
+Ras signaling pathway,0.147024066977,0.323360024685,3,3/225,AKT1;KIT;VEGFA
+Amyotrophic lateral sclerosis,0.147533011263,0.323360024685,4,4/347,BAX;BCL2;TNF;TP53
+Parkinson disease,0.155436406449,0.338364966419,3,3/231,BAX;TP53;UBC
+Calcium signaling pathway,0.162563537459,0.350677345321,3,3/236,NOS3;PTAFR;VEGFA
+Asthma,0.163284138915,0.350677345321,1,1/30,TNF
+Insulin signaling pathway,0.18753091881,0.400065960127,2,2/134,AKT1;PPARGC1A
+Ubiquitin mediated proteolysis,0.191818679046,0.406503160893,2,2/136,BRCA1;UBC
+Fat digestion and absorption,0.211683160049,0.445648757997,1,1/40,APOA1
+Ferroptosis,0.216369816035,0.452538177329,1,1/41,TP53
+Oxytocin signaling pathway,0.222172346994,0.461656824923,2,2/150,NOS3;SRC
+Carbohydrate digestion and absorption,0.234845648872,0.481734664352,1,1/45,AKT1
+Proteasome,0.234845648872,0.481734664352,1,1/45,IFNG
+Type II diabetes mellitus,0.239397675839,0.487944307442,1,1/46,TNF
+Protein processing in endoplasmic reticulum,0.241909871154,0.489944042843,2,2/159,BAX;BCL2
+cGMP-PKG signaling pathway,0.246311021072,0.495720293981,2,2/161,AKT1;NOS3
+Arginine and proline metabolism,0.248422473568,0.496844947137,1,1/48,NOS3
+Fanconi anemia pathway,0.261763772427,0.517064241832,1,1/51,BRCA1
+Hedgehog signaling pathway,0.261763772427,0.517064241832,1,1/51,BCL2
+Autoimmune thyroid disease,0.266159224933,0.522521177782,1,1/52,FAS
+Regulation of lipolysis in adipocytes,0.27487353786,0.536338610458,1,1/54,AKT1
+Axon guidance,0.288224100941,0.558980074552,2,2/180,SRC;WNT5A
+Long-term depression,0.29199983884,0.562891255596,1,1/58,LYN
+Arachidonic acid metabolism,0.2962192628,0.564227167237,1,1/59,AKR1C3
+Steroid hormone biosynthesis,0.2962192628,0.564227167237,1,1/59,AKR1C3
+GnRH secretion,0.316950497208,0.598468295052,1,1/64,AKT1
+Neuroactive ligand-receptor interaction,0.317936281746,0.598468295052,3,3/335,AGT;LEP;PTAFR
+Renin secretion,0.32102453518,0.600747668173,1,1/65,AGT
+Amphetamine addiction,0.329101494905,0.612281850985,1,1/67,SIRT1
+RIG-I-like receptor signaling pathway,0.337084530959,0.623508958999,1,1/69,TNF
+Inositol phosphate metabolism,0.352773088576,0.648778093933,1,1/73,PTEN
+cAMP signaling pathway,0.356035006365,0.651035440211,2,2/211,AKT1;PPARA
+Thermogenesis,0.362504175461,0.659098500838,2,2/214,PPARG;PPARGC1A
+Regulation of actin cytoskeleton,0.364655699026,0.659264540613,2,2/215,FN1;SRC
+Arrhythmogenic right ventricular cardiomyopathy,0.368098603453,0.661750298343,1,1/77,CTNNB1
+Gap junction,0.401295869357,0.717400436839,1,1/86,SRC
+GABAergic synapse,0.411978089661,0.73240549273,1,1/89,SRC
+GnRH signaling pathway,0.418995851231,0.738752299549,1,1/91,SRC
+Phosphatidylinositol signaling system,0.422473971305,0.738752299549,1,1/92,PTEN
+Th1 and Th2 cell differentiation,0.422473971305,0.738752299549,1,1/92,IFNG
+Staphylococcus aureus infection,0.425931740425,0.740750852913,1,1/93,PTAFR
+Progesterone-mediated oocyte maturation,0.429369274913,0.74269279985,1,1/94,AKT1
+Choline metabolism in cancer,0.432786690444,0.744579252377,1,1/95,AKT1
+"Parathyroid hormone synthesis, secretion and action",0.46908285347,0.802708626259,1,1/106,BCL2
+Serotonergic synapse,0.48791356755,0.830491178808,1,1/112,APP
+"Growth hormone synthesis, secretion and action",0.509058675417,0.86189828642,1,1/119,AKT1
+Vascular smooth muscle contraction,0.534995012332,0.901044231295,1,1/128,AGT
+Dopaminergic synapse,0.540574134115,0.905673941973,1,1/130,AKT1
+Spinocerebellar ataxia,0.564881177135,0.941468628558,1,1/139,AKT1
+Phagosome,0.59534429109,0.98709934274,1,1/151,THBS1
+Tight junction,0.623719781504,1,1,1/163,SRC
+Endocytosis,0.768967927743,1,1,1/243,SRC
+ABC transporters,1,1,0,0/45,
+"Alanine, aspartate and glutamate metabolism",1,1,0,0/34,
+Alcoholism,1,1,0,0/104,
+Aldosterone-regulated sodium reabsorption,1,1,0,0/37,
+Amino sugar and nucleotide sugar metabolism,1,1,0,0/46,
+Aminoacyl-tRNA biosynthesis,1,1,0,0/25,
+Ascorbate and aldarate metabolism,1,1,0,0/29,
+Basal transcription factors,1,1,0,0/45,
+Base excision repair,1,1,0,0/33,
+Bile secretion,1,1,0,0/88,
+Biosynthesis of unsaturated fatty acids,1,1,0,0/27,
+Butanoate metabolism,1,1,0,0/28,
+Caffeine metabolism,1,1,0,0/6,
+Cardiac muscle contraction,1,1,0,0/86,
+Cell adhesion molecules,1,1,0,0/140,
+Circadian entrainment,1,1,0,0/93,
+Circadian rhythm,1,1,0,0/30,
+Citrate cycle (TCA cycle),1,1,0,0/30,
+Cocaine addiction,1,1,0,0/49,
+Collecting duct acid secretion,1,1,0,0/27,
+Complement and coagulation cascades,1,1,0,0/84,
+Cysteine and methionine metabolism,1,1,0,0/47,
+D-Glutamine and D-glutamate metabolism,1,1,0,0/4,
+DNA replication,1,1,0,0/36,
+Drug metabolism,1,1,0,0/106,
+Endocrine and other factor-regulated calcium reabsorption,1,1,0,0/53,
+Ether lipid metabolism,1,1,0,0/42,
+Fatty acid biosynthesis,1,1,0,0/17,
+Fatty acid degradation,1,1,0,0/43,
+Fatty acid elongation,1,1,0,0/27,
+Fructose and mannose metabolism,1,1,0,0/31,
+Galactose metabolism,1,1,0,0/29,
+Gastric acid secretion,1,1,0,0/74,
+Glutamatergic synapse,1,1,0,0/112,
+Glutathione metabolism,1,1,0,0/57,
+Glycerolipid metabolism,1,1,0,0/54,
+Glycerophospholipid metabolism,1,1,0,0/88,
+"Glycine, serine and threonine metabolism",1,1,0,0/39,
+Glycolysis / Gluconeogenesis,1,1,0,0/66,
+Glycosaminoglycan biosynthesis,1,1,0,0/53,
+Glycosaminoglycan degradation,1,1,0,0/19,
+Glycosphingolipid biosynthesis,1,1,0,0/44,
+Glycosylphosphatidylinositol (GPI)-anchor biosynthesis,1,1,0,0/26,
+Glyoxylate and dicarboxylate metabolism,1,1,0,0/29,
+Histidine metabolism,1,1,0,0/21,
+Insulin secretion,1,1,0,0/86,
+Linoleic acid metabolism,1,1,0,0/28,
+Long-term potentiation,1,1,0,0/65,
+Lysine degradation,1,1,0,0/58,
+Lysosome,1,1,0,0/128,
+Mannose type O-glycan biosynthesis,1,1,0,0/19,
+Maturity onset diabetes of the young,1,1,0,0/26,
+Metabolism of xenobiotics by cytochrome P450,1,1,0,0/73,
+Mineral absorption,1,1,0,0/58,
+Mismatch repair,1,1,0,0/23,
+Morphine addiction,1,1,0,0/89,
+Mucin type O-glycan biosynthesis,1,1,0,0/33,
+N-Glycan biosynthesis,1,1,0,0/50,
+"Neomycin, kanamycin and gentamicin biosynthesis",1,1,0,0/5,
+Nicotine addiction,1,1,0,0/40,
+Nitrogen metabolism,1,1,0,0/17,
+Non-homologous end-joining,1,1,0,0/12,
+Notch signaling pathway,1,1,0,0/58,
+Nucleotide excision repair,1,1,0,0/47,
+Olfactory transduction,1,1,0,0/412,
+One carbon pool by folate,1,1,0,0/18,
+Oocyte meiosis,1,1,0,0/120,
+Other glycan degradation,1,1,0,0/17,
+Other types of O-glycan biosynthesis,1,1,0,0/44,
+Oxidative phosphorylation,1,1,0,0/117,
+Pancreatic secretion,1,1,0,0/102,
+Pantothenate and CoA biosynthesis,1,1,0,0/21,
+Pentose and glucuronate interconversions,1,1,0,0/32,
+Pentose phosphate pathway,1,1,0,0/30,
+Peroxisome,1,1,0,0/82,
+Phenylalanine metabolism,1,1,0,0/17,
+"Phenylalanine, tyrosine and tryptophan biosynthesis",1,1,0,0/6,
+Phosphonate and phosphinate metabolism,1,1,0,0/5,
+Phototransduction,1,1,0,0/26,
+Porphyrin and chlorophyll metabolism,1,1,0,0/41,
+Primary bile acid biosynthesis,1,1,0,0/17,
+Primary immunodeficiency,1,1,0,0/36,
+Propanoate metabolism,1,1,0,0/33,
+Protein digestion and absorption,1,1,0,0/102,
+Protein export,1,1,0,0/22,
+Proximal tubule bicarbonate reclamation,1,1,0,0/23,
+Purine metabolism,1,1,0,0/123,
+Pyrimidine metabolism,1,1,0,0/56,
+Pyruvate metabolism,1,1,0,0/47,
+RNA degradation,1,1,0,0/74,
+RNA polymerase,1,1,0,0/29,
+RNA transport,1,1,0,0/162,
+Retinol metabolism,1,1,0,0/66,
+Retrograde endocannabinoid signaling,1,1,0,0/148,
+Riboflavin metabolism,1,1,0,0/8,
+Ribosome,1,1,0,0/134,
+Ribosome biogenesis in eukaryotes,1,1,0,0/73,
+SNARE interactions in vesicular transport,1,1,0,0/33,
+Salivary secretion,1,1,0,0/87,
+Selenocompound metabolism,1,1,0,0/14,
+Sphingolipid metabolism,1,1,0,0/46,
+Spliceosome,1,1,0,0/131,
+Starch and sucrose metabolism,1,1,0,0/34,
+Steroid biosynthesis,1,1,0,0/20,
+Sulfur metabolism,1,1,0,0/8,
+Sulfur relay system,1,1,0,0/8,
+Synaptic vesicle cycle,1,1,0,0/78,
+Synthesis and degradation of ketone bodies,1,1,0,0/10,
+Taste transduction,1,1,0,0/82,
+Taurine and hypotaurine metabolism,1,1,0,0/11,
+Terpenoid backbone biosynthesis,1,1,0,0/22,
+Thiamine metabolism,1,1,0,0/14,
+Thyroid hormone synthesis,1,1,0,0/75,
+Tryptophan metabolism,1,1,0,0/40,
+Tyrosine metabolism,1,1,0,0/36,
+Ubiquinone and other terpenoid-quinone biosynthesis,1,1,0,0/11,
+"Valine, leucine and isoleucine degradation",1,1,0,0/47,
+Various types of N-glycan biosynthesis,1,1,0,0/36,
+Vasopressin-regulated water reabsorption,1,1,0,0/44,
+Vibrio cholerae infection,1,1,0,0/49,
+Viral myocarditis,1,1,0,0/59,
+Vitamin B6 metabolism,1,1,0,0/6,
+alpha-Linolenic acid metabolism,1,1,0,0/24,
+beta-Alanine metabolism,1,1,0,0/30,
+mRNA surveillance pathway,1,1,0,0/95,
