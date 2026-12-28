@@ -1,0 +1,9 @@
+/data/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+/checkpoints/
+/models/
+__pycache__/
+.ipynb_checkpoints/

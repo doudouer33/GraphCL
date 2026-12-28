@@ -1,0 +1,4 @@
+entity_id,original_id,name,kind,train_neg,train_pos,val_neg,val_pos,test_neg,test_pos,all_pos,note,group
+11434,Disease::DOID:14330,Parkinson's disease,Disease,100,100,14,14,29,29,143,,high
+11438,Disease::DOID:1686,glaucoma,Disease,76,76,11,11,22,22,109,,high
+11505,Disease::DOID:90,degenerative disc disease,Disease,10,10,1,1,3,3,14,与 IDD 对应关系待核实,low

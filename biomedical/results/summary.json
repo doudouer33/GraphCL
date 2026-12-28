@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "entities": {
+    "Gene": 17576,
+    "Biological Process": 11381,
+    "Disease": 134
+  },
+  "relations": {
+    "DaG": 12623,
+    "GiG": 147164,
+    "GpBP": 559504
+  },
+  "train_directed_edges": 1431008,
+  "train_pos_tertiles": [
+    16.33333333333332,
+    59.333333333333144
+  ],
+  "splits": {
+    "test": 5050,
+    "train": 17672,
+    "val": 2524
+  },
+  "leakage_checks": "passed"
+}

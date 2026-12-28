@@ -1,0 +1,4 @@
+group,diseases,test_pos,test_neg,test_total
+low,45,92,92,184
+medium,44,430,430,860
+high,45,2003,2003,4006
